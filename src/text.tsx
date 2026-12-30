@@ -160,7 +160,7 @@ export function Input({
               el.focus()
             }}
           >
-            <CloseIcon size={11} />
+            <CloseIcon size={16} />
           </button>
         )}
         {secret && (

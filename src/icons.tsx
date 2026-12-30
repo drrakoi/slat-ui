@@ -9,7 +9,7 @@ const make = (d: ReactNode) =>
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
-        strokeWidth={2}
+        strokeWidth={2.15}
         strokeLinecap="round"
         strokeLinejoin="round"
         aria-hidden="true"
@@ -27,10 +27,12 @@ export const SearchIcon = make(
 )
 export const PlusIcon = p("M12 5v14", "M5 12h14")
 export const CheckIcon = p("m5 12.5 4.6 4.6L19 7.5")
-export const CloseIcon = p("m7 7 10 10", "M17 7 7 17")
-export const ChevronIcon = p("m9.5 6 6 6-6 6")
-export const BackIcon = p("m14.5 6-6 6 6 6")
-export const DownIcon = p("m6 9.5 6 6 6-6")
+export const CloseIcon = p("M6 6l12 12", "M18 6 6 18")
+export const ChevronIcon = p("M9 5.8l5.1 4.9q1.4 1.3 0 2.6L9 18.2")
+export const FirstIcon = p("M5 5v14", "M18 6l-5 5q-1 1 0 2l5 5")
+export const LastIcon = p("M19 5v14", "M6 6l5 5q1 1 0 2l-5 5")
+export const BackIcon = p("M15 5.8l-5.1 4.9q-1.4 1.3 0 2.6l5.1 4.9")
+export const DownIcon = p("M5.8 9l4.9 5.1q1.3 1.4 2.6 0L18.2 9")
 export const UpDownIcon = p("m8 9.5 4-4 4 4", "m8 14.5 4 4 4-4")
 export const SidebarIcon = make(
   <>
@@ -117,3 +119,30 @@ export const EyeIcon = make(
 )
 export const DropIcon = p("M12 3.500s6 6.300 6 10.500a6 6 0 0 1-12 0c0-4.200 6-10.500 6-10.500z")
 export const MoreIcon = p("M6 12h.01", "M12 12h.01", "M18 12h.01")
+
+export const SlatsIcon = make(
+  <g fill="currentColor" stroke="none" transform="skewX(-10) translate(2 0)">
+    <rect x="3" y="6" width="5" height="15" rx="2.5" opacity=".55" />
+    <rect x="10" y="3" width="5" height="18" rx="2.5" />
+    <rect x="17" y="3" width="5" height="12" rx="2.5" opacity=".75" />
+  </g>,
+)
+export const StackIcon = make(
+  <>
+    <path
+      d="M3 8q-1-1 0-1.5l8-4q1-.5 2 0l8 4q1 .5 0 1.5l-8 4q-1 .5-2 0z"
+      fill="currentColor"
+      fillOpacity=".18"
+    />
+    <path d="m3 12 8 4q1 .5 2 0l8-4m-18 5 8 4q1 .5 2 0l8-4" />
+  </>,
+)
+export const CommandIcon = p("M8.5 8.5h-3a3 3 0 1 1 3-3v13a3 3 0 1 1-3-3h13a3 3 0 1 1-3 3v-13a3 3 0 1 1 3 3z")
+export const ReturnIcon = p("M20 5v6q0 4-4 4H4", "m9 9-5 5q-1 1 0 2l5 5")
+export const InfoIcon = make(
+  <>
+    <rect x="3" y="3" width="18" height="18" rx="7" fill="currentColor" fillOpacity=".14" />
+    <path d="M12 11v5m0-9v.2" />
+  </>,
+)
+export const ClockIcon=make(<><circle cx="12" cy="12" r="9"/><path d="M12 6.5V12l4 2.5"/></>)

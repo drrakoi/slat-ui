@@ -3,7 +3,7 @@
   "name": "command",
   "type": "registry:component",
   "title": "Command",
-  "description": "Search everything. Put it anywhere.",
+  "description": "Filter actions, move with the arrow keys and run with Enter.",
   "registryDependencies": [
     "@slat/choice"
   ],

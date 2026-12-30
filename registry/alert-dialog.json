@@ -3,7 +3,7 @@
   "name": "alert-dialog",
   "type": "registry:component",
   "title": "Alert Dialog",
-  "description": "The button grows into the question, then the result.",
+  "description": "Confirm a decision with a safe default and optional undo.",
   "registryDependencies": [
     "@slat/action"
   ],

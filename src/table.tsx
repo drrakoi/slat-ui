@@ -38,7 +38,7 @@ export function DataTable<R>({
   detail,
   detailHeight = 128,
   height = 420,
-  rowHeight: fullRow = 48,
+  rowHeight: fullRow,
   minWidth: fullMin = 640,
   selected,
   defaultSelected,
@@ -75,8 +75,9 @@ export function DataTable<R>({
     defaultSelected ?? new Set(),
     onSelectedChange,
   )
+  const [measured, setMeasured] = useState(48)
   const slim = !!compact && view.w < 560,
-    rowHeight = slim ? compactHeight : fullRow,
+    rowHeight = slim ? compactHeight : (fullRow ?? measured),
     minWidth = slim ? 0 : fullMin
   const box = useRef<HTMLDivElement>(null),
     wantFocus = useRef(false),
@@ -97,7 +98,12 @@ export function DataTable<R>({
   )
   useEffect(() => {
     const el = box.current!
-    const ro = new ResizeObserver(() => setView((v) => ({ ...v, h: el.clientHeight, w: el.clientWidth })))
+    const probe = el.querySelector<HTMLElement>(".sl-grid-measure")!
+    const ro = new ResizeObserver(() => {
+      setMeasured(probe.offsetHeight || 48)
+      setView((v) => ({ ...v, h: el.clientHeight, w: el.clientWidth }))
+    })
+    ro.observe(probe)
     ro.observe(el)
     return () => ro.disconnect()
   }, [])
@@ -253,6 +259,7 @@ export function DataTable<R>({
         setView((v) => (v.top === top ? v : { ...v, top }))
       }}
     >
+      <i className="sl-grid-measure" aria-hidden />
       <div className="sl-grid-head sl-row" role="row" aria-rowindex={1}>
         {selectable && (
           <span role="columnheader" aria-label="Select">

@@ -12,7 +12,6 @@ import {
   type KeyboardEvent,
   type PointerEvent,
   type ReactNode,
-  type RefObject,
 } from "react"
 import { createPortal } from "react-dom"
 import { BackIcon, CloseIcon, SidebarIcon } from "./icons"
@@ -23,13 +22,12 @@ type Kind = "dialog" | "sheet" | "drawer"
 type Entry = { id: string; kind: Kind; title: string; close: () => void }
 const Ctx = createContext<{
   slot: HTMLElement | null
-  main: RefObject<HTMLDivElement | null>
   stack: Entry[]
   put: (e: Entry) => void
   drop: (id: string) => void
 } | null>(null)
 
-/** Wrap your main area in one Stage. A dialog slides in and the page steps back into a slim named card beside it.
+/** Wrap your main area in one Stage. A dialog floats above the page and keeps a named return tab.
  *  Sheets and drawers share the room, so both sides stay usable. Every panel can be dragged away by its header. */
 export function Stage({
   title,
@@ -42,7 +40,6 @@ export function Stage({
 }) {
   const [slot, setSlot] = useState<HTMLElement | null>(null)
   const [stack, setStack] = useState<Entry[]>([])
-  const main = useRef<HTMLDivElement>(null)
   const put = useCallback(
     (e: Entry) =>
       setStack((s) => (s.some((x) => x.id === e.id) ? s.map((x) => (x.id === e.id ? e : x)) : [...s, e])),
@@ -51,14 +48,14 @@ export function Stage({
   const drop = useCallback((id: string) => setStack((s) => s.filter((x) => x.id !== id)), [])
   const dialogs = stack.filter((e) => e.kind === "dialog")
   const beside = dialogs.length ? undefined : stack.at(-1)
-  const ctx = useMemo(() => ({ slot, main, stack, put, drop }), [slot, stack, put, drop])
+  const ctx = useMemo(() => ({ slot, stack, put, drop }), [slot, stack, put, drop])
   return (
     <Ctx value={ctx}>
       <div
         className={cx("sl-stage", className)}
         data-beside={beside?.kind === "sheet" ? "end" : beside?.kind === "drawer" ? "bottom" : undefined}
       >
-        <div ref={main} className="sl-stage-main" inert={dialogs.length > 0}>
+        <div className="sl-stage-main" inert={dialogs.length > 0}>
           {children}
         </div>
         <div ref={setSlot} style={{ display: "contents" }} />
@@ -96,7 +93,7 @@ export type PanelProps = {
 function Panel({ kind, open, onOpenChange, title, children, actions }: PanelProps & { kind: Kind }) {
   const ctx = use(Ctx)
   if (!ctx) throw new Error(`Slat: put <${kind[0]!.toUpperCase() + kind.slice(1)}> inside a <Stage>.`)
-  const { slot, main, stack, put, drop } = ctx
+  const { slot, stack, put, drop } = ctx
   const id = useId()
   const [shown, setShown] = useState(open)
   const change = useRef(onOpenChange)
@@ -116,7 +113,7 @@ function Panel({ kind, open, onOpenChange, title, children, actions }: PanelProp
   const covered = open && dialogs.length > 0 && dialogs.at(-1)!.id !== id
   return createPortal(
     <Body
-      {...{ id, kind, open, title, actions, covered, depth, main }}
+      {...{ id, kind, open, title, actions, covered, depth }}
       close={() => change.current(false)}
       gone={() => setShown(false)}
     >
@@ -133,7 +130,6 @@ function Body({
   actions,
   covered,
   depth,
-  main,
   close,
   gone,
   children,
@@ -145,7 +141,6 @@ function Body({
   actions?: ReactNode
   covered: boolean
   depth: number
-  main: RefObject<HTMLDivElement | null>
   close: () => void
   gone: () => void
   children: ReactNode
@@ -153,11 +148,11 @@ function Body({
   const ref = useRef<HTMLElement>(null),
     back = useRef<Element | null>(null),
     at = useRef(Math.max(depth, 0)),
-    below = useRef<HTMLElement | null>(null)
+    veil = useRef<HTMLDivElement>(null)
   if (depth >= 0) at.current = depth
   const wasOpen = useRef<boolean | null>(null)
   const drag = useRef<{ from: number; t: number; last: number; v: number; on: boolean } | null>(null)
-  // 0 is open, 1 is away. The surface underneath follows the same number, so dragging moves both together.
+  // 0 is open, 1 is away. The veil follows the same spring during a drag.
   const paint = (x: number) => {
     const el = ref.current
     if (!el) return
@@ -168,29 +163,25 @@ function Body({
     const sign = getComputedStyle(el).direction === "rtl" ? -1 : 1,
       away = `calc(${x * 100}% + ${x * 56}px)`,
       back = `calc(${x * -100}% - ${x * 56}px)`
+    if(kind==="dialog"){
+ const p=clamp(1-x,0,1)
+ veil.current?.style.setProperty("--p",String(p))
+ el.style.opacity=String(p)
+ el.style.transform=`translateX(${x*sign*18}%) scale(${1-.055*x})`
+ return
+ }
     el.style.transform =
       Math.abs(x) < 0.0005
         ? "none"
         : kind === "drawer"
           ? `translateY(${away})`
           : `translateX(${sign > 0 ? away : back})`
-    const u = below.current
-    if (u) {
-      const p = clamp(1 - x, 0, 1)
-      u.style.opacity = p > 0.999 ? "0" : String(1 - p * p)
-      u.style.transform = p < 0.001 ? "" : `translateX(${-28 * p * sign}px) scale(${1 - 0.05 * p})`
-    }
   }
   const s = useSpring(1, paint, 300, 31, () => {
     if (s.get() === 1 && wasOpen.current === false) gone()
   })
   useIsoLayoutEffect(() => {
     if (open) {
-      if (kind === "dialog")
-        below.current =
-          ref.current!.parentElement!.querySelector<HTMLElement>(
-            `:scope > [data-depth="${at.current - 1}"]`,
-          ) ?? main.current
       if (!ref.current!.contains(document.activeElement)) back.current = document.activeElement
       wasOpen.current = true
       s.to(0)
@@ -212,16 +203,6 @@ function Body({
     }
   }, [open, s])
   useIsoLayoutEffect(() => paint(s.get()), [depth]) // its spine has just been added or removed
-  useIsoLayoutEffect(
-    () => () => {
-      const u = below.current
-      if (u) {
-        u.style.opacity = ""
-        u.style.transform = ""
-      }
-    },
-    [],
-  )
   const key = (e: KeyboardEvent) => {
     if (e.key === "Escape" && !e.defaultPrevented) {
       e.stopPropagation()
@@ -241,7 +222,8 @@ function Body({
     if (x > 0.35 || v > 650) close()
     else s.to(0)
   }
-  return (
+  return (<>
+ {kind==="dialog"&&<div ref={veil} className="sl-veil" aria-hidden style={{zIndex:19+at.current*2}} onClick={open&&!covered?close:undefined}/>}
     <section
       ref={ref}
       role="dialog"
@@ -285,7 +267,7 @@ function Body({
           s.to(0)
         }}
       >
-        <i className="sl-grab" aria-hidden />
+        {kind!=="dialog"&&<i className="sl-grab" aria-hidden />}
         <button
           type="button"
           className="sl-btn sl-icon sl-back"
@@ -302,7 +284,7 @@ function Body({
         </button>
       </header>
       <div className="sl-panel-body">{children}</div>
-    </section>
+    </section></>
   )
 }
 export const Dialog = (p: PanelProps) => <Panel {...p} kind="dialog" />

@@ -144,7 +144,7 @@ export function Toggle({
     />
   )
 }
-/** Replaces Alert Dialog. The button grows into the question, then into the result, with Undo if you pass one. */
+/** Inline confirmation. The button grows into the question, then into the result, with Undo if you pass one. */
 export function Confirm({
   label,
   icon,
@@ -265,7 +265,103 @@ export function Confirm({
     </span>
   )
 }
-export const AlertDialog = Confirm
+export function AlertDialog({
+  description,label,
+  icon,
+  question = "Are you sure?",
+  confirm = "Yes",
+  keep = "Cancel",
+  done = "Done",
+  disabled,
+  onConfirm,
+  onUndo,
+}: ComponentProps<typeof Confirm>&{description?:ReactNode}) {
+  const modal = useRef<HTMLDialogElement>(null),
+    title = useId()
+  const [state, set] = useState<"ready" | "busy" | "failed" | "done">("ready")
+  const result = useRef<HTMLSpanElement>(null)
+  useEffect(() => {
+    if (state === "done") result.current?.focus({ preventScroll: true })
+  }, [state])
+  const busy = state === "busy"
+  const submit = async () => {
+    if (busy || disabled) return
+    set("busy")
+    try {
+      await onConfirm()
+      modal.current?.close()
+      set("done")
+    } catch {
+      set("failed")
+    }
+  }
+  return (
+    <>
+      {state === "done" ? (
+        <span className="sl-result" ref={result} tabIndex={-1} role="status">
+          <CheckIcon />
+          {done}
+          {onUndo && (
+            <Button
+              onClick={() => {
+                onUndo()
+                set("ready")
+              }}
+            >
+              Undo
+            </Button>
+          )}
+        </span>
+      ) : (
+        <Button
+          icon={icon}
+          disabled={disabled}
+          tone="danger"
+          aria-haspopup="dialog"
+          onClick={() => {
+            set("ready")
+            modal.current?.showModal()
+          }}
+        >
+          {label}
+        </Button>
+      )}
+      <dialog
+        ref={modal}
+        className="sl-alert-dialog"
+        role="alertdialog"
+        aria-labelledby={title} aria-describedby={description?title+"-note":undefined}
+        onCancel={(e) => {
+          e.stopPropagation()
+          if (busy) e.preventDefault()
+        }}
+        onKeyDown={(e) => {
+          if (e.key === "Escape") e.stopPropagation()
+        }}
+      >
+        <div className="sl-decision">
+          <span>{icon ?? <WarnIcon />}</span>
+          <div id={title}>{question}</div>{description&&<div id={title+"-note"} className="sl-decision-note">{description}</div>}
+        </div>
+        {state === "failed" && <p role="alert">Couldn’t complete this action. Try again.</p>}
+        <div className="sl-decision-actions">
+          <Button disabled={busy} onClick={() => modal.current?.close()}>
+            {keep}
+          </Button>
+          <button
+            type="button"
+            className="sl-btn"
+            data-tone="stop"
+            disabled={busy || disabled}
+            onClick={submit}
+          >
+            {busy ? "Working…" : confirm}
+          </button>
+        </div>
+      </dialog>
+    </>
+  )
+}
 
 export type Action = {
   label: string
@@ -400,6 +496,12 @@ export function ContextMenu({
       ref={root}
       className="sl-ctx"
       data-open={on}
+      onKeyDown={(e) => {
+        if (e.key === "ContextMenu" || (e.key === "F10" && e.shiftKey)) {
+          e.preventDefault()
+          root.current?.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true }))
+        }
+      }}
       onContextMenu={(e) => {
         e.preventDefault()
         const r = root.current!.getBoundingClientRect(),
@@ -412,8 +514,18 @@ export function ContextMenu({
     >
       {children}
       <span ref={dot} className="sl-ctx-dot" />
-      <Joined open={on} onClose={() => set(false)} anchor={dot} copy={null} role="menu" label={label} focus>
+      <Joined
+        open={on}
+        onClose={() => set(false)}
+        anchor={dot}
+        copy={null}
+        className="sl-context"
+        role="menu"
+        label={label}
+        focus
+      >
         <div className="sl-menu" onKeyDown={rove}>
+          <strong aria-hidden>{label}</strong>
           <Items
             items={items}
             after={() => {

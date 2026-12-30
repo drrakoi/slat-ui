@@ -14,7 +14,7 @@ import {
 import { cx, reducedMotion, useIsoLayoutEffect } from "./core"
 import { Button } from "./action"
 import { Fold } from "./fold"
-import { CheckIcon, CloseIcon, PlusIcon } from "./icons"
+import { CloseIcon, PlusIcon } from "./icons"
 import { Fuse } from "./motion"
 import { Field } from "./text"
 
@@ -192,7 +192,7 @@ export function Form({
 const Stamp = createContext("")
 const Group = ({ stamp, children }: { stamp: string; children: ReactNode }) => (
   <div className="sl-form-grid" data-grid>
-    <Fuse at={stamp} radius={22} reach={40} trace="none" />
+    <Fuse at={stamp} radius={20} reach={40} trace="none" />
     {children}
   </div>
 )
@@ -313,7 +313,6 @@ export function FormField<V>({
           {children}
         </Field>
       )}
-      <CheckIcon size={14} className="sl-cell-tick" />
     </div>
   )
 }

@@ -3,7 +3,7 @@
   "name": "spinner",
   "type": "registry:component",
   "title": "Spinner",
-  "description": "Something is happening.",
+  "description": "Three slats pulse in sequence while work continues.",
   "registryDependencies": [
     "@slat/show"
   ],

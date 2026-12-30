@@ -3,7 +3,7 @@ import { useId, useRef, useState, type ReactNode } from "react"
 import { reducedMotion, useControlled, useIsoLayoutEffect, useSpring, type SpringApi } from "./core"
 import { outline } from "./shape"
 import { Joined, rove } from "./join"
-import { BackIcon, ChevronIcon, DownIcon } from "./icons"
+import { BackIcon, ChevronIcon, DownIcon, FirstIcon, LastIcon } from "./icons"
 import { Fuse } from "./motion"
 
 export type Tab = { value: string; label: string; content: ReactNode }
@@ -331,11 +331,21 @@ export function Pagination({
   const [current, set] = useControlled(page, defaultPage, onPageChange)
   if (pages < 1) return null
   const p = Math.min(pages, Math.max(1, current))
-  const near = [...new Set([1, p - 1, p, p + 1, pages])].filter((n) => n >= 1 && n <= pages)
+
   return (
     <nav aria-label="Pages">
       <div className="sl-pages">
-        <Fuse one at={`${p} ${pages}`} />
+        <button
+          type="button"
+          className="sl-page"
+          aria-label="Page 1"
+          title="First page"
+          disabled={p === 1}
+          onClick={() => set(1)}
+        >
+          <FirstIcon />
+        </button>
+
         <button
           type="button"
           className="sl-page"
@@ -345,19 +355,22 @@ export function Pagination({
         >
           <BackIcon />
         </button>
-        {near.map((n) => (
-          <button
-            type="button"
-            key={n}
-            className="sl-page"
-            data-fuse={n === p}
-            aria-current={n === p ? "page" : undefined}
-            aria-label={n === p ? `Page ${n} of ${pages}` : `Page ${n}`}
-            onClick={() => set(n)}
-          >
-            {n === p ? `${n} of ${pages}` : n}
-          </button>
-        ))}
+
+        <label className="sl-jump" title="Drag to jump to a page">
+          <i style={{ width: (p / pages) * 100 + "%" }} />
+          <span aria-current="page">{p}</span>
+          <small>of {pages}</small>
+          <input
+            type="range"
+            aria-label="Page"
+            aria-valuetext={p + " of " + pages}
+            min={1}
+            max={pages}
+            value={p}
+            onChange={(e) => set(e.target.valueAsNumber)}
+          />
+        </label>
+
         <button
           type="button"
           className="sl-page"
@@ -366,6 +379,16 @@ export function Pagination({
           onClick={() => set(p + 1)}
         >
           <ChevronIcon />
+        </button>
+        <button
+          type="button"
+          className="sl-page"
+          aria-label={"Page " + pages}
+          title="Last page"
+          disabled={p === pages}
+          onClick={() => set(pages)}
+        >
+          <LastIcon />
         </button>
       </div>
     </nav>

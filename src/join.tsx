@@ -254,6 +254,7 @@ export function Joined({
       if (!anchor.current?.contains(t) && !box.current?.contains(t)) close.current()
     }
     const key = (e: globalThis.KeyboardEvent) => {
+      if(e.target instanceof Element&&e.target.closest("[data-escape-local]"))return
       if (e.key !== "Escape" || e.defaultPrevented || box.current?.querySelector(".sl-join[data-open=true]"))
         return
       e.preventDefault()

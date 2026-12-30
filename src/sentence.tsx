@@ -91,7 +91,6 @@ export function Blank({ label, placeholder, value, onValueChange, options, child
         id={id}
         role={options ? "listbox" : "dialog"}
         label={label}
-        reserveBelow
         focus
         className="sl-blank-panel"
       >

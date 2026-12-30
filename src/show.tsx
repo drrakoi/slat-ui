@@ -1,6 +1,6 @@
 "use client"
 import { createContext, use, useEffect, useRef, useState, type ComponentProps, type ReactNode } from "react"
-import { CheckIcon, CopyIcon } from "./icons"
+import { CheckIcon, CopyIcon, WarnIcon, InfoIcon } from "./icons"
 import { cx, useIsoLayoutEffect, useSpring } from "./core"
 
 type Tone = "plain" | "act" | "good" | "note" | "warn"
@@ -14,8 +14,11 @@ export const Alert = ({
   children?: ReactNode
 }) => (
   <div className="sl-alert" data-tone={tone} role={tone === "warn" ? "alert" : "note"}>
-    <strong>{title}</strong>
-    {children}
+    <span className="sl-signal">{tone === "warn" ? <WarnIcon size={21} /> : <InfoIcon size={21} />}</span>
+    <div>
+      <strong>{title}</strong>
+      {children}
+    </div>
   </div>
 )
 export const AspectRatio = ({ ratio = 16 / 9, ...p }: ComponentProps<"div"> & { ratio?: number }) => (
@@ -97,7 +100,9 @@ export const Skeleton = ({
 }) => <span className="sl-skel" aria-hidden style={{ width, height }} />
 export const Spinner = ({ label = "Loading" }: { label?: string }) => (
   <span className="sl-spin" role="status" aria-label={label}>
-    <i className="sl-ring" />
+    <i />
+    <i />
+    <i />
   </span>
 )
 export const ScrollArea = ({ label, ...p }: ComponentProps<"div"> & { label: string }) => (
@@ -202,7 +207,8 @@ export function Chart({
           if (k) {
             e.preventDefault()
             const i = Array.from(e.currentTarget.children).indexOf(e.target as Element)
-            ;(e.currentTarget.children[i + k] as HTMLElement | undefined)?.focus()
+            const step = getComputedStyle(e.currentTarget).direction === "rtl" ? -k : k
+            ;(e.currentTarget.children[i + step] as HTMLElement | undefined)?.focus({ preventScroll: true })
           }
         }}
       >
@@ -213,7 +219,9 @@ export function Chart({
             tabIndex={i === (d ? at : 0) ? 0 : -1}
             data-at={i === at || undefined}
             aria-label={`${b.label}: ${format(b.value)}`}
-            onPointerEnter={() => setAt(i)}
+            onPointerMove={(e) => {
+              if (e.pointerType !== "touch" && (e.movementX || e.movementY)) setAt(i)
+            }}
             onFocus={() => setAt(i)}
             onClick={() => setAt(i)}
           >

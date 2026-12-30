@@ -76,17 +76,21 @@ For short requests, a form can be a sentence:
     <OrdersPage />
     <Dialog open={open} onOpenChange={setOpen} title="New order">...</Dialog>
   </Stage>
-  <Ledger />                  {/* replaces the toast container */}
+  <Toaster position="bottom-right" duration={4500} />
 </div>
 ```
 
-- `Dialog` takes the room and leaves the page as a spine. Dialogs nest. `Sheet` and `Drawer` share the room.
+- `DatePicker` and `TimeInput` accept local dates (`YYYY-MM-DD`) and times (`HH:mm`). Press Alt+Down to open the attached panel. In a calendar, select the year, month, then day. Shift+Page Up and Shift+Page Down jump by year.
+- `Dialog` centers a task above a progressively blurred background. Dialogs nest. `Sheet` and `Drawer` share the room.
 - `Button onRun={async () => "Saved"}` shows progress, then the result or the error. Use `report()` only for background work.
-- `Select` shows 2 to 6 short options at once. `Picker` is the classic dropdown. Use `Combobox` for long lists.
+- `Select` shows 2 to 6 short options at once. `Picker` joins a choice rail to the field and supports first-letter navigation. Use `Combobox` for long lists.
 - `Slider` for most numbers, `Tape` for long ranges on touch screens.
 - `DataTable` needs stable `columns` and `rowKey` (define them outside the component or memoize them).
 - Most inputs work controlled or uncontrolled.
-- Themes: `data-theme="light"` or `"dark"` on any element. Density: `data-density="compact"`. Every color and size is a `--sl-*` token.
+- Set `data-theme="light"` or `data-theme="dark"` on the root. Choose `compact`, `default`, or `spacious` with `data-density` and `matte` or `glossy` with `data-finish`. The demo saves these settings locally.
+- Mount `Toaster` once and call `toast("Proof archived.", { undo: restore })`. Position accepts `top` or `bottom` followed by `-left`, `-center`, or `-right`. Duration is in milliseconds. Use `Ledger` for an inline history.
+- Use `AlertDialog` for a modal decision with Cancel focused first. Use `Confirm` for an inline decision.
+- In the example app, press Ctrl+K or Cmd+K to run an action or filter orders.
 
 ## Rust engine
 
@@ -105,7 +109,7 @@ APIs are shorter than shadcn's and are not drop-in replacements.
 |---|---|---|
 | Accordion | `fold` | Sections that open in place. |
 | Alert | `show` | A plain statement on a soft tint. |
-| Alert Dialog | `action` | The button grows into the question, then the result. |
+| Alert Dialog | `action` | Confirm a decision with a safe default and optional undo. |
 | Aspect Ratio | `show` | Keeps a shape while the width changes. |
 | Attachment | `chat` | A file, its progress, and Remove. |
 | Avatar | `show` | A photo, or initials. |
@@ -114,7 +118,7 @@ APIs are shorter than shadcn's and are not drop-in replacements.
 | Bubble | `chat` | One message body. |
 | Button | `action` | Runs async work and says how it went. |
 | Button Group | `action` | Related buttons, joined. |
-| Calendar | `date` | One day, with arrow keys and limits. |
+| Calendar | `date` | Jump by month or year, then choose a day. |
 | Card | `show` | A surface with a title. |
 | Carousel | `panels` | Native scrolling with Previous and Next. |
 | Chart | `show` | The caption reads the bar you point at. |
@@ -122,12 +126,12 @@ APIs are shorter than shadcn's and are not drop-in replacements.
 | Code Block | `show` | Code with Copy. |
 | Collapsible | `fold` | One section that opens in place. |
 | Combobox | `choice` | Type to narrow 10,000 names. |
-| Command | `choice` | Search everything. Put it anywhere. |
+| Command | `choice` | Filter actions, move with the arrow keys and run with Enter. |
 | Context Menu | `action` | Right-click: the menu grows from that point. |
 | Data Table | `table` | Rows open in place. Neighbours join when picked. |
 | Date Picker | `date` | Type a date, or open the calendar. |
 | Date Range | `date` | Two presses, and the days join. |
-| Dialog | `stage` | The page steps back beside it. Drag to return. |
+| Dialog | `stage` | Focus on a task. Drag the header to return. |
 | Direction | `show` | Right-to-left layouts. |
 | Drawer | `stage` | Shares the room from below. |
 | Dropdown Menu | `action` | A menu that grows out of its button. |
@@ -164,13 +168,14 @@ APIs are shorter than shadcn's and are not drop-in replacements.
 | Sidebar | `stage` | Folds to icons. |
 | Skeleton | `show` | Holds the space while loading. |
 | Slider | `number` | The value rises out of the thumb while you drag. |
-| Spinner | `show` | Something is happening. |
+| Spinner | `show` | Three slats pulse in sequence while work continues. |
 | Switch | `choice` | The thumb slides over and draws a tick. |
 | Table | `table` | For small, plain tables. |
 | Tabs | `panels` | The open tab and its panel are one shape. |
 | Tape | `number` | A dial you flick, for long ranges on touch screens. |
 | Textarea | `text` | Grows with the text. |
-| Toast | `report` | One line at the bottom that keeps history. |
+| Time Input | `date` | Type a time or choose hours and minutes. |
+| Toast | `report` | A temporary message in one of six screen positions. |
 | Toggle | `action` | A button that stays down. |
 | Toggle Group | `choice` | Several can be on. |
 | Tooltip | `fold` | A short note on hover, focus or touch. |

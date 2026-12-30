@@ -318,7 +318,7 @@ function useMedia(query: string) {
   }, [media])
   return matches
 }
-function Orders({ go, tight }: { tight: boolean; go: (v: string) => void }) {
+function Orders({ go, density }: { density: string; go: (v: string) => void }) {
   const [rows, setRows] = useState(seed),
     [status, setStatus] = useState("All"),
     [who, setWho] = useState(""),
@@ -327,6 +327,24 @@ function Orders({ go, tight }: { tight: boolean; go: (v: string) => void }) {
   const narrow = useMedia("(max-width: 640px)"),
     coarse = useMedia("(pointer: coarse)")
   const nextOrder = useRef(20000)
+  const command = useRef<HTMLDialogElement>(null)
+  S.useHotkey("k", () => {
+    if (!panel && !document.querySelector("dialog[open]")) command.current?.showModal()
+  })
+  const choose = (v: string) => {
+    setStatus(v)
+    setSel(new Set())
+  }
+  const commands = [
+    { label: "New order", icon: <S.PlusIcon />, run: () => setPanel("new") },
+    { label: "Press load", icon: <S.GaugeIcon />, run: () => setPanel("load") },
+    { label: "Job log", icon: <S.ListIcon />, run: () => setPanel("log") },
+    ...["All", "Queued", "Printing", "Shipped"].map((v) => ({
+      label: v + " orders",
+      icon: <S.TrayIcon />,
+      run: () => choose(v),
+    })),
+  ]
   const name = customers.find((c) => c.value === who)?.label
   const shown = useMemo(
     () => rows.filter((r) => (status === "All" || r.status === status) && (!name || r.customer === name)),
@@ -417,6 +435,10 @@ function Orders({ go, tight }: { tight: boolean; go: (v: string) => void }) {
       <div className="page orders">
         <div className="top">
           <div>
+            <div className="studio">
+              <S.SlatsIcon />
+              Press room
+            </div>
             <h1>Orders</h1>
             <p className="soft" role="status">
               {shown.length === rows.length
@@ -425,6 +447,37 @@ function Orders({ go, tight }: { tight: boolean; go: (v: string) => void }) {
             </p>
           </div>
           <div className="sl-group">
+            <S.IconButton
+              label="Find an action"
+              icon={<S.CommandIcon />}
+              onClick={() => command.current?.showModal()}
+            />
+            <dialog
+              className="quick"
+              aria-label="Order commands"
+              ref={command}
+              onClick={(e) => {
+                if (e.target === e.currentTarget) command.current?.close()
+              }}
+            >
+              <S.Command
+                label="Order commands"
+                placeholder="Find an action or filter"
+                rows={6}
+                items={commands.map((c) => ({
+                  icon: c.icon,
+                  value: c.label,
+                  label: c.label,
+                  onSelect: () => {
+                    command.current?.close()
+                    c.run()
+                  },
+                }))}
+              />
+              <Button tone="quiet" onClick={() => command.current?.close()}>
+                Close
+              </Button>
+            </dialog>
             <Button
               className="lesser"
               icon={<S.GaugeIcon />}
@@ -445,20 +498,27 @@ function Orders({ go, tight }: { tight: boolean; go: (v: string) => void }) {
           </div>
         </div>
         <div className="filters">
-          <Select
-            soft
-            label="Show"
-            value={status}
-            onValueChange={(v) => {
-              setStatus(v)
-              setSel(new Set())
-            }}
-            options={["All", "Queued", "Printing", "Shipped"].map((v) => ({
-              value: v,
-              label: v,
-              hint: count(v),
-            }))}
-          />
+          <fieldset className="queue" aria-label="Order status">
+            {(["All", "Queued", "Printing", "Shipped"] as const).map((key) => (
+              <label key={key}>
+                <input
+                  type="radio"
+                  name="order-status"
+                  value={key}
+                  checked={status === key}
+                  onChange={() => choose(key)}
+                />
+                <span>{key}</span>
+                <b>{count(key)}</b>
+                <i
+                  style={{
+                    width:
+                      key === "All" ? "100%" : ((tally[key] ?? 0) / Math.max(1, rows.length)) * 100 + "%",
+                  }}
+                />
+              </label>
+            ))}
+          </fieldset>
           <div className="who">
             <S.Combobox
               label="Customer"
@@ -520,7 +580,7 @@ function Orders({ go, tight }: { tight: boolean; go: (v: string) => void }) {
             height="100%"
             compact={slimRow}
             minWidth={912}
-            rowHeight={tight && !coarse ? 40 : 52}
+            rowHeight={density === "spacious" ? 60 : density === "compact" && !coarse ? 40 : 52}
             detailHeight={narrow ? 178 : 112}
             empty={
               <S.Empty title="No orders match">
@@ -593,22 +653,26 @@ function Orders({ go, tight }: { tight: boolean; go: (v: string) => void }) {
   )
 }
 
-const Hold = ({ kind }: { kind: "Dialog" | "Sheet" | "Drawer" }) => {
-  const [o, set] = useState(false)
-  const P = S[kind]
-  return (
-    <div className="mini">
-      <S.Stage title="Page">
-        <div className="minipage">
-          <p className="soft">The page itself</p>
-          <Button onClick={() => set(!o)}>Open {kind.toLowerCase()}</Button>
-        </div>
-        <P open={o} onOpenChange={set} title={kind}>
-          <p className="soft">Drag the header {kind === "Drawer" ? "down" : "right"}, or press Escape.</p>
-        </P>
-      </S.Stage>
-    </div>
-  )
+const Hold = ({kind}:{kind:"Dialog"|"Sheet"|"Drawer"})=>{
+const [open,setOpen]=useState(false)
+const [paper,setPaper]=useState("Cotton")
+const [time,setTime]=useState("14:30")
+const [approved,approve]=useState(false)
+const P=S[kind]
+const title=kind==="Sheet"?"Paper stock":kind==="Drawer"?"Pickup time":"Review proof"
+return <div className="mini proof-stage">
+<S.Stage title="Proof">
+ <div className="minipage">
+ <div className="proof-art" aria-hidden><i/><i/><i/></div>
+ <div className="proof-row"><div><strong>Studio poster</strong><small>{kind==="Sheet"?paper:kind==="Drawer"?time:approved?"Approved":"Proof 03"}</small></div>
+ <Button onClick={()=>setOpen(true)}>Open {kind.toLowerCase()}</Button></div>
+ </div>
+ <P open={open} onOpenChange={setOpen} title={title}>
+ {kind==="Sheet"?<S.RadioGroup label="Paper stock" options={[{label:"Cotton",hint:"300 gsm",value:"Cotton"},{label:"Tracing",hint:"90 gsm",value:"Tracing"},{label:"Card",hint:"250 gsm",value:"Card"}]} value={paper} onValueChange={setPaper}/>:kind==="Drawer"?
+ <S.TimeInput label="Pickup time" value={time} onValueChange={setTime}/>:<div className="stack"><p className="soft">Studio poster · 100 copies on cotton rag</p><Button tone="act" icon={<S.CheckIcon/>} onClick={()=>{approve(!approved);setOpen(false)}}>{approved?"Reopen proof":"Approve proof"}</Button></div>}
+ </P>
+</S.Stage>
+</div>
 }
 const Chat = () => {
   const [m, set] = useState(["Proof is ready.", "The red looks heavy.", "I can cut it by a tenth."])
@@ -676,10 +740,11 @@ const G: Record<string, () => ReactNode> = {
   Sentence: () => <Order />,
   Tape: () => <S.Tape label="Copies" min={1} max={120} defaultValue={40} />,
   "Alert Dialog": () => (
-    <S.Confirm
+    <S.AlertDialog
       icon={<S.TrashIcon />}
       label="Delete 3 proofs"
       question="Delete 3 proofs?"
+ description="These files will leave your review queue. You can undo this action."
       confirm="Delete"
       done="3 proofs deleted"
       onConfirm={() => wait(500)}
@@ -759,7 +824,15 @@ const G: Record<string, () => ReactNode> = {
   Calendar: () => <S.Calendar defaultValue="2027-01-14" />,
   Card: () => (
     <S.Card title="Cotton rag" style={{ background: "var(--sl-sheet)" }}>
-      <p className="soft">Soft and heavy, 300 gsm.</p>
+      <div className="stocks" aria-hidden>
+        <i />
+        <i />
+        <i />
+      </div>
+      <div className="spec">
+        <span>Soft, uncoated</span>
+        <S.Badge>300 gsm</S.Badge>
+      </div>
     </S.Card>
   ),
   Carousel: () => (
@@ -786,16 +859,45 @@ const G: Record<string, () => ReactNode> = {
   Command: () => (
     <S.Command
       label="Commands"
-      rows={3}
-      items={acts
-        .concat({ label: "New order", onSelect: () => report("New order started.") })
-        .map((a) => ({ value: a.label, label: a.label, onSelect: a.onSelect }))}
+      rows={4}
+      placeholder="Find an action or page"
+      items={[
+        {
+          label: "Open orders",
+          value: "orders",
+          hint: "Page",
+          icon: <S.TrayIcon />,
+          onSelect: () => {
+            location.hash = "orders"
+          },
+        },
+        {
+          label: "Install Slat",
+          value: "install",
+          hint: "Page",
+          icon: <S.DownloadIcon />,
+          onSelect: () => {
+            location.hash = "install"
+          },
+        },
+        ...acts.map((a) => ({ ...a, value: a.label, hint: "Proof" })),
+      ]}
     />
   ),
   "Context Menu": () => (
     <S.ContextMenu label="Proof actions" items={acts}>
       <div tabIndex={0} className="target" role="group" aria-label="Proof 3, right-click for actions">
-        Right-click this proof
+        <S.FileIcon size={24} />
+        <span>
+          Proof 03.pdf<small>Right-click or tap the menu</small>
+        </span>
+        <S.IconButton
+          icon={<S.MoreIcon />}
+          label="Proof menu"
+          onClick={(e) =>
+            e.currentTarget.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true }))
+          }
+        />
       </div>
     </S.ContextMenu>
   ),
@@ -804,7 +906,7 @@ const G: Record<string, () => ReactNode> = {
       label="Recent orders"
       rows={few}
       rowKey={rowKey}
-      height={186}
+      height="calc(42px + 3 * var(--sl-table-row,48px))"
       minWidth={232}
       columns={fewCols}
       detail={(o) => (
@@ -815,6 +917,7 @@ const G: Record<string, () => ReactNode> = {
       detailHeight={48}
     />
   ),
+  "Time Input": () => <S.TimeInput label="Pickup time" defaultValue="14:30"/>,
   "Date Picker": () => <S.DatePicker label="Due" defaultValue="2027-01-14" />,
   Dialog: () => <Hold kind="Dialog" />,
   Sheet: () => <Hold kind="Sheet" />,
@@ -991,17 +1094,17 @@ const G: Record<string, () => ReactNode> = {
       <thead>
         <tr>
           <th>Paper</th>
-          <th>Weight</th>
+          <th data-num>Weight</th>
         </tr>
       </thead>
       <tbody>
         <tr>
           <td>Cotton rag</td>
-          <td>300 gsm</td>
+          <td data-num>300 gsm</td>
         </tr>
         <tr>
           <td>Card</td>
-          <td>250 gsm</td>
+          <td data-num>250 gsm</td>
         </tr>
       </tbody>
     </S.Table>
@@ -1386,7 +1489,7 @@ const sets: [string, string[]][] = [
       "Label",
       "Slider",
       "Tape",
-      "Date Picker",
+      "Date Picker","Time Input",
       "Date Range",
       "Calendar",
     ],
@@ -1688,7 +1791,7 @@ const Install = () => (
       />
       <S.CodeBlock
         title="Your root layout"
-        code={`import "@/components/slat/slat.css"\n\n<body className="sl" data-density="compact">`}
+        code={`import "@/components/slat/slat.css"\n\n<body className="sl" data-density="default" data-finish="matte">`}
       />
       <S.CodeBlock
         title="Make it yours"
@@ -1710,7 +1813,14 @@ const views = ["home", "components", "orders", "install"],
     orders: "Example app",
     install: "Install",
   }
-type Saved = { dark?: boolean; tight?: boolean; accent?: string }
+type Saved = {
+  dark?: boolean
+  tight?: boolean
+  accent?: string
+  density?: string
+  finish?: string
+  position?: S.ToastPosition
+}
 const accents: [string, number, number][] = [
   ["Violet", 288, 1],
   ["Cobalt", 264, 1],
@@ -1744,7 +1854,11 @@ function App({ saved }: { saved: Saved }) {
         ? document.documentElement.dataset.theme === "dark"
         : matchMedia("(prefers-color-scheme: dark)").matches),
   )
-  const [tight, setTight] = useState(saved.tight ?? false),
+  const [density, setDensity] = useState(saved.density ?? (saved.tight ? "compact" : "default")),
+    [finish, setFinish] = useState(saved.finish ?? "matte"),
+    [position, setPosition] = useState<S.ToastPosition>(saved.position ?? "bottom-right"),
+    [styling, showStyle] = useState(false),
+    styleButton = useRef<HTMLButtonElement>(null),
     [accent, setAccent] = useState(accents.some((a) => a[0] === saved.accent) ? saved.accent! : "Violet")
   useEffect(() => {
     const f = () => setView(read())
@@ -1766,7 +1880,8 @@ function App({ saved }: { saved: Saved }) {
     const h = document.documentElement,
       [, hue, c] = accents.find((a) => a[0] === accent)!
     h.dataset.theme = dark ? "dark" : "light"
-    h.dataset.density = tight ? "compact" : ""
+    h.dataset.density = density
+    h.dataset.finish = finish
     if (accent === "Ink") {
       h.dataset.accent = "ink"
       h.style.removeProperty("--sl-hue")
@@ -1776,8 +1891,8 @@ function App({ saved }: { saved: Saved }) {
       h.style.setProperty("--sl-hue", String(hue))
       h.style.setProperty("--sl-chroma", String(c))
     }
-    ;(window as any).claude?.hot?.snapshot?.(() => ({ dark, tight, accent }))
-  }, [dark, tight, accent])
+    ;(window as any).claude?.hot?.snapshot?.(() => ({ dark, density, finish, position, accent }))
+  }, [dark, density, finish, position, accent])
   // the viewer around this page has its own light and dark: follow it when it changes
   useEffect(() => {
     const o = new MutationObserver(() => {
@@ -1814,6 +1929,80 @@ function App({ saved }: { saved: Saved }) {
           ))}
         </nav>
         <div className="look">
+          <S.IconButton
+            ref={styleButton}
+            icon={<S.SlatsIcon size={20} />}
+            label="Appearance"
+            aria-expanded={styling}
+            aria-haspopup="dialog"
+            onClick={() => showStyle(!styling)}
+          />
+          <S.Joined
+            anchor={styleButton}
+            open={styling}
+            onClose={() => showStyle(false)}
+            copy={<S.SlatsIcon size={20} />}
+            align="end"
+            label="Appearance"
+            role="dialog"
+            focus
+          >
+            <div className="appearance">
+              <strong>Density</strong>
+              <Select
+                label="Density"
+                value={density}
+                onValueChange={(v) => {
+                  setDensity(v)
+                  mine({ density: v })
+                }}
+                options={["Compact", "Default", "Spacious"].map((label) => ({
+                  value: label.toLowerCase(),
+                  label,
+                }))}
+              />
+              <strong>Finish</strong>
+              <Select
+                label="Finish"
+                value={finish}
+                onValueChange={(v) => {
+                  setFinish(v)
+                  mine({ finish: v })
+                }}
+                options={[
+                  { value: "matte", label: "Matte" },
+                  { value: "glossy", label: "Glossy" },
+                ]}
+              />
+              <strong>Notifications</strong>
+              <div className="positions">
+                {(
+                  [
+                    "top-left",
+                    "top-center",
+                    "top-right",
+                    "bottom-left",
+                    "bottom-center",
+                    "bottom-right",
+                  ] as const
+                ).map((pos) => (
+                  <button
+                    type="button"
+                    key={pos}
+                    aria-pressed={position === pos}
+                    aria-label={pos.replace("-", " ")}
+                    onClick={() => {
+                      setPosition(pos)
+                      mine({ position: pos })
+                      report("Notifications appear here.")
+                    }}
+                  >
+                    <i />
+                  </button>
+                ))}
+              </div>
+            </div>
+          </S.Joined>
           <S.DropdownMenu
             iconOnly
             align="end"
@@ -1851,28 +2040,12 @@ function App({ saved }: { saved: Saved }) {
         ) : view === "components" ? (
           <Gallery />
         ) : view === "orders" ? (
-          <Orders tight={tight} go={go} />
+          <Orders density={density} go={go} />
         ) : (
           <Install />
         )}
       </main>
-      <footer className="foot" data-quiet={view !== "orders" || undefined}>
-        <S.Ledger idle={view === "orders" ? "What you do shows up here" : null} />
-        {view === "orders" && (
-          <span className="size">
-            <Select
-              soft
-              label="Size"
-              value={tight ? "Compact" : "Regular"}
-              onValueChange={(v) => {
-                setTight(v === "Compact")
-                mine({ tight: v === "Compact" })
-              }}
-              options={opt("Regular", "Compact")}
-            />
-          </span>
-        )}
-      </footer>
+      <S.Toaster position={position} />
     </div>
   )
 }

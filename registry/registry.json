@@ -370,7 +370,7 @@
       "name": "alert-dialog",
       "type": "registry:component",
       "title": "Alert Dialog",
-      "description": "The button grows into the question, then the result.",
+      "description": "Confirm a decision with a safe default and optional undo.",
       "registryDependencies": [
         "@slat/action"
       ],
@@ -540,7 +540,7 @@
       "name": "command",
       "type": "registry:component",
       "title": "Command",
-      "description": "Search everything. Put it anywhere.",
+      "description": "Filter actions, move with the arrow keys and run with Enter.",
       "registryDependencies": [
         "@slat/choice"
       ],
@@ -900,7 +900,7 @@
       "name": "spinner",
       "type": "registry:component",
       "title": "Spinner",
-      "description": "Something is happening.",
+      "description": "Three slats pulse in sequence while work continues.",
       "registryDependencies": [
         "@slat/show"
       ],
@@ -940,7 +940,7 @@
       "name": "toast",
       "type": "registry:component",
       "title": "Toast",
-      "description": "One line at the bottom that keeps history.",
+      "description": "A temporary message in one of six screen positions.",
       "registryDependencies": [
         "@slat/report"
       ],

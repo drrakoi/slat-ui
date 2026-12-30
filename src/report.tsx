@@ -1,6 +1,6 @@
 "use client"
-import { useId, useState, useSyncExternalStore } from "react"
-import { CheckIcon, WarnIcon } from "./icons"
+import { useEffect, useId, useState, useSyncExternalStore } from "react"
+import { CheckIcon, CloseIcon, WarnIcon } from "./icons"
 import { Fold } from "./fold"
 
 export type Report = { id: number; text: string; at: number; tone?: "warn"; undo?: () => void }
@@ -18,7 +18,17 @@ export function report(text: string, o: { tone?: "warn"; undo?: () => void } = {
 }
 export const toast = report
 
-/** Replaces Toast. One line in your layout, usually at the bottom. It covers nothing, never times out, and keeps history. */
+function subscribe(f: () => void) {
+  subs.add(f)
+  return () => {
+    subs.delete(f)
+  }
+}
+function undo(r: Report) {
+  r.undo?.()
+  put(log.map((x) => (x.id === r.id ? { ...x, undo: undefined, text: r.text + " Undone." } : x)))
+}
+/** Activity history. One line in your layout, usually at the bottom. It covers nothing, never times out, and keeps history. */
 export function Ledger({
   idle = "Nothing new.",
 }: {
@@ -26,22 +36,13 @@ export function Ledger({
     string | null
 }) {
   const all = useSyncExternalStore(
-    (f) => {
-      subs.add(f)
-      return () => {
-        subs.delete(f)
-      }
-    },
+    subscribe,
     () => log,
     () => none,
   )
   const [open, setOpen] = useState(false),
     id = useId(),
     last = all[0]
-  const undo = (r: Report) => {
-    r.undo?.()
-    put(log.map((x) => (x.id === r.id ? { ...x, undo: undefined, text: `${x.text} Undone.` } : x)))
-  }
   return (
     <section className={!last && idle === null ? "sl-vh" : "sl-ledger"} aria-label="Activity">
       <div>
@@ -81,4 +82,57 @@ export function Ledger({
     </section>
   )
 }
-export const Toaster = Ledger
+export type ToastPosition = `${"top" | "bottom"}-${"left" | "center" | "right"}`
+export function Toaster({
+  position = "bottom-right",
+  duration = 4500,
+}: { position?: ToastPosition; duration?: number; idle?: string | null } = {}) {
+  const all = useSyncExternalStore(
+    subscribe,
+    () => log,
+    () => none,
+  )
+  const [since] = useState(() => Date.now())
+  const [now, tick] = useState(since)
+  const [hidden, hide] = useState<number[]>([])
+  const visible = all
+    .filter((r) => r.at >= since && r.at + duration > now && !hidden.includes(r.id))
+    .slice(0, 3)
+  const next = visible.at(-1)?.at
+  useEffect(() => {
+    if (next === undefined) return
+    const timer = setTimeout(
+      () => tick(Math.max(Date.now(), next + duration)),
+      Math.max(0, next + duration - Date.now()),
+    )
+    return () => clearTimeout(timer)
+  }, [next, duration])
+  if (!visible.length) return null
+  return (
+    <aside className="sl-toaster" data-position={position} aria-label="Notifications" aria-live="polite">
+      {visible.map((r) => {
+        const dismiss = () => hide((ids) => [r.id, ...ids.slice(0, 99)])
+        return (
+          <div key={r.id} className="sl-toast" data-tone={r.tone}>
+            {r.tone ? <WarnIcon /> : <CheckIcon className="sl-draw" />}
+            <span>{r.text}</span>
+            {r.undo && (
+              <button
+                type="button"
+                onClick={() => {
+                  dismiss()
+                  undo(r)
+                }}
+              >
+                Undo
+              </button>
+            )}
+            <button type="button" aria-label="Dismiss" onClick={dismiss}>
+              <CloseIcon size={16} />
+            </button>
+          </div>
+        )
+      })}
+    </aside>
+  )
+}

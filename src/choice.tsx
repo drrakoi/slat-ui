@@ -12,7 +12,16 @@ import {
 } from "react"
 import { useControlled, cx, useIsoLayoutEffect } from "./core"
 import { Joined, rove } from "./join"
-import { CheckIcon, CloseIcon, DownIcon, SearchIcon, UpDownIcon } from "./icons"
+import {
+  CheckIcon,
+  CloseIcon,
+  DownIcon,
+  SearchIcon,
+  UpDownIcon,
+  StackIcon,
+  CommandIcon,
+  ReturnIcon,
+} from "./icons"
 import { Fuse, useGlide } from "./motion"
 import { Box, useField } from "./text"
 
@@ -304,12 +313,7 @@ export function MultiCombobox({
         if (!e.currentTarget.contains(e.relatedTarget)) close()
       }}
     >
-      <Box
-        innerRef={box}
-        bad={!!f["aria-invalid"]}
-        className="sl-tokens"
-        after={open && query ? s.count : undefined}
-      >
+      <Box innerRef={box} bad={!!f["aria-invalid"]} className="sl-tokens" after={open ? s.count : undefined}>
         <span
           ref={glide}
           className="sl-token-row"
@@ -366,12 +370,12 @@ export function MultiCombobox({
             onKeyDown={(e) => {
               if (e.key === "Escape" && open) {
                 e.stopPropagation()
-                setOpen(false)
+                close()
               } else if (e.key === "Backspace" && !query && v.length) set(v.slice(0, -1))
               else if (!open && e.key === "ArrowDown") {
                 e.preventDefault()
                 setOpen(true)
-              } else if (open && s.onKey(e.key)) e.preventDefault()
+              } else if (open && !e.nativeEvent.isComposing && s.onKey(e.key)) e.preventDefault()
             }}
           />
         </span>
@@ -514,8 +518,7 @@ export function NativeSelect({
 }
 
 /* ---- long lists. Only the visible rows exist in the page. ---- */
-const ROW = 40,
-  PAD = 6
+const PAD = 6
 const has = (c: string | string[] | undefined, v: string) => (Array.isArray(c) ? c.includes(v) : c === v)
 /** Input plus filtered, virtual list. Shared by Combobox and Command. */
 export function useSieve(
@@ -532,10 +535,11 @@ export function useSieve(
     if (!q) return options
     const start: Option[] = [],
       rest: Option[] = []
+    const words = q.split(/\s+/)
     for (const o of options) {
       const l = o.label.toLowerCase()
       if (l.startsWith(q)) start.push(o)
-      else if (l.includes(q) || o.hint?.toLowerCase().includes(q)) rest.push(o)
+      else if (words.every((word) => l.includes(word) || o.hint?.toLowerCase().includes(word))) rest.push(o)
     }
     return start.concat(rest)
   }, [options, q])
@@ -544,6 +548,17 @@ export function useSieve(
   const [top, setTop] = useState(0)
   const list = useRef<HTMLDivElement>(null)
   const id = useId()
+  const [rowHeight, measure] = useState(40)
+  const cursor = useRef<HTMLElement>(null)
+  useIsoLayoutEffect(() => {
+    const el = cursor.current
+    if (!open || !el) return
+    const update = () => measure(el.offsetHeight || 40)
+    update()
+    const ro = new ResizeObserver(update)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [open, !!found.length])
   const first = useMemo(
     () =>
       Math.max(
@@ -555,10 +570,10 @@ export function useSieve(
   useIsoLayoutEffect(() => {
     if (!open) return
     setActive(first)
-    const top = Math.max(0, first - rows + 1) * ROW
+    const top = Math.max(0, first - rows + 1) * rowHeight
     setTop(top)
     if (list.current) list.current.scrollTop = top
-  }, [q, first, open, rows])
+  }, [q, first, open, rows, rowHeight])
   const move = (i: number) => {
     let n = Math.max(0, Math.min(found.length - 1, i))
     const el = list.current
@@ -566,9 +581,9 @@ export function useSieve(
     if (!found[n]) return
     setActive(n)
     if (el) {
-      if (n * ROW < el.scrollTop) el.scrollTop = n * ROW
-      else if ((n + 1) * ROW + PAD * 2 > el.scrollTop + el.clientHeight)
-        el.scrollTop = (n + 1) * ROW + PAD * 2 - el.clientHeight
+      if (n * rowHeight < el.scrollTop) el.scrollTop = n * rowHeight
+      else if ((n + 1) * rowHeight + PAD * 2 > el.scrollTop + el.clientHeight)
+        el.scrollTop = (n + 1) * rowHeight + PAD * 2 - el.clientHeight
       setTop(el.scrollTop)
     }
   }
@@ -584,7 +599,7 @@ export function useSieve(
     } else return false
     return true
   }
-  const from = Math.max(0, Math.floor(top / ROW) - 3),
+  const from = Math.max(0, Math.floor(top / rowHeight) - 3),
     to = Math.min(found.length, from + rows + 7)
   const count = (
     <small role="status">
@@ -612,13 +627,14 @@ export function useSieve(
         aria-label={label}
         aria-multiselectable={stay || undefined}
         tabIndex={-1}
-        style={{ height: Math.min(rows, found.length) * ROW + PAD * 2 }}
+        style={{ height: Math.min(rows, found.length) * rowHeight + PAD * 2 }}
         onScroll={(e) => setTop(e.currentTarget.scrollTop)}
       >
-        <div role="presentation" style={{ height: found.length * ROW + PAD * 2 }}>
+        <div role="presentation" style={{ height: found.length * rowHeight + PAD * 2 }}>
           <i
             className="sl-cursor"
-            style={{ height: ROW, transform: `translateY(${active * ROW + PAD}px)` }}
+            ref={cursor}
+            style={{ transform: `translateY(${active * rowHeight + PAD}px)` }}
           />
           {found.slice(from, to).map((o, k) => {
             const i = from + k
@@ -633,21 +649,39 @@ export function useSieve(
                 aria-posinset={i + 1}
                 data-active={i === active}
                 className="sl-opt"
-                style={{ top: i * ROW + PAD, height: ROW }}
+                style={{ top: i * rowHeight + PAD, height: rowHeight }}
                 onPointerDown={(e) => e.preventDefault()}
                 onPointerMove={() => !o.disabled && i !== active && setActive(i)}
                 onClick={() => !o.disabled && pick(o)}
               >
+                {o.icon ?? (
+                  <span aria-hidden className="sl-initial">
+                    {o.label.slice(0, 1).toUpperCase()}
+                  </span>
+                )}
                 <span>{o.label}</span>
                 {o.hint && <small>{o.hint}</small>}
-                <i>{has(chosen, o.value) && <CheckIcon size={16} className="sl-draw" />}</i>
+                <i>
+                  {has(chosen, o.value) ? (
+                    <CheckIcon size={16} className="sl-draw" />
+                  ) : (
+                    i === active && <ReturnIcon size={15} />
+                  )}
+                </i>
               </div>
             )
           })}
         </div>
       </div>
     )
-  return { onKey, render, count, id, activeId: active >= from && active < to ? `${id}-${active}` : undefined }
+  return {
+    onKey,
+    render,
+    count,
+    id,
+    current: found[active],
+    activeId: active >= from && active < to ? `${id}-${active}` : undefined,
+  }
 }
 /** The classic select: a field that shows the choice, with the list joined under it. For 4 to 15 options. */
 export function Picker({
@@ -694,8 +728,9 @@ export function Picker({
           }
         }}
       >
-        {now?.icon}
+        {now?.icon ?? <StackIcon />}
         <span data-empty={!now || undefined}>{now?.label ?? placeholder}</span>
+        {now?.hint && <small>{now.hint}</small>}
         <DownIcon size={16} className="sl-flip" />
       </button>
       {name && <input type="hidden" disabled={disabled} name={name} value={v} />}
@@ -710,10 +745,19 @@ export function Picker({
         focus
       >
         <div
-          className="sl-menu"
+          className="sl-menu sl-pick-list"
           onKeyDown={(e) => {
             if (e.key === "Tab") setOpen(false)
             rove(e, "[role=option]:not(:disabled)")
+            if (e.key.length === 1 && e.key.trim() && !e.altKey && !e.ctrlKey && !e.metaKey) {
+              const buttons = [
+                ...e.currentTarget.querySelectorAll<HTMLButtonElement>("button:not(:disabled)"),
+              ]
+              const start = buttons.indexOf(document.activeElement as HTMLButtonElement) + 1
+              ;[...buttons.slice(start), ...buttons.slice(0, start)]
+                .find((b) => b.textContent?.trim().toLowerCase().startsWith(e.key.toLowerCase()))
+                ?.focus()
+            }
           }}
         >
           {options.map((o) => (
@@ -726,10 +770,12 @@ export function Picker({
               className="sl-item-btn"
               onClick={() => take(o)}
             >
+              <i className="sl-stop" aria-hidden>
+                {o.value === v && <CheckIcon size={14} />}
+              </i>
               {o.icon}
               <span>{o.label}</span>
               {o.hint && <small>{o.hint}</small>}
-              <i>{o.value === v && <CheckIcon size={16} />}</i>
             </button>
           ))}
         </div>
@@ -781,7 +827,18 @@ export function Combobox({
       <Box
         innerRef={box}
         bad={!!f["aria-invalid"]}
-        after={open && query ? s.count : <UpDownIcon size={16} />}
+        before={
+          open ? (
+            <SearchIcon size={17} />
+          ) : (
+            (chosen?.icon ?? (
+              <span aria-hidden className="sl-initial">
+                {chosen?.label.slice(0, 1).toUpperCase() ?? <SearchIcon size={15} />}
+              </span>
+            ))
+          )
+        }
+        after={open ? s.count : <UpDownIcon size={16} />}
       >
         <input
           {...f}
@@ -808,7 +865,7 @@ export function Combobox({
             } else if (!open && e.key === "ArrowDown") {
               e.preventDefault()
               setOpen(true)
-            } else if (open && s.onKey(e.key)) e.preventDefault()
+            } else if (open && !e.nativeEvent.isComposing && s.onKey(e.key)) e.preventDefault()
           }}
         />
       </Box>
@@ -838,10 +895,18 @@ export function Command({
   useEffect(() => {
     if (autoFocus) field.current?.focus({ preventScroll: true })
   }, [autoFocus])
-  const s = useSieve(items, query, (o) => (o as (typeof items)[number]).onSelect(), rows)
+  const s = useSieve(
+    items,
+    query,
+    (o) => {
+      setQuery("")
+      ;(o as (typeof items)[number]).onSelect()
+    },
+    rows,
+  )
   return (
     <div className="sl-combo sl-command">
-      <Box before={<SearchIcon size={16} />} after={query ? s.count : undefined}>
+      <Box before={<CommandIcon size={19} />} after={s.count}>
         <input
           ref={field}
           data-autofocus={autoFocus || undefined}
@@ -857,11 +922,25 @@ export function Command({
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           onKeyDown={(e) => {
-            if (s.onKey(e.key)) e.preventDefault()
+            if (e.nativeEvent.isComposing) return
+            if (e.key === "Escape" && query) {
+              e.stopPropagation()
+              setQuery("")
+            } else if (s.onKey(e.key)) e.preventDefault()
           }}
         />
       </Box>
       {s.render(label)}
+      <div className="sl-command-end">
+        <span>
+          <kbd>↑</kbd>
+          <kbd>↓</kbd> Move
+        </span>
+        <button type="button" disabled={!s.current || s.current.disabled} onClick={() => s.onKey("Enter")}>
+          <span>{s.current?.label ?? "Run"}</span>
+          <ReturnIcon size={15} />
+        </button>
+      </div>
     </div>
   )
 }
