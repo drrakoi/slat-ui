@@ -1,0 +1,11 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "select",
+  "type": "registry:component",
+  "title": "Select",
+  "description": "One of a few, all in view. Slide across it.",
+  "registryDependencies": [
+    "@slat/choice"
+  ],
+  "files": []
+}

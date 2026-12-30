@@ -1,0 +1,11 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "popover",
+  "type": "registry:component",
+  "title": "Popover",
+  "description": "More about something, joined to its words.",
+  "registryDependencies": [
+    "@slat/fold"
+  ],
+  "files": []
+}

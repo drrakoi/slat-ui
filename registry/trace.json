@@ -1,0 +1,11 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "trace",
+  "type": "registry:component",
+  "title": "Trace",
+  "description": "What ran, when and for how long.",
+  "registryDependencies": [
+    "@slat/chat"
+  ],
+  "files": []
+}

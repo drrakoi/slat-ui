@@ -1,0 +1,11 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chart",
+  "type": "registry:component",
+  "title": "Chart",
+  "description": "The caption reads the bar you point at.",
+  "registryDependencies": [
+    "@slat/show"
+  ],
+  "files": []
+}

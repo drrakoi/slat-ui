@@ -1,0 +1,11 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "attachment",
+  "type": "registry:component",
+  "title": "Attachment",
+  "description": "A file, its progress, and Remove.",
+  "registryDependencies": [
+    "@slat/chat"
+  ],
+  "files": []
+}

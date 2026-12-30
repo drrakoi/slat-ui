@@ -1,0 +1,11 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sheet",
+  "type": "registry:component",
+  "title": "Sheet",
+  "description": "Shares the room, so both sides stay usable.",
+  "registryDependencies": [
+    "@slat/stage"
+  ],
+  "files": []
+}

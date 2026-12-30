@@ -1,0 +1,11 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "drawer",
+  "type": "registry:component",
+  "title": "Drawer",
+  "description": "Shares the room from below.",
+  "registryDependencies": [
+    "@slat/stage"
+  ],
+  "files": []
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "resizable",
+  "type": "registry:component",
+  "title": "Resizable",
+  "description": "Drag the bar, or use arrow keys.",
+  "registryDependencies": [
+    "@slat/stage"
+  ],
+  "files": []
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "all",
+  "type": "registry:component",
+  "title": "All of Slat",
+  "registryDependencies": [
+    "@slat/core",
+    "@slat/shape",
+    "@slat/motion",
+    "@slat/icons",
+    "@slat/join",
+    "@slat/fold",
+    "@slat/action",
+    "@slat/text",
+    "@slat/choice",
+    "@slat/number",
+    "@slat/stage",
+    "@slat/panels",
+    "@slat/table",
+    "@slat/date",
+    "@slat/show",
+    "@slat/chat",
+    "@slat/form",
+    "@slat/sentence",
+    "@slat/report"
+  ],
+  "files": [
+    {
+      "path": "src/index.ts",
+      "content": "export * from \"./core\"\nexport * from \"./fold\"\nexport * from \"./action\"\nexport * from \"./text\"\nexport * from \"./choice\"\nexport * from \"./number\"\nexport * from \"./stage\"\nexport * from \"./panels\"\nexport * from \"./table\"\nexport * from \"./date\"\nexport * from \"./show\"\nexport * from \"./chat\"\nexport * from \"./report\"\nexport * from \"./motion\"\nexport * from \"./icons\"\nexport * from \"./shape\"\nexport * from \"./form\"\nexport * from \"./join\"\nexport * from \"./sentence\"\n",
+      "type": "registry:component",
+      "target": "components/slat/index.ts"
+    }
+  ]
+}

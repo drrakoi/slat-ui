@@ -1,0 +1,11 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toast",
+  "type": "registry:component",
+  "title": "Toast",
+  "description": "One line at the bottom that keeps history.",
+  "registryDependencies": [
+    "@slat/report"
+  ],
+  "files": []
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "textarea",
+  "type": "registry:component",
+  "title": "Textarea",
+  "description": "Grows with the text.",
+  "registryDependencies": [
+    "@slat/text"
+  ],
+  "files": []
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "radio-group",
+  "type": "registry:component",
+  "title": "Radio Group",
+  "description": "One of several, with explanations.",
+  "registryDependencies": [
+    "@slat/choice"
+  ],
+  "files": []
+}

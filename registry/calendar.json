@@ -1,0 +1,11 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "calendar",
+  "type": "registry:component",
+  "title": "Calendar",
+  "description": "One day, with arrow keys and limits.",
+  "registryDependencies": [
+    "@slat/date"
+  ],
+  "files": []
+}

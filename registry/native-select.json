@@ -1,0 +1,11 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "native-select",
+  "type": "registry:component",
+  "title": "Native Select",
+  "description": "The system picker in a matching field.",
+  "registryDependencies": [
+    "@slat/choice"
+  ],
+  "files": []
+}

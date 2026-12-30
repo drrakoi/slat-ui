@@ -1,0 +1,11 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "date-picker",
+  "type": "registry:component",
+  "title": "Date Picker",
+  "description": "Type a date, or open the calendar.",
+  "registryDependencies": [
+    "@slat/date"
+  ],
+  "files": []
+}

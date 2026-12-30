@@ -1,0 +1,11 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "picker",
+  "type": "registry:component",
+  "title": "Picker",
+  "description": "The classic select. The list stays joined to its field.",
+  "registryDependencies": [
+    "@slat/choice"
+  ],
+  "files": []
+}

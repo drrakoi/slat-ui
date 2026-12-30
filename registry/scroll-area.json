@@ -1,0 +1,11 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scroll-area",
+  "type": "registry:component",
+  "title": "Scroll Area",
+  "description": "Native scrolling, thin bar.",
+  "registryDependencies": [
+    "@slat/show"
+  ],
+  "files": []
+}

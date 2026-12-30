@@ -1,0 +1,11 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "date-range",
+  "type": "registry:component",
+  "title": "Date Range",
+  "description": "Two presses, and the days join.",
+  "registryDependencies": [
+    "@slat/date"
+  ],
+  "files": []
+}

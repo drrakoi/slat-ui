@@ -1,0 +1,11 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spinner",
+  "type": "registry:component",
+  "title": "Spinner",
+  "description": "Something is happening.",
+  "registryDependencies": [
+    "@slat/show"
+  ],
+  "files": []
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dropdown-menu",
+  "type": "registry:component",
+  "title": "Dropdown Menu",
+  "description": "A menu that grows out of its button.",
+  "registryDependencies": [
+    "@slat/action"
+  ],
+  "files": []
+}

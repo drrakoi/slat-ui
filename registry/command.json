@@ -1,0 +1,11 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "command",
+  "type": "registry:component",
+  "title": "Command",
+  "description": "Search everything. Put it anywhere.",
+  "registryDependencies": [
+    "@slat/choice"
+  ],
+  "files": []
+}

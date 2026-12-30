@@ -1,0 +1,1083 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "slat",
+  "homepage": "https://example.com",
+  "items": [
+    {
+      "name": "core",
+      "type": "registry:component",
+      "title": "Slat core",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/core.ts",
+          "type": "registry:component",
+          "target": "components/slat/core.ts"
+        },
+        {
+          "path": "src/slat.css",
+          "type": "registry:component",
+          "target": "components/slat/slat.css"
+        }
+      ]
+    },
+    {
+      "name": "shape",
+      "type": "registry:component",
+      "title": "Slat shape",
+      "dependencies": [],
+      "registryDependencies": [
+        "@slat/core"
+      ],
+      "files": [
+        {
+          "path": "src/shape.ts",
+          "type": "registry:component",
+          "target": "components/slat/shape.ts"
+        }
+      ]
+    },
+    {
+      "name": "motion",
+      "type": "registry:component",
+      "title": "Slat motion",
+      "dependencies": [],
+      "registryDependencies": [
+        "@slat/core",
+        "@slat/shape"
+      ],
+      "files": [
+        {
+          "path": "src/motion.tsx",
+          "type": "registry:component",
+          "target": "components/slat/motion.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icons",
+      "type": "registry:component",
+      "title": "Slat icons",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/icons.tsx",
+          "type": "registry:component",
+          "target": "components/slat/icons.tsx"
+        }
+      ]
+    },
+    {
+      "name": "join",
+      "type": "registry:component",
+      "title": "Slat join",
+      "dependencies": [],
+      "registryDependencies": [
+        "@slat/core",
+        "@slat/shape"
+      ],
+      "files": [
+        {
+          "path": "src/join.tsx",
+          "type": "registry:component",
+          "target": "components/slat/join.tsx"
+        }
+      ]
+    },
+    {
+      "name": "fold",
+      "type": "registry:component",
+      "title": "Slat fold",
+      "dependencies": [],
+      "registryDependencies": [
+        "@slat/core",
+        "@slat/icons",
+        "@slat/join"
+      ],
+      "files": [
+        {
+          "path": "src/fold.tsx",
+          "type": "registry:component",
+          "target": "components/slat/fold.tsx"
+        }
+      ]
+    },
+    {
+      "name": "action",
+      "type": "registry:component",
+      "title": "Slat action",
+      "dependencies": [],
+      "registryDependencies": [
+        "@slat/core",
+        "@slat/icons",
+        "@slat/join",
+        "@slat/motion"
+      ],
+      "files": [
+        {
+          "path": "src/action.tsx",
+          "type": "registry:component",
+          "target": "components/slat/action.tsx"
+        }
+      ]
+    },
+    {
+      "name": "text",
+      "type": "registry:component",
+      "title": "Slat text",
+      "dependencies": [],
+      "registryDependencies": [
+        "@slat/core",
+        "@slat/icons"
+      ],
+      "files": [
+        {
+          "path": "src/text.tsx",
+          "type": "registry:component",
+          "target": "components/slat/text.tsx"
+        }
+      ]
+    },
+    {
+      "name": "choice",
+      "type": "registry:component",
+      "title": "Slat choice",
+      "dependencies": [],
+      "registryDependencies": [
+        "@slat/core",
+        "@slat/join",
+        "@slat/icons",
+        "@slat/motion",
+        "@slat/text"
+      ],
+      "files": [
+        {
+          "path": "src/choice.tsx",
+          "type": "registry:component",
+          "target": "components/slat/choice.tsx"
+        }
+      ]
+    },
+    {
+      "name": "number",
+      "type": "registry:component",
+      "title": "Slat number",
+      "dependencies": [],
+      "registryDependencies": [
+        "@slat/core",
+        "@slat/shape"
+      ],
+      "files": [
+        {
+          "path": "src/number.tsx",
+          "type": "registry:component",
+          "target": "components/slat/number.tsx"
+        }
+      ]
+    },
+    {
+      "name": "stage",
+      "type": "registry:component",
+      "title": "Slat stage",
+      "dependencies": [],
+      "registryDependencies": [
+        "@slat/icons",
+        "@slat/motion",
+        "@slat/core"
+      ],
+      "files": [
+        {
+          "path": "src/stage.tsx",
+          "type": "registry:component",
+          "target": "components/slat/stage.tsx"
+        }
+      ]
+    },
+    {
+      "name": "panels",
+      "type": "registry:component",
+      "title": "Slat panels",
+      "dependencies": [],
+      "registryDependencies": [
+        "@slat/core",
+        "@slat/shape",
+        "@slat/join",
+        "@slat/icons",
+        "@slat/motion"
+      ],
+      "files": [
+        {
+          "path": "src/panels.tsx",
+          "type": "registry:component",
+          "target": "components/slat/panels.tsx"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:component",
+      "title": "Slat table",
+      "dependencies": [],
+      "registryDependencies": [
+        "@slat/core",
+        "@slat/choice",
+        "@slat/icons"
+      ],
+      "files": [
+        {
+          "path": "src/table.tsx",
+          "type": "registry:component",
+          "target": "components/slat/table.tsx"
+        }
+      ]
+    },
+    {
+      "name": "date",
+      "type": "registry:component",
+      "title": "Slat date",
+      "dependencies": [],
+      "registryDependencies": [
+        "@slat/core",
+        "@slat/join",
+        "@slat/icons",
+        "@slat/motion",
+        "@slat/text"
+      ],
+      "files": [
+        {
+          "path": "src/date.tsx",
+          "type": "registry:component",
+          "target": "components/slat/date.tsx"
+        }
+      ]
+    },
+    {
+      "name": "show",
+      "type": "registry:component",
+      "title": "Slat show",
+      "dependencies": [],
+      "registryDependencies": [
+        "@slat/icons",
+        "@slat/core"
+      ],
+      "files": [
+        {
+          "path": "src/show.tsx",
+          "type": "registry:component",
+          "target": "components/slat/show.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chat",
+      "type": "registry:component",
+      "title": "Slat chat",
+      "dependencies": [],
+      "registryDependencies": [
+        "@slat/core",
+        "@slat/fold",
+        "@slat/icons",
+        "@slat/choice",
+        "@slat/show"
+      ],
+      "files": [
+        {
+          "path": "src/chat.tsx",
+          "type": "registry:component",
+          "target": "components/slat/chat.tsx"
+        }
+      ]
+    },
+    {
+      "name": "form",
+      "type": "registry:component",
+      "title": "Slat form",
+      "dependencies": [],
+      "registryDependencies": [
+        "@slat/core",
+        "@slat/action",
+        "@slat/fold",
+        "@slat/icons",
+        "@slat/motion",
+        "@slat/text"
+      ],
+      "files": [
+        {
+          "path": "src/form.tsx",
+          "type": "registry:component",
+          "target": "components/slat/form.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sentence",
+      "type": "registry:component",
+      "title": "Slat sentence",
+      "dependencies": [],
+      "registryDependencies": [
+        "@slat/icons",
+        "@slat/join",
+        "@slat/motion"
+      ],
+      "files": [
+        {
+          "path": "src/sentence.tsx",
+          "type": "registry:component",
+          "target": "components/slat/sentence.tsx"
+        }
+      ]
+    },
+    {
+      "name": "report",
+      "type": "registry:component",
+      "title": "Slat report",
+      "dependencies": [],
+      "registryDependencies": [
+        "@slat/icons",
+        "@slat/fold"
+      ],
+      "files": [
+        {
+          "path": "src/report.tsx",
+          "type": "registry:component",
+          "target": "components/slat/report.tsx"
+        }
+      ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:component",
+      "title": "Accordion",
+      "description": "Sections that open in place.",
+      "registryDependencies": [
+        "@slat/fold"
+      ],
+      "files": []
+    },
+    {
+      "name": "alert",
+      "type": "registry:component",
+      "title": "Alert",
+      "description": "A plain statement on a soft tint.",
+      "registryDependencies": [
+        "@slat/show"
+      ],
+      "files": []
+    },
+    {
+      "name": "alert-dialog",
+      "type": "registry:component",
+      "title": "Alert Dialog",
+      "description": "The button grows into the question, then the result.",
+      "registryDependencies": [
+        "@slat/action"
+      ],
+      "files": []
+    },
+    {
+      "name": "aspect-ratio",
+      "type": "registry:component",
+      "title": "Aspect Ratio",
+      "description": "Keeps a shape while the width changes.",
+      "registryDependencies": [
+        "@slat/show"
+      ],
+      "files": []
+    },
+    {
+      "name": "attachment",
+      "type": "registry:component",
+      "title": "Attachment",
+      "description": "A file, its progress, and Remove.",
+      "registryDependencies": [
+        "@slat/chat"
+      ],
+      "files": []
+    },
+    {
+      "name": "avatar",
+      "type": "registry:component",
+      "title": "Avatar",
+      "description": "A photo, or initials.",
+      "registryDependencies": [
+        "@slat/show"
+      ],
+      "files": []
+    },
+    {
+      "name": "badge",
+      "type": "registry:component",
+      "title": "Badge",
+      "description": "A short state, in words.",
+      "registryDependencies": [
+        "@slat/show"
+      ],
+      "files": []
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:component",
+      "title": "Breadcrumb",
+      "description": "Where you are and the way back.",
+      "registryDependencies": [
+        "@slat/panels"
+      ],
+      "files": []
+    },
+    {
+      "name": "bubble",
+      "type": "registry:component",
+      "title": "Bubble",
+      "description": "One message body.",
+      "registryDependencies": [
+        "@slat/chat"
+      ],
+      "files": []
+    },
+    {
+      "name": "button",
+      "type": "registry:component",
+      "title": "Button",
+      "description": "Runs async work and says how it went.",
+      "registryDependencies": [
+        "@slat/action"
+      ],
+      "files": []
+    },
+    {
+      "name": "button-group",
+      "type": "registry:component",
+      "title": "Button Group",
+      "description": "Related buttons, joined.",
+      "registryDependencies": [
+        "@slat/action"
+      ],
+      "files": []
+    },
+    {
+      "name": "calendar",
+      "type": "registry:component",
+      "title": "Calendar",
+      "description": "One day, with arrow keys and limits.",
+      "registryDependencies": [
+        "@slat/date"
+      ],
+      "files": []
+    },
+    {
+      "name": "card",
+      "type": "registry:component",
+      "title": "Card",
+      "description": "A surface with a title.",
+      "registryDependencies": [
+        "@slat/show"
+      ],
+      "files": []
+    },
+    {
+      "name": "carousel",
+      "type": "registry:component",
+      "title": "Carousel",
+      "description": "Native scrolling with Previous and Next.",
+      "registryDependencies": [
+        "@slat/panels"
+      ],
+      "files": []
+    },
+    {
+      "name": "chart",
+      "type": "registry:component",
+      "title": "Chart",
+      "description": "The caption reads the bar you point at.",
+      "registryDependencies": [
+        "@slat/show"
+      ],
+      "files": []
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:component",
+      "title": "Checkbox",
+      "description": "The tick draws itself. Mixed state too.",
+      "registryDependencies": [
+        "@slat/choice"
+      ],
+      "files": []
+    },
+    {
+      "name": "code-block",
+      "type": "registry:component",
+      "title": "Code Block",
+      "description": "Code with Copy.",
+      "registryDependencies": [
+        "@slat/show"
+      ],
+      "files": []
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:component",
+      "title": "Collapsible",
+      "description": "One section that opens in place.",
+      "registryDependencies": [
+        "@slat/fold"
+      ],
+      "files": []
+    },
+    {
+      "name": "combobox",
+      "type": "registry:component",
+      "title": "Combobox",
+      "description": "Type to narrow 10,000 names.",
+      "registryDependencies": [
+        "@slat/choice"
+      ],
+      "files": []
+    },
+    {
+      "name": "command",
+      "type": "registry:component",
+      "title": "Command",
+      "description": "Search everything. Put it anywhere.",
+      "registryDependencies": [
+        "@slat/choice"
+      ],
+      "files": []
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:component",
+      "title": "Context Menu",
+      "description": "Right-click: the menu grows from that point.",
+      "registryDependencies": [
+        "@slat/action"
+      ],
+      "files": []
+    },
+    {
+      "name": "data-table",
+      "type": "registry:component",
+      "title": "Data Table",
+      "description": "Rows open in place. Neighbors join when picked.",
+      "registryDependencies": [
+        "@slat/table"
+      ],
+      "files": []
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:component",
+      "title": "Date Picker",
+      "description": "Type a date, or open the calendar.",
+      "registryDependencies": [
+        "@slat/date"
+      ],
+      "files": []
+    },
+    {
+      "name": "dialog",
+      "type": "registry:component",
+      "title": "Dialog",
+      "description": "The page steps back beside it. Drag to return.",
+      "registryDependencies": [
+        "@slat/stage"
+      ],
+      "files": []
+    },
+    {
+      "name": "direction",
+      "type": "registry:component",
+      "title": "Direction",
+      "description": "Right-to-left layouts.",
+      "registryDependencies": [
+        "@slat/show"
+      ],
+      "files": []
+    },
+    {
+      "name": "drawer",
+      "type": "registry:component",
+      "title": "Drawer",
+      "description": "Shares the room from below.",
+      "registryDependencies": [
+        "@slat/stage"
+      ],
+      "files": []
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:component",
+      "title": "Dropdown Menu",
+      "description": "A menu that grows out of its button.",
+      "registryDependencies": [
+        "@slat/action"
+      ],
+      "files": []
+    },
+    {
+      "name": "empty",
+      "type": "registry:component",
+      "title": "Empty",
+      "description": "What to do when there is nothing.",
+      "registryDependencies": [
+        "@slat/show"
+      ],
+      "files": []
+    },
+    {
+      "name": "field",
+      "type": "registry:component",
+      "title": "Field",
+      "description": "Name, field and note, wired up for screen readers.",
+      "registryDependencies": [
+        "@slat/text"
+      ],
+      "files": []
+    },
+    {
+      "name": "hover-card",
+      "type": "registry:component",
+      "title": "Hover Card",
+      "description": "A card about a person or thing. Press to open.",
+      "registryDependencies": [
+        "@slat/fold"
+      ],
+      "files": []
+    },
+    {
+      "name": "input",
+      "type": "registry:component",
+      "title": "Input",
+      "description": "Clears itself and shows a hidden password.",
+      "registryDependencies": [
+        "@slat/text"
+      ],
+      "files": []
+    },
+    {
+      "name": "input-group",
+      "type": "registry:component",
+      "title": "Input Group",
+      "description": "An icon, unit or button inside the field.",
+      "registryDependencies": [
+        "@slat/text"
+      ],
+      "files": []
+    },
+    {
+      "name": "input-otp",
+      "type": "registry:component",
+      "title": "Input OTP",
+      "description": "One-time codes, one real field.",
+      "registryDependencies": [
+        "@slat/text"
+      ],
+      "files": []
+    },
+    {
+      "name": "item",
+      "type": "registry:component",
+      "title": "Item",
+      "description": "A row with something on each side.",
+      "registryDependencies": [
+        "@slat/show"
+      ],
+      "files": []
+    },
+    {
+      "name": "kbd",
+      "type": "registry:component",
+      "title": "Kbd",
+      "description": "A key.",
+      "registryDependencies": [
+        "@slat/show"
+      ],
+      "files": []
+    },
+    {
+      "name": "label",
+      "type": "registry:component",
+      "title": "Label",
+      "description": "A name for a control.",
+      "registryDependencies": [
+        "@slat/text"
+      ],
+      "files": []
+    },
+    {
+      "name": "marker",
+      "type": "registry:component",
+      "title": "Marker",
+      "description": "A quiet line in a conversation.",
+      "registryDependencies": [
+        "@slat/chat"
+      ],
+      "files": []
+    },
+    {
+      "name": "menubar",
+      "type": "registry:component",
+      "title": "Menubar",
+      "description": "A row of menus.",
+      "registryDependencies": [
+        "@slat/action"
+      ],
+      "files": []
+    },
+    {
+      "name": "message",
+      "type": "registry:component",
+      "title": "Message",
+      "description": "Who, what and when.",
+      "registryDependencies": [
+        "@slat/chat"
+      ],
+      "files": []
+    },
+    {
+      "name": "message-scroller",
+      "type": "registry:component",
+      "title": "Message Scroller",
+      "description": "Stays at the newest unless you scroll up.",
+      "registryDependencies": [
+        "@slat/chat"
+      ],
+      "files": []
+    },
+    {
+      "name": "native-select",
+      "type": "registry:component",
+      "title": "Native Select",
+      "description": "The system picker in a matching field.",
+      "registryDependencies": [
+        "@slat/choice"
+      ],
+      "files": []
+    },
+    {
+      "name": "navigation-menu",
+      "type": "registry:component",
+      "title": "Navigation Menu",
+      "description": "Links for a site, with groups.",
+      "registryDependencies": [
+        "@slat/panels"
+      ],
+      "files": []
+    },
+    {
+      "name": "pagination",
+      "type": "registry:component",
+      "title": "Pagination",
+      "description": "The current page says how many there are.",
+      "registryDependencies": [
+        "@slat/panels"
+      ],
+      "files": []
+    },
+    {
+      "name": "popover",
+      "type": "registry:component",
+      "title": "Popover",
+      "description": "More about something, joined to its words.",
+      "registryDependencies": [
+        "@slat/fold"
+      ],
+      "files": []
+    },
+    {
+      "name": "progress",
+      "type": "registry:component",
+      "title": "Progress",
+      "description": "How far, or just that it is moving.",
+      "registryDependencies": [
+        "@slat/number"
+      ],
+      "files": []
+    },
+    {
+      "name": "questionnaire",
+      "type": "registry:component",
+      "title": "Questionnaire",
+      "description": "Answers fold into lines you can change.",
+      "registryDependencies": [
+        "@slat/chat"
+      ],
+      "files": []
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:component",
+      "title": "Radio Group",
+      "description": "One of several, with explanations.",
+      "registryDependencies": [
+        "@slat/choice"
+      ],
+      "files": []
+    },
+    {
+      "name": "resizable",
+      "type": "registry:component",
+      "title": "Resizable",
+      "description": "Drag the bar, or use arrow keys.",
+      "registryDependencies": [
+        "@slat/stage"
+      ],
+      "files": []
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:component",
+      "title": "Scroll Area",
+      "description": "Native scrolling, thin bar.",
+      "registryDependencies": [
+        "@slat/show"
+      ],
+      "files": []
+    },
+    {
+      "name": "select",
+      "type": "registry:component",
+      "title": "Select",
+      "description": "One of a few, all in view. Slide across it.",
+      "registryDependencies": [
+        "@slat/choice"
+      ],
+      "files": []
+    },
+    {
+      "name": "separator",
+      "type": "registry:component",
+      "title": "Separator",
+      "description": "A line.",
+      "registryDependencies": [
+        "@slat/show"
+      ],
+      "files": []
+    },
+    {
+      "name": "sheet",
+      "type": "registry:component",
+      "title": "Sheet",
+      "description": "Shares the room, so both sides stay usable.",
+      "registryDependencies": [
+        "@slat/stage"
+      ],
+      "files": []
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:component",
+      "title": "Sidebar",
+      "description": "Folds to icons.",
+      "registryDependencies": [
+        "@slat/stage"
+      ],
+      "files": []
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:component",
+      "title": "Skeleton",
+      "description": "Holds the space while loading.",
+      "registryDependencies": [
+        "@slat/show"
+      ],
+      "files": []
+    },
+    {
+      "name": "slider",
+      "type": "registry:component",
+      "title": "Slider",
+      "description": "The value rises out of the thumb while you drag.",
+      "registryDependencies": [
+        "@slat/number"
+      ],
+      "files": []
+    },
+    {
+      "name": "spinner",
+      "type": "registry:component",
+      "title": "Spinner",
+      "description": "Something is happening.",
+      "registryDependencies": [
+        "@slat/show"
+      ],
+      "files": []
+    },
+    {
+      "name": "switch",
+      "type": "registry:component",
+      "title": "Switch",
+      "description": "The thumb slides over and draws a tick.",
+      "registryDependencies": [
+        "@slat/choice"
+      ],
+      "files": []
+    },
+    {
+      "name": "tabs",
+      "type": "registry:component",
+      "title": "Tabs",
+      "description": "The open tab and its panel are one shape.",
+      "registryDependencies": [
+        "@slat/panels"
+      ],
+      "files": []
+    },
+    {
+      "name": "textarea",
+      "type": "registry:component",
+      "title": "Textarea",
+      "description": "Grows with the text.",
+      "registryDependencies": [
+        "@slat/text"
+      ],
+      "files": []
+    },
+    {
+      "name": "toast",
+      "type": "registry:component",
+      "title": "Toast",
+      "description": "One line at the bottom that keeps history.",
+      "registryDependencies": [
+        "@slat/report"
+      ],
+      "files": []
+    },
+    {
+      "name": "toggle",
+      "type": "registry:component",
+      "title": "Toggle",
+      "description": "A button that stays down.",
+      "registryDependencies": [
+        "@slat/action"
+      ],
+      "files": []
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:component",
+      "title": "Toggle Group",
+      "description": "Several can be on.",
+      "registryDependencies": [
+        "@slat/choice"
+      ],
+      "files": []
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:component",
+      "title": "Tooltip",
+      "description": "A short note on hover, focus or touch.",
+      "registryDependencies": [
+        "@slat/fold"
+      ],
+      "files": []
+    },
+    {
+      "name": "trace",
+      "type": "registry:component",
+      "title": "Trace",
+      "description": "What ran, when and for how long.",
+      "registryDependencies": [
+        "@slat/chat"
+      ],
+      "files": []
+    },
+    {
+      "name": "typography",
+      "type": "registry:component",
+      "title": "Typography",
+      "description": "Headings and text that belong together.",
+      "registryDependencies": [
+        "@slat/show"
+      ],
+      "files": []
+    },
+    {
+      "name": "multi-select",
+      "type": "registry:component",
+      "title": "Multi Select",
+      "description": "Any of a few. Press and sweep for several.",
+      "registryDependencies": [
+        "@slat/choice"
+      ],
+      "files": []
+    },
+    {
+      "name": "multi-combobox",
+      "type": "registry:component",
+      "title": "Multi Combobox",
+      "description": "Pick many from thousands, kept as tags.",
+      "registryDependencies": [
+        "@slat/choice"
+      ],
+      "files": []
+    },
+    {
+      "name": "date-range",
+      "type": "registry:component",
+      "title": "Date Range",
+      "description": "Two presses, and the days join.",
+      "registryDependencies": [
+        "@slat/date"
+      ],
+      "files": []
+    },
+    {
+      "name": "picker",
+      "type": "registry:component",
+      "title": "Picker",
+      "description": "The classic select. The list stays joined to its field.",
+      "registryDependencies": [
+        "@slat/choice"
+      ],
+      "files": []
+    },
+    {
+      "name": "tape",
+      "type": "registry:component",
+      "title": "Tape",
+      "description": "A dial you flick, for long ranges on touch screens.",
+      "registryDependencies": [
+        "@slat/number"
+      ],
+      "files": []
+    },
+    {
+      "name": "all",
+      "type": "registry:component",
+      "title": "All of Slat",
+      "registryDependencies": [
+        "@slat/core",
+        "@slat/shape",
+        "@slat/motion",
+        "@slat/icons",
+        "@slat/join",
+        "@slat/fold",
+        "@slat/action",
+        "@slat/text",
+        "@slat/choice",
+        "@slat/number",
+        "@slat/stage",
+        "@slat/panels",
+        "@slat/table",
+        "@slat/date",
+        "@slat/show",
+        "@slat/chat",
+        "@slat/form",
+        "@slat/sentence",
+        "@slat/report"
+      ],
+      "files": [
+        {
+          "path": "src/index.ts",
+          "type": "registry:component",
+          "target": "components/slat/index.ts"
+        }
+      ]
+    }
+  ]
+}

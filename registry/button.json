@@ -1,0 +1,11 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button",
+  "type": "registry:component",
+  "title": "Button",
+  "description": "Runs async work and says how it went.",
+  "registryDependencies": [
+    "@slat/action"
+  ],
+  "files": []
+}

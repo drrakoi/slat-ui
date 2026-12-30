@@ -1,0 +1,11 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tabs",
+  "type": "registry:component",
+  "title": "Tabs",
+  "description": "The open tab and its panel are one shape.",
+  "registryDependencies": [
+    "@slat/panels"
+  ],
+  "files": []
+}

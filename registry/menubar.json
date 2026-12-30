@@ -1,0 +1,11 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "menubar",
+  "type": "registry:component",
+  "title": "Menubar",
+  "description": "A row of menus.",
+  "registryDependencies": [
+    "@slat/action"
+  ],
+  "files": []
+}

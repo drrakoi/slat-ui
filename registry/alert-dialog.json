@@ -1,0 +1,11 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert-dialog",
+  "type": "registry:component",
+  "title": "Alert Dialog",
+  "description": "The button grows into the question, then the result.",
+  "registryDependencies": [
+    "@slat/action"
+  ],
+  "files": []
+}

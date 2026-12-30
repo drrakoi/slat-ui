@@ -1,0 +1,11 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input-otp",
+  "type": "registry:component",
+  "title": "Input OTP",
+  "description": "One-time codes, one real field.",
+  "registryDependencies": [
+    "@slat/text"
+  ],
+  "files": []
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "multi-combobox",
+  "type": "registry:component",
+  "title": "Multi Combobox",
+  "description": "Pick many from thousands, kept as tags.",
+  "registryDependencies": [
+    "@slat/choice"
+  ],
+  "files": []
+}

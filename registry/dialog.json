@@ -1,0 +1,11 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dialog",
+  "type": "registry:component",
+  "title": "Dialog",
+  "description": "The page steps back beside it. Drag to return.",
+  "registryDependencies": [
+    "@slat/stage"
+  ],
+  "files": []
+}

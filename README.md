@@ -1,0 +1,182 @@
+# Slat
+
+A React component library with two laws.
+
+1. **What is yours takes color and holds together.** Gray is still open. Anything chosen or answered takes the accent color and joins its neighbors: answers in a form, days in a range, picks in a row, a tab and its panel. A mistake stands apart in red.
+2. **What opens stays attached to what opened it.** Menus, lists, calendars and notes grow out of their trigger as one shape.
+
+React 19, TypeScript, no other runtime dependencies. You own the source.
+
+## Install
+
+Host the `registry` folder on any static host. In your project's `components.json`:
+
+```json
+"registries": { "@slat": "https://your-site.com/slat/{name}.json" }
+```
+
+```
+npx shadcn add @slat/select
+npx shadcn add @slat/all
+```
+
+Or copy `src` into your project. Then, in the root layout:
+
+```tsx
+import "@/components/slat/slat.css"
+<body className="sl" data-density="compact">
+```
+
+Type is Onest (`npm i @fontsource-variable/onest`, then `import "@fontsource-variable/onest"`). Set your own with `--sl-font`.
+
+## Look and motion
+
+- **The body.** `Fuse` draws one outline behind every child marked `data-fuse="true"`. Neighbors grow a neck and join. Put it first in any positioned parent and change `at` when the marks change. With `one`, a single body travels between children. `rows` joins only along a row, and `runs` makes one sliding band per row, for ranges.
+- **Attached panels.** `Joined` (in `join.tsx`) draws a trigger and its panel as one outline in the browser's top layer, so nothing clips it. Every menu, popover, picker and calendar uses it.
+- **The ghost.** A lighter shape runs ahead to whatever the pointer is over. In a form it follows the keyboard instead (`trace="focus"`).
+- **Ink.** Pass `Fuse` a second copy of the content as children, and words change color exactly where the edge of the body crosses them.
+- **Color.** One accent from two numbers: `--sl-hue` (0 to 360) and `--sl-chroma` (0 to 1.3). `data-accent="ink"` is black and white. Everything else is neutral. `soft` on `Select` and `MultiSelect` gives a pale body for settings and filters.
+- **Fields.** A field is one surface: name, answer and note sit inside it, and pressing anywhere starts typing. `Input` clears itself, reveals a password and counts down near `maxLength`.
+- **Small screens.** Under 640px a dialog is the whole page. Give `DataTable` a `compact` row and it becomes a list under 560px.
+- **Continuous corners.** Curvature eases into the straight side, in the drawn bodies and in CSS (`corner-shape`). Browsers without `corner-shape` show plain round corners of the same size.
+- **Clay press.** Controls give way under the finger and keep their volume: a little wider as they get flatter.
+- **Springs, not easings.** `--sl-smooth`, `--sl-snappy`, `--sl-bouncy`. `node scripts/springs.mjs` prints new ones.
+- **Panels** can be dragged away by their header, and the page beneath follows the finger.
+- Reduced motion and increased contrast settings are respected.
+
+## Forms
+
+```tsx
+<Form label="New order" submit="Place order" onSubmit={save}>
+  <FormField name="mail" label="Email" value={mail} check={(v) => (v.includes("@") ? undefined : "Add an @")}>
+    <Input value={mail} onChange={...} />
+  </FormField>
+  <FormField group name="extras" label="Finishing" optional value={extras}>
+    <MultiSelect label="Finishing" options={options} value={extras} onValueChange={setExtras} />
+  </FormField>
+</Form>
+```
+
+Every question is a gray cell. A good answer takes the accent color and joins the answers around it; a mistake stands apart in red with the fix in words. `FormSection title="..."` groups questions. The footer counts what is left, names it and takes you there. Fields can come and go, and `Repeat` handles lists of rows. Mistakes are only pointed out after someone leaves a field or tries to submit.
+
+For short requests, a form can be a sentence:
+
+```tsx
+<Sentence label="Print order">
+  Print <Blank label="Copies" placeholder="how many" value={n ? String(n) : undefined}><Slider label="Copies" value={n} onValueChange={setN} /></Blank> posters.
+</Sentence>
+```
+
+## Structure for a large app
+
+```tsx
+<div className="app">
+  <Sidebar ... />
+  <Stage title="Orders">      {/* one per main area */}
+    <OrdersPage />
+    <Dialog open={open} onOpenChange={setOpen} title="New order">...</Dialog>
+  </Stage>
+  <Ledger />                  {/* replaces the toast container */}
+</div>
+```
+
+- `Dialog` takes the room and leaves the page as a spine. Dialogs nest. `Sheet` and `Drawer` share the room.
+- `Button onRun={async () => "Saved"}` shows progress, then the result or the error. Use `report()` only for background work.
+- `Select` shows 2 to 6 short options at once. `Picker` is the classic dropdown. Use `Combobox` for long lists.
+- `Slider` for most numbers, `Tape` for long ranges on touch screens.
+- `DataTable` needs stable `columns` and `rowKey` (define them outside the component or memoize them).
+- Most inputs work controlled or uncontrolled.
+- Themes: `data-theme="light"` or `"dark"` on any element. Density: `data-density="compact"`. Every color and size is a `--sl-*` token.
+
+## Rust engine
+
+Everything runs in JavaScript by default. `loadRustEngine(fetch("/engine.wasm"))` swaps in the 1.6 KB Rust build from `rust/`, which does the spring and shape math. It draws the same outlines; on our test shapes it was about 1.4 to 1.5 times as fast overall, outline tracing included. Rebuild with:
+
+```
+rustup target add wasm32-unknown-unknown
+rustc --target wasm32-unknown-unknown -C opt-level=3 -C panic=abort -C target-feature=+simd128 --crate-type cdylib rust/engine.rs -o rust/engine.wasm
+```
+
+## Components
+
+APIs are shorter than shadcn's and are not drop-in replacements.
+
+| Name | File | How it behaves |
+|---|---|---|
+| Accordion | `fold` | Sections that open in place. |
+| Alert | `show` | A plain statement on a soft tint. |
+| Alert Dialog | `action` | The button grows into the question, then the result. |
+| Aspect Ratio | `show` | Keeps a shape while the width changes. |
+| Attachment | `chat` | A file, its progress, and Remove. |
+| Avatar | `show` | A photo, or initials. |
+| Badge | `show` | A short state, in words. |
+| Breadcrumb | `panels` | Where you are and the way back. |
+| Bubble | `chat` | One message body. |
+| Button | `action` | Runs async work and says how it went. |
+| Button Group | `action` | Related buttons, joined. |
+| Calendar | `date` | One day, with arrow keys and limits. |
+| Card | `show` | A surface with a title. |
+| Carousel | `panels` | Native scrolling with Previous and Next. |
+| Chart | `show` | The caption reads the bar you point at. |
+| Checkbox | `choice` | The tick draws itself. Mixed state too. |
+| Code Block | `show` | Code with Copy. |
+| Collapsible | `fold` | One section that opens in place. |
+| Combobox | `choice` | Type to narrow 10,000 names. |
+| Command | `choice` | Search everything. Put it anywhere. |
+| Context Menu | `action` | Right-click: the menu grows from that point. |
+| Data Table | `table` | Rows open in place. Neighbours join when picked. |
+| Date Picker | `date` | Type a date, or open the calendar. |
+| Date Range | `date` | Two presses, and the days join. |
+| Dialog | `stage` | The page steps back beside it. Drag to return. |
+| Direction | `show` | Right-to-left layouts. |
+| Drawer | `stage` | Shares the room from below. |
+| Dropdown Menu | `action` | A menu that grows out of its button. |
+| Empty | `show` | What to do when there is nothing. |
+| Field | `text` | Name, field and note, wired up for screen readers. |
+| Form | `form` | Answers take color and join. Mistakes stand apart. |
+| Hover Card | `fold` | A card about a person or thing. Press to open. |
+| Input | `text` | Clears itself and shows a hidden password. |
+| Input Group | `text` | An icon, unit or button inside the field. |
+| Input OTP | `text` | One-time codes, one real field. |
+| Item | `show` | A row with something on each side. |
+| Kbd | `show` | A key. |
+| Label | `text` | A name for a control. |
+| Marker | `chat` | A quiet line in a conversation. |
+| Menubar | `action` | A row of menus. |
+| Message | `chat` | Who, what and when. |
+| Message Scroller | `chat` | Stays at the newest unless you scroll up. |
+| Multi Combobox | `choice` | Pick many from thousands, kept as tags. |
+| Multi Select | `choice` | Any of a few. Press and sweep for several. |
+| Native Select | `choice` | The system picker in a matching field. |
+| Navigation Menu | `panels` | Links for a site, with groups. |
+| Pagination | `panels` | The current page says how many there are. |
+| Picker | `choice` | The classic select. The list stays joined to its field. |
+| Popover | `fold` | More about something, joined to its words. |
+| Progress | `number` | How far, or just that it is moving. |
+| Questionnaire | `chat` | Answers fold into lines you can change. |
+| Radio Group | `choice` | One of several, with explanations. |
+| Resizable | `stage` | Drag the bar, or use arrow keys. |
+| Scroll Area | `show` | Native scrolling, thin bar. |
+| Select | `choice` | One of a few, all in view. Slide across it. |
+| Sentence | `sentence` | A form you read. Color runs through the words as you answer. |
+| Separator | `show` | A line. |
+| Sheet | `stage` | Shares the room, so both sides stay usable. |
+| Sidebar | `stage` | Folds to icons. |
+| Skeleton | `show` | Holds the space while loading. |
+| Slider | `number` | The value rises out of the thumb while you drag. |
+| Spinner | `show` | Something is happening. |
+| Switch | `choice` | The thumb slides over and draws a tick. |
+| Table | `table` | For small, plain tables. |
+| Tabs | `panels` | The open tab and its panel are one shape. |
+| Tape | `number` | A dial you flick, for long ranges on touch screens. |
+| Textarea | `text` | Grows with the text. |
+| Toast | `report` | One line at the bottom that keeps history. |
+| Toggle | `action` | A button that stays down. |
+| Toggle Group | `choice` | Several can be on. |
+| Tooltip | `fold` | A short note on hover, focus or touch. |
+| Trace | `chat` | What ran, when and for how long. |
+| Typography | `show` | Headings and text that belong together. |
+
+## Work on it
+
+`npm i`, then `npm run check` (types), `npm run demo` (builds `dist-demo`), `npm run registry`.

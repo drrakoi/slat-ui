@@ -1,0 +1,31 @@
+{
+  "name": "slat-ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./slat.css": "./src/slat.css",
+    "./engine.wasm": "./rust/engine.wasm"
+  },
+  "scripts": {
+    "check": "tsc -p .",
+    "demo": "node scripts/demo.mjs",
+    "registry": "node scripts/registry.mjs"
+  },
+  "peerDependencies": {
+    "react": ">=19",
+    "react-dom": ">=19"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.1.2"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "bubble",
+  "type": "registry:component",
+  "title": "Bubble",
+  "description": "One message body.",
+  "registryDependencies": [
+    "@slat/chat"
+  ],
+  "files": []
+}
