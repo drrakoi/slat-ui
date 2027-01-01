@@ -1,11 +1,13 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "accordion",
-  "type": "registry:component",
-  "title": "Accordion",
-  "description": "Sections that open in place.",
-  "registryDependencies": [
-    "@slat/fold"
-  ],
-  "files": []
+  "item": {
+    "name": "accordion",
+    "kind": "component",
+    "title": "Accordion",
+    "description": "Sections that open in place.",
+    "requires": [
+      "fold"
+    ],
+    "files": []
+  },
+  "sources": {}
 }

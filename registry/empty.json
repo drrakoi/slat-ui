@@ -1,11 +1,13 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "empty",
-  "type": "registry:component",
-  "title": "Empty",
-  "description": "What to do when there is nothing.",
-  "registryDependencies": [
-    "@slat/show"
-  ],
-  "files": []
+  "item": {
+    "name": "empty",
+    "kind": "component",
+    "title": "Empty",
+    "description": "What to do when there is nothing.",
+    "requires": [
+      "show"
+    ],
+    "files": []
+  },
+  "sources": {}
 }

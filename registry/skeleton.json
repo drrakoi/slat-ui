@@ -1,11 +1,13 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "skeleton",
-  "type": "registry:component",
-  "title": "Skeleton",
-  "description": "Holds the space while loading.",
-  "registryDependencies": [
-    "@slat/show"
-  ],
-  "files": []
+  "item": {
+    "name": "skeleton",
+    "kind": "component",
+    "title": "Skeleton",
+    "description": "Holds the space while loading.",
+    "requires": [
+      "show"
+    ],
+    "files": []
+  },
+  "sources": {}
 }

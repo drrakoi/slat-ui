@@ -614,5 +614,69 @@
     "keywords": "budget split rebalance fixed total distribute resources quantities",
     "primitives": ["rebalance"],
     "usage": "Divide a fixed number of units among several recipients. Lock the quantities that must stay unchanged."
+  },
+  "Foresight": {
+    "module": "foresee",
+    "description": "See what a button will change before you press it.",
+    "category": "Decide",
+    "keywords": "preview consequence impact what if effect before action dry run hover outcome",
+    "primitives": [],
+    "usage": "Wrap an action in Preview and the numbers it affects in Outcome. Use it when an action moves totals people care about."
+  },
+  "Estimate": {
+    "module": "foresee",
+    "description": "A guess, and how sure you are of it.",
+    "category": "Decide",
+    "keywords": "range uncertainty confidence planning forecast three point low likely high",
+    "primitives": [],
+    "usage": "Ask for a spread instead of one false exact number. Include the unit in format."
+  },
+  "Tradeoff": {
+    "module": "foresee",
+    "description": "Three priorities that compete for the same 100%.",
+    "category": "Decide",
+    "keywords": "triangle ternary balance weights priorities good fast cheap mix",
+    "primitives": ["rebalance"],
+    "usage": "Use it when more of one thing has to mean less of another. Name three things people can weigh against each other."
+  },
+  "Gist": {
+    "module": "foresee",
+    "description": "One text, at the length you have time for.",
+    "category": "Decide",
+    "keywords": "summary tldr semantic zoom reading time short long ai digest",
+    "primitives": [],
+    "usage": "Write each length to stand on its own, shortest first. It suits reports, release notes and generated summaries."
+  },
+  "Rewind": {
+    "module": "foresee",
+    "description": "Scrub back through what something used to be.",
+    "category": "Decide",
+    "keywords": "version history timeline restore undo time travel scrubber revisions",
+    "primitives": [],
+    "usage": "Let people look at earlier versions safely. Restoring adds a new version, so nothing is lost."
+  },
+  "Arrange": {
+    "module": "arrange",
+    "description": "A list people put in their own order.",
+    "category": "Arrange",
+    "keywords": "sortable reorder drag drop ranking priority list",
+    "primitives": ["useCarry"],
+    "usage": "Use it for short lists where order carries meaning. Add numbers when people are ranking."
+  },
+  "Tree": {
+    "module": "arrange",
+    "description": "Pages inside pages.",
+    "category": "Arrange",
+    "keywords": "hierarchy nested outline file explorer folders navigation",
+    "primitives": [],
+    "usage": "Show structure people already think of as nested. Keep the path to the current page open."
+  },
+  "Board": {
+    "module": "arrange",
+    "description": "Cards that move between named columns.",
+    "category": "Arrange",
+    "keywords": "kanban columns drag drop workflow status pipeline trello",
+    "primitives": ["useCarry"],
+    "usage": "Show work by stage. Keep columns few and card titles short."
   }
 }

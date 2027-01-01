@@ -1,11 +1,13 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "tape",
-  "type": "registry:component",
-  "title": "Tape",
-  "description": "A dial you flick, for long ranges on touch screens.",
-  "registryDependencies": [
-    "@slat/number"
-  ],
-  "files": []
+  "item": {
+    "name": "tape",
+    "kind": "component",
+    "title": "Tape",
+    "description": "A dial you flick, for long ranges on touch screens.",
+    "requires": [
+      "number"
+    ],
+    "files": []
+  },
+  "sources": {}
 }

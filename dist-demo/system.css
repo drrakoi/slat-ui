@@ -194,6 +194,8 @@ section > .recipes {
   padding: 10px 12px 0;
 }
 .swatches {
+  gap: var(--sl-space-3);
+  overflow-wrap: anywhere;
   grid-template-columns: repeat(8, minmax(0, 1fr));
   font-size: 12px;
 }
@@ -313,7 +315,7 @@ section > .recipes {
   font-weight: 600;
   line-height: 1.25;
   padding: 13px 19px;
-  border-radius: 9px;
+  border-radius: var(--sl-button-radius, 99px);
   box-shadow: inset 0 0 0 1px var(--sl-hair);
 }
 .hero-actions a:first-child {
@@ -422,7 +424,7 @@ section > .recipes {
 }
 .railset button,
 .railset button:hover {
-  border-radius: 8px;
+  border-radius: var(--sl-r-item);
 }
 .tile header h3 a,
 .recipes h3 a {
@@ -442,7 +444,7 @@ section > .recipes {
   line-height: 1.5;
 }
 .tile > header .sl-btn {
-  border-radius: 6px;
+  border-radius: var(--sl-button-radius, 99px);
 }
 .site .demo {
   background: var(--sl-ground);
@@ -454,7 +456,7 @@ section > .recipes {
 }
 .site .suggestions button,
 .site .chip {
-  border-radius: 7px;
+  border-radius: var(--sl-r-item);
   box-shadow: inset 0 0 0 1px var(--sl-hair);
   font-size: 13px;
   padding: 8px 12px;
@@ -558,4 +560,79 @@ section > .recipes {
   .nav .links a {
     font-size: 13px;
   }
+}
+
+/* previews run to the card's edge, so a corner never sits inside another corner */
+.site .tile .demo {
+  border-radius: 0;
+  border-top: 1px solid var(--sl-hair);
+}
+.site .bench {
+  padding: 0;
+  gap: 0;
+  overflow: clip;
+}
+.site .bench .demo {
+  border-radius: 0;
+  border-inline-end: 1px solid var(--sl-hair);
+}
+.site .recipes article {
+  padding: 0;
+  gap: 0;
+  overflow: clip;
+}
+.site .recipes article > * {
+  padding-inline: 18px;
+}
+.site .recipes article h3 {
+  padding-block: 14px;
+}
+.site .recipes article .demo {
+  border-radius: 0;
+  border-top: 1px solid var(--sl-hair);
+}
+.sample > .sl-fold .usage {
+  padding: 12px;
+  border-top: 1px solid var(--sl-hair);
+}
+.sample > .sl-fold .usage .sl-code {
+  margin-top: 0;
+  border-radius: var(--sl-r-pop, 18px);
+}
+.site .links {
+  --sl-fuse-r: var(--sl-r-item);
+}
+.railset {
+  --sl-fuse-r: var(--sl-r-item);
+}
+.site .links a {
+  height: 34px;
+  padding-inline: 12px;
+  border-radius: var(--sl-r-item);
+}
+.site .railset button {
+  height: 32px;
+  padding-inline: 10px;
+  border-radius: var(--sl-r-item);
+  font-weight: 500;
+}
+.site .railset small {
+  font-variant-numeric: proportional-nums;
+  color: var(--sl-mute);
+}
+.site .swatch {
+  border-radius: 50%;
+}
+@media (max-width: 760px) {
+  .site .bench .demo {
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--sl-hair);
+  }
+}
+/* a stage shown on its own is a small window, so its scrim needs the window's corners */
+.specimen .sl-stage {
+  border-radius: var(--sl-r-card);
+}
+.specimen .sl-stage-main {
+  padding: 12px;
 }

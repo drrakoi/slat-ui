@@ -5,6 +5,7 @@ import { defaults, docs, snippet, type Values } from "./code"
 import * as examples from "./examples"
 
 export const primitives = {
+  useCarry: "Move things within a list or between lists, with a pointer or the keyboard.",
   Wipe: "Reveal a percentage of one visual over another without changing their size.",
   rebalance: "Move whole units between shares while preserving the total and locked values.",
   useCheckpoint: "Stage a change, discard it or undo the last commit.",
@@ -24,6 +25,18 @@ export const primitives = {
 export type Primitive = keyof typeof primitives
 const primitiveLink = (p: string) => "#primitives/" + slug(p)
 const keys: Record<string, string> = {
+  Foresight:
+    "Tab to an action to preview it. The result is read out as well as shown, so the color is never the only sign. On touch the preview shows while you press.",
+  Estimate:
+    "Three sliders. Tab to the low, likely or high point and use the arrow keys, or Page Up and Page Down for larger steps. Moving the likely point carries the spread with it.",
+  Tradeoff:
+    "The triangle is for pointers. Each priority is also a native slider, and the other two adjust to keep the total at 100.",
+  Gist: "Tab to the lengths and use the arrow keys. The new text is announced politely.",
+  Rewind:
+    "Tab to the timeline and use the arrow keys, Home or End. Escape returns to now. Looking never changes the saved value.",
+  "Arrange|Board|useCarry":
+    "Press Space to pick an item up, use the arrow keys to move it, Space to put it down and Escape to put it back. Each move is announced.",
+  Tree: "One Tab stop. Up and Down walk, Right opens, Left closes or goes to the parent, and typing jumps to a name.",
   "Proof Compare":
     "Use arrow keys for fine changes and Home or End for a full version. Give each layer a descriptive label. The visual layers are inert.",
   Allocation:
@@ -95,7 +108,7 @@ export function Usage({
     name in map ? [slug(name), ...modules.filter((m) => m !== map[name as ComponentName].module)] : modules
   return (
     <div className="usage">
-      <S.CodeBlock title="Install" code={"npx shadcn add " + install.map((m) => "@slat/" + m).join(" ")} />
+      <S.CodeBlock title="Install" code={"npx slat-ui add " + install.join(" ")} />
       <S.CodeBlock title="React · TypeScript" code={code} />
       {name === "Toast" && (
         <p>
@@ -118,24 +131,8 @@ function Anatomy({ children, active }: { children: ReactNode; active: boolean })
       highlightPart(nodes.findLastIndex((node) => target instanceof Node && node.contains(target)))
     }
     const scan = () => {
-      const rootStyle = getComputedStyle(el)
-      const tokens = [
-        "--sl-r-field",
-        "--sl-r-card",
-        "--sl-r-pill",
-        "--sl-h",
-        "--sl-pad",
-        "--sl-size",
-        "--sl-small",
-        "--sl-space-1",
-        "--sl-space-2",
-        "--sl-space-3",
-        "--sl-space-4",
-      ]
-      const describe = (value: string) => {
-        const matches = tokens.filter((key) => rootStyle.getPropertyValue(key).trim() === value)
-        return matches.length ? value + " (" + matches.join(", ") + ")" : value
-      }
+      const corners = ["item", "field", "pop", "panel", "card", "pill"].map((key) => "--sl-r-" + key)
+      const spaces = [1, 2, 3, 4, 6].map((step) => "--sl-space-" + step)
       nodes = Array.from(
         el.querySelectorAll<HTMLElement>(
           "*[class], button, input, [tabindex], [data-fuse], select, textarea, a",
@@ -147,12 +144,20 @@ function Anatomy({ children, active }: { children: ReactNode; active: boolean })
         nodes.map((e) => {
           const style = getComputedStyle(e),
             box = e.getBoundingClientRect()
+          const describe = (value: string, tokens: string[]) => {
+            const matches = tokens.filter((key) => style.getPropertyValue(key).trim() === value)
+            return matches.length ? value + " (" + matches.join(", ") + ")" : value
+          }
           return [
             e.getAttribute("class")?.split(" ")[0] || e.localName,
             Math.round(box.width) + " × " + Math.round(box.height),
-            "r " + describe(style.borderTopLeftRadius),
-            "pad " + style.padding,
-            "gap " + describe(style.gap),
+            "r " + describe(style.borderTopLeftRadius, corners),
+            "pad " + describe(style.padding, spaces),
+            style.paddingInlineStart !== style.paddingBlockStart &&
+            style.paddingInlineStart === style.getPropertyValue("--sl-pad").trim()
+              ? "inline --sl-pad"
+              : "",
+            "gap " + describe(style.gap, spaces),
             e.tabIndex >= 0 && !e.matches(":disabled") ? "Focusable" : "",
             e.dataset.fuse === "true" ? "joined" : "",
           ]
@@ -171,7 +176,7 @@ function Anatomy({ children, active }: { children: ReactNode; active: boolean })
     })
     changes.observe(document.documentElement, {
       attributes: true,
-      attributeFilter: ["data-theme", "data-density", "style"],
+      attributeFilter: ["data-corners", "data-style", "data-theme", "data-density", "style"],
     })
     el.addEventListener("pointerover", point)
     el.addEventListener("focusin", point)
@@ -205,6 +210,7 @@ function Anatomy({ children, active }: { children: ReactNode; active: boolean })
 function sampleName(name: Primitive) {
   if (name === "useMorph") return "Morph"
   if (name === "useGlide") return "Glide"
+  if (name === "useCarry") return "Carry"
   if (name === "useCheckpoint") return "Checkpoint"
   if (name === "rebalance") return "Rebalance"
   return name
@@ -226,10 +232,12 @@ export function Inspector({ name }: { name: ComponentName | Primitive }) {
   const [inspect, setInspect] = useState(false)
   const api =
     name === "Toast"
-      ? [docs.api.report, docs.api.Toaster].join("\n\n")
-      : name === "Reveal"
-        ? docs.api.Fold
-        : docs.api[symbol(name)]
+      ? [docs.api.report, docs.api.reportWork, docs.api.Toaster].join("\n\n")
+      : name === "Foresight"
+        ? [docs.api.Foresight, docs.api.Outcome, docs.api.Preview].join("\n\n")
+        : name === "Reveal"
+          ? docs.api.Fold
+          : docs.api[symbol(name)]
   const uses = Object.keys(docs.patterns).filter((k) =>
     new RegExp("<" + symbol(name) + "\\b").test(docs.patterns[k]!),
   )

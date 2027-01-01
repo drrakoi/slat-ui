@@ -1,11 +1,13 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "progress",
-  "type": "registry:component",
-  "title": "Progress",
-  "description": "How far, or just that it is moving.",
-  "registryDependencies": [
-    "@slat/number"
-  ],
-  "files": []
+  "item": {
+    "name": "progress",
+    "kind": "component",
+    "title": "Progress",
+    "description": "How far, or just that it is moving.",
+    "requires": [
+      "number"
+    ],
+    "files": []
+  },
+  "sources": {}
 }

@@ -1,11 +1,13 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "questionnaire",
-  "type": "registry:component",
-  "title": "Questionnaire",
-  "description": "Answers fold into lines you can change.",
-  "registryDependencies": [
-    "@slat/chat"
-  ],
-  "files": []
+  "item": {
+    "name": "questionnaire",
+    "kind": "component",
+    "title": "Questionnaire",
+    "description": "Answers fold into lines you can change.",
+    "requires": [
+      "chat"
+    ],
+    "files": []
+  },
+  "sources": {}
 }

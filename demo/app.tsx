@@ -4,7 +4,19 @@ import * as S from "../src"
 import { type ComponentName } from "./catalog"
 import { snippet } from "./code"
 import { customers, orders as seed, week, type Order } from "./data"
-import { Allocation, ProofCompare, RevisionField } from "./examples"
+import {
+  Allocation,
+  Arrange,
+  Board,
+  Estimate,
+  Foresight,
+  Gist,
+  ProofCompare,
+  RevisionField,
+  Rewind,
+  Tradeoff,
+  Tree,
+} from "./examples"
 import { Gallery } from "./gallery"
 import { Overview } from "./overview"
 import { Sections, System } from "./system"
@@ -891,7 +903,7 @@ const G: Record<ComponentName, () => ReactNode> = {
       <S.Checkbox indeterminate>Some rows</S.Checkbox>
     </div>
   ),
-  "Code Block": () => <S.CodeBlock title="Terminal" code="npx shadcn add @slat/select" />,
+  "Code Block": () => <S.CodeBlock title="Terminal" code="npx slat-ui add select" />,
   Collapsible: () => <S.Collapsible label="Shipping notes">Leave it with the front desk.</S.Collapsible>,
   Combobox: () => <S.Combobox label="Customer" options={customers} defaultValue="c42" rows={4} />,
   Command: () => (
@@ -1163,9 +1175,37 @@ const G: Record<ComponentName, () => ReactNode> = {
     </S.Field>
   ),
   Toast: () => (
-    <Button onClick={() => report("Proof 4 moved to the archive.", { undo() {} })}>Report something</Button>
+    <S.Inline>
+      <Button onClick={() => report("Proof 4 moved to the archive.", { undo() {} })}>With undo</Button>
+      <Button
+        onClick={() =>
+          void S.reportWork(wait(1800), { busy: "Sending 3 proofs…", done: "3 proofs sent." }).catch(() => {})
+        }
+      >
+        With work
+      </Button>
+      <Button
+        onClick={() =>
+          report("Press 2 is offline.", {
+            tone: "warn",
+            detail: "Jobs are going to press 1.",
+            action: { label: "See orders", run: () => (location.hash = "orders") },
+          })
+        }
+      >
+        With a problem
+      </Button>
+    </S.Inline>
   ),
   Toggle: () => <S.Toggle defaultPressed>Show grid</S.Toggle>,
+  Foresight: () => <Foresight />,
+  Estimate: () => <Estimate />,
+  Tradeoff: () => <Tradeoff />,
+  Gist: () => <Gist />,
+  Rewind: () => <Rewind />,
+  Arrange: () => <Arrange />,
+  Board: () => <Board />,
+  Tree: () => <Tree />,
   Form: () => (
     <OrderForm
       start={{ ...blankDraft, who: "c42", mail: "mara@example.com", paper: "Cotton", copies: 180 }}
@@ -1416,7 +1456,7 @@ function Home({ go }: { go: (v: string) => void }) {
             React and TypeScript source in your project, one accent color to set, and nothing else to install.
           </p>
           <div className="endrow">
-            <S.CodeBlock title="Terminal" code="npx shadcn add @slat/all" />
+            <S.CodeBlock title="Terminal" code="npx slat-ui add --all" />
             <Button onClick={() => go("install")}>How to install</Button>
           </div>
         </div>
@@ -1472,18 +1512,17 @@ const Install = () => (
     <S.Typography>
       <h1>Install</h1>
       <p>
-        Slat is source code you own. Host the <code>registry</code> folder from the download anywhere, then
-        point your project at it.
+        Install the Slat CLI from your local checkout. Run these commands in your React 19 project, replacing{" "}
+        <code>../slat-ui</code> with the path to Slat. The CLI copies editable TypeScript and CSS into{" "}
+        <code>components/slat</code>.
       </p>
     </S.Typography>
     <div className="steps">
-      <S.CodeBlock
-        title="components.json"
-        code={`"registries": {\n  "@slat": "https://your-site.com/slat/{name}.json"\n}`}
-      />
+      <S.CodeBlock title="Install the local CLI" code="npm install --save-dev ../slat-ui" />
+      <S.CodeBlock title="Discover" code={"npx slat-ui list\nnpx slat-ui search select"} />
       <S.CodeBlock
         title="Add components"
-        code={"npx shadcn add @slat/select\nnpx shadcn add @slat/data-table\nnpx shadcn add @slat/all"}
+        code={"npx slat-ui add select\nnpx slat-ui add data-table\nnpx slat-ui add --all"}
       />
       <S.CodeBlock
         title="Your root layout"
@@ -1493,7 +1532,7 @@ const Install = () => (
         title="Make it yours"
         code={`:root {\n  --sl-hue: 155;\n  --sl-chroma: .72;\n  --sl-r-card: 22px;\n}`}
       />
-      <S.CodeBlock title="A form" code={snippet("Form")} />
+      <S.CodeBlock title="A form · npx slat-ui add form" code={snippet("Form")} />
       <S.CodeBlock
         title="Rust engine, optional"
         code={`import { loadRustEngine } from "@/components/slat/core"\n\nloadRustEngine(fetch("/engine.wasm"))`}
@@ -1514,6 +1553,7 @@ type Saved = {
   dark?: boolean
   tight?: boolean
   accent?: string
+  corners?: string
   density?: string
   finish?: string
   position?: S.ToastPosition
@@ -1554,6 +1594,7 @@ function App({ saved }: { saved: Saved }) {
         : matchMedia("(prefers-color-scheme: dark)").matches),
   )
   const [style, setStyle] = useState(saved.style ?? "paper")
+  const [corners, setCorners] = useState(saved.corners ?? "round")
   const [density, setDensity] = useState(saved.density ?? (saved.tight ? "compact" : "default")),
     [finish, setFinish] = useState(saved.finish ?? "matte"),
     [position, setPosition] = useState<S.ToastPosition>(saved.position ?? "bottom-right"),
@@ -1580,6 +1621,7 @@ function App({ saved }: { saved: Saved }) {
     const h = document.documentElement,
       [, hue, c] = accents.find((a) => a[0] === accent)!
     h.dataset.style = style
+    h.dataset.corners = corners
     h.dataset.theme = dark ? "dark" : "light"
     h.dataset.density = density
     h.dataset.finish = finish
@@ -1592,8 +1634,16 @@ function App({ saved }: { saved: Saved }) {
       h.style.setProperty("--sl-hue", String(hue))
       h.style.setProperty("--sl-chroma", String(c))
     }
-    ;(window as any).claude?.hot?.snapshot?.(() => ({ dark, density, finish, position, accent, style }))
-  }, [dark, density, finish, position, accent, style])
+    ;(window as any).claude?.hot?.snapshot?.(() => ({
+      dark,
+      density,
+      finish,
+      position,
+      accent,
+      style,
+      corners,
+    }))
+  }, [dark, density, finish, position, accent, style, corners])
   // the viewer around this page has its own light and dark: follow it when it changes
   useEffect(() => {
     const o = new MutationObserver(() => {
@@ -1662,6 +1712,23 @@ function App({ saved }: { saved: Saved }) {
                   { value: "classic", label: "Classic" },
                 ]}
               />
+              {style === "paper" && (
+                <>
+                  <strong>Corners</strong>
+                  <Select
+                    label="Corners"
+                    value={corners}
+                    onValueChange={(v) => {
+                      setCorners(v)
+                      mine({ corners: v })
+                    }}
+                    options={[
+                      { value: "round", label: "Round" },
+                      { value: "soft", label: "Soft" },
+                    ]}
+                  />
+                </>
+              )}
               <strong>Density</strong>
               <Select
                 label="Density"

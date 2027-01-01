@@ -1,11 +1,13 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "toggle",
-  "type": "registry:component",
-  "title": "Toggle",
-  "description": "A button that stays down.",
-  "registryDependencies": [
-    "@slat/action"
-  ],
-  "files": []
+  "item": {
+    "name": "toggle",
+    "kind": "component",
+    "title": "Toggle",
+    "description": "A button that stays down.",
+    "requires": [
+      "action"
+    ],
+    "files": []
+  },
+  "sources": {}
 }

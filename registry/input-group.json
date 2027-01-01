@@ -1,11 +1,13 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "input-group",
-  "type": "registry:component",
-  "title": "Input Group",
-  "description": "An icon, unit or button inside the field.",
-  "registryDependencies": [
-    "@slat/text"
-  ],
-  "files": []
+  "item": {
+    "name": "input-group",
+    "kind": "component",
+    "title": "Input Group",
+    "description": "An icon, unit or button inside the field.",
+    "requires": [
+      "text"
+    ],
+    "files": []
+  },
+  "sources": {}
 }

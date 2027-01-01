@@ -1,0 +1,13 @@
+{
+  "item": {
+    "name": "board",
+    "kind": "component",
+    "title": "Board",
+    "description": "Cards that move between named columns.",
+    "requires": [
+      "arrange"
+    ],
+    "files": []
+  },
+  "sources": {}
+}

@@ -68,7 +68,7 @@ export function Stage({
               key={d.id}
               className="sl-spine"
               data-at={i}
-              style={{ "--at": i, zIndex: 20 + i * 2 + 1 } as React.CSSProperties}
+              style={{ "--at": i, zIndex: `calc(var(--sl-z-modal) + ${i * 2 + 1})` } as React.CSSProperties}
               onClick={() => {
                 for (const e of [...dialogs].reverse().slice(0, dialogs.length - i)) e.close()
               }}
@@ -230,7 +230,7 @@ function Body({
           ref={veil}
           className="sl-veil"
           aria-hidden
-          style={{ zIndex: 19 + at.current * 2 }}
+          style={{ zIndex: `calc(var(--sl-z-modal) + ${at.current * 2 - 1})` }}
           onClick={open && !covered ? close : undefined}
         />
       )}
@@ -247,7 +247,7 @@ function Body({
         style={
           {
             "--at": kind === "dialog" ? at.current + 1 : 0,
-            zIndex: kind === "dialog" ? 20 + at.current * 2 : 10,
+            zIndex: kind === "dialog" ? `calc(var(--sl-z-modal) + ${at.current * 2})` : "var(--sl-z-side)",
             outline: 0,
           } as React.CSSProperties
         }

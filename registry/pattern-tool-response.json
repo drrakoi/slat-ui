@@ -1,19 +1,19 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "pattern-tool-response",
-  "title": "ToolResponse",
-  "type": "registry:component",
-  "registryDependencies": [
-    "@slat/chat",
-    "@slat/primitives",
-    "@slat/action"
-  ],
-  "files": [
-    {
-      "path": "components/slat/pattern-tool-response.tsx",
-      "target": "components/slat/pattern-tool-response.tsx",
-      "type": "registry:component",
-      "content": "\"use client\"\nimport { useState } from \"react\"\nimport { type TraceStep, Message, Trace } from \"./chat\"\nimport { Stack } from \"./primitives\"\nimport { Button } from \"./action\"\n\nexport function ToolResponse() {\n  const [steps, setSteps] = useState<TraceStep[]>([])\n  return (\n    <Stack>\n      <Message from=\"You\">Check stock for 100 posters.</Message>\n      <Button\n        onClick={() => {\n          const start = performance.now()\n          const available = [120, 80, 50].reduce((a, b) => a + b, 0)\n          setSteps([\n            {\n              label: \"Count sheets\",\n              start: 0,\n              ms: Math.max(1, Math.ceil(performance.now() - start)),\n              id: \"stock\",\n              detail: available + \" sheets in stock\",\n            },\n          ])\n        }}\n      >\n        Check sample inventory\n      </Button>\n      {steps.length > 0 && (\n        <>\n          <Trace label=\"Tools\" steps={steps} />\n          <Message from=\"Assistant\">There are enough sheets for 100 posters.</Message>\n        </>\n      )}\n    </Stack>\n  )\n}"
-    }
-  ]
+  "item": {
+    "name": "pattern-tool-response",
+    "kind": "pattern",
+    "title": "Tool Response",
+    "description": "",
+    "requires": [
+      "chat",
+      "primitives",
+      "action"
+    ],
+    "files": [
+      "pattern-tool-response.tsx"
+    ]
+  },
+  "sources": {
+    "pattern-tool-response.tsx": "\"use client\"\nimport { useState } from \"react\"\nimport { type TraceStep, Message, Trace } from \"./chat\"\nimport { Stack } from \"./primitives\"\nimport { Button } from \"./action\"\n\nexport function ToolResponse() {\n  const [steps, setSteps] = useState<TraceStep[]>([])\n  return (\n    <Stack>\n      <Message from=\"You\">Check stock for 100 posters.</Message>\n      <Button\n        onClick={() => {\n          const start = performance.now()\n          const available = [120, 80, 50].reduce((a, b) => a + b, 0)\n          setSteps([\n            {\n              label: \"Count sheets\",\n              start: 0,\n              ms: Math.max(1, Math.ceil(performance.now() - start)),\n              id: \"stock\",\n              detail: available + \" sheets in stock\",\n            },\n          ])\n        }}\n      >\n        Check sample inventory\n      </Button>\n      {steps.length > 0 && (\n        <>\n          <Trace label=\"Tools\" steps={steps} />\n          <Message from=\"Assistant\">There are enough sheets for 100 posters.</Message>\n        </>\n      )}\n    </Stack>\n  )\n}"
+  }
 }

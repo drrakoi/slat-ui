@@ -44,7 +44,7 @@
     align-items: center;
     height: var(--rh);
     min-width: var(--minw);
-    padding: 0 8px;
+    padding: 0 var(--sl-space-2);
   }
   .sl-row > * {
     padding: 0 10px;
@@ -54,14 +54,14 @@
     min-width: 0;
   }
   .sl-grid[data-slim] .sl-row {
-    padding: 0 4px;
+    padding: 0 var(--sl-space-1);
   }
   .sl-grid[data-slim] .sl-slim {
-    padding-inline: 4px 0;
+    padding-inline: var(--sl-space-1) 0;
     gap: 2px 6px;
   }
   .sl-grid[data-slim] .sl-more {
-    padding-inline: 4px;
+    padding-inline: var(--sl-space-1);
   }
   .sl-grid[data-slim] [role="columnheader"]:not(:has(.sl-check)) {
     padding-inline-start: 4px;
@@ -71,7 +71,7 @@
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 2px 12px;
     align-items: center;
-    padding-inline: 4px 0;
+    padding-inline: var(--sl-space-1) 0;
   }
   .sl-slim > * {
     overflow: hidden;
@@ -81,7 +81,7 @@
     justify-self: end;
   }
   .sl-grid[data-slim] .sl-grid-detail {
-    padding-inline: 16px;
+    padding-inline: var(--sl-space-4);
   }
   .sl-grid-row[aria-expanded] {
     cursor: pointer;
@@ -107,7 +107,7 @@
   .sl-grid-head {
     position: sticky;
     top: 0;
-    z-index: 3;
+    z-index: var(--sl-z-sticky);
     height: var(--sl-head-height);
     background: inherit;
     font-size: var(--sl-small);
@@ -120,7 +120,7 @@
     align-items: center;
     gap: 5px;
     height: 26px;
-    padding: 0 8px;
+    padding: 0 var(--sl-space-2);
     margin: 0 -8px;
     border-radius: 8px;
     max-width: calc(100% + 16px);
@@ -273,7 +273,7 @@
     opacity: 0;
   }
   .sl-grid-row:focus-visible::before {
-    box-shadow: inset 0 0 0 2.5px color-mix(in srgb, var(--sl-act) 65%, transparent);
+    box-shadow: inset 0 0 0 2px var(--sl-focus);
   }
   .sl-more {
     display: grid;
@@ -298,7 +298,7 @@
 
   .sl-cal {
     display: grid;
-    gap: 8px;
+    gap: var(--sl-space-2);
     width: 100%;
     min-width: 0;
     max-width: 322px;
@@ -331,7 +331,7 @@
   .sl-cal > header {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: var(--sl-space-1);
     min-width: 0;
   }
   .sl-cal {
@@ -346,7 +346,7 @@
     height: var(--day-h);
     border-radius: calc(var(--sl-r-field) - 5px);
     font-weight: 600;
-    gap: 4px;
+    gap: var(--sl-space-1);
   }
   .sl-period {
     padding-inline: 9px;
@@ -379,13 +379,13 @@
   }
   .sl-step:disabled,
   .sl-periods button:disabled {
-    opacity: 0.4;
+    opacity: var(--sl-disabled-opacity);
   }
   .sl-periods {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     grid-template-rows: repeat(4, 1fr);
-    gap: 4px;
+    gap: var(--sl-space-1);
     height: calc(6 * var(--day-h) + 39px);
     animation: sl-swap 200ms var(--sl-smooth);
   }
@@ -406,7 +406,7 @@
   .sl-clock {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
+    gap: var(--sl-space-2);
     padding: 10px;
   }
   .sl-clock > .sl-btn {
@@ -418,7 +418,7 @@
   .sl-time-column strong {
     font-size: var(--sl-small);
     display: block;
-    padding: 4px;
+    padding: var(--sl-space-1);
     color: var(--sl-mute);
   }
   .sl-time-rail {
@@ -448,7 +448,7 @@
     font-weight: 650;
   }
   .sl-time-rail button:disabled {
-    opacity: 0.4;
+    opacity: var(--sl-disabled-opacity);
   }
   .sl-month {
     position: relative;
@@ -492,7 +492,7 @@
     scale: 1.04 0.92;
   }
   .sl-week button:disabled {
-    opacity: 0.35;
+    opacity: var(--sl-disabled-opacity);
   }
   .sl-week button[data-out="true"] {
     color: var(--sl-mute);
@@ -522,8 +522,8 @@
   .sl-range > p {
     display: flex;
     justify-content: space-between;
-    gap: 12px;
-    padding: 12px 12px 0;
+    gap: var(--sl-space-3);
+    padding: var(--sl-space-3) var(--sl-space-3) 0;
     font-weight: 550;
   }
   .sl-range small {
@@ -534,7 +534,7 @@
   .sl-range-line {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: var(--sl-space-2);
     width: 100%;
     min-height: 28px;
     text-align: start;
@@ -566,7 +566,7 @@
 
   .sl-chart {
     display: grid;
-    gap: 10px;
+    gap: var(--sl-space-2);
     grid-template-columns: minmax(0, 1fr);
     min-width: 0;
   }
@@ -632,14 +632,14 @@
     max-height: calc(100dvh - 32px);
     color: var(--sl-ink);
     background: var(--sl-pop);
-    padding: 8px;
+    padding: var(--sl-space-2);
     border: 1px solid var(--sl-hair);
     border-radius: calc(var(--sl-r-field) + 8px);
     margin: auto;
     box-shadow: 0 20px 60px -24px rgb(10 6 24/0.32);
   }
   .sl-alert-dialog[open],
-  .sl-toast {
+  .sl-toast:not([data-leaving]) {
     animation: sl-rise 210ms var(--sl-smooth);
   }
   .sl-alert-dialog::backdrop {
@@ -658,7 +658,7 @@
   }
   .sl-decision {
     display: grid;
-    gap: 8px;
+    gap: var(--sl-space-2);
     text-align: center;
     justify-items: center;
     padding: 20px 16px 24px;
@@ -678,7 +678,7 @@
     position: relative;
     width: 52px;
     height: 52px;
-    margin-bottom: 8px;
+    margin-bottom: var(--sl-space-2);
     border-radius: 17px;
     isolation: isolate;
   }
@@ -731,14 +731,14 @@
     border-end-start-radius: 7px;
   }
   .sl-alert-dialog p {
-    padding: 8px;
+    padding: var(--sl-space-2);
     color: var(--sl-bad);
   }
   .sl-alert {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 12px;
+    gap: var(--sl-space-3);
+    padding: var(--sl-space-3);
     border-radius: calc(var(--sl-r-field) + 8px);
     background: var(--sl-tint);
   }
@@ -831,14 +831,14 @@
     border-radius: var(--sl-r-card);
     padding: calc(var(--sl-pad) + 4px);
     display: grid;
-    gap: 8px;
+    gap: var(--sl-space-2);
     align-content: start;
     min-width: 0;
   }
   .sl-card > h3 {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: var(--sl-space-2);
     font-size: 17px;
     line-height: 1.3;
     font-weight: 600;
@@ -857,7 +857,7 @@
 
   .sl-empty {
     display: grid;
-    gap: 4px;
+    gap: var(--sl-space-1);
     justify-items: center;
     text-align: center;
     padding: 32px 20px;
@@ -871,7 +871,7 @@
   .sl-item {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: var(--sl-space-3);
     min-height: 44px;
     min-width: 0;
   }
@@ -1072,14 +1072,14 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 4px 4px 0 16px;
+    padding: var(--sl-space-1) var(--sl-space-1) 0 var(--sl-space-4);
     font-size: var(--sl-small);
     font-weight: 550;
     color: var(--sl-mute);
   }
   .sl-code pre {
     overflow-x: auto;
-    padding: 4px 16px 16px;
+    padding: var(--sl-space-1) var(--sl-space-4) var(--sl-space-4);
     font:
       13px/1.65 ui-monospace,
       "SF Mono",
@@ -1104,8 +1104,8 @@
     overflow: auto;
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    padding: 16px;
+    gap: var(--sl-space-2);
+    padding: var(--sl-space-4);
     overscroll-behavior: contain;
     outline-offset: -3px;
   }
@@ -1118,7 +1118,7 @@
   .sl-msg {
     flex: none;
     display: flex;
-    gap: 8px;
+    gap: var(--sl-space-2);
     align-items: flex-end;
     animation: sl-send var(--sl-long) var(--sl-snappy);
     transform-origin: 0 100%;
@@ -1167,12 +1167,12 @@
   .sl-marker {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: var(--sl-space-3);
     text-align: center;
     color: var(--sl-mute);
     font-size: var(--sl-small);
     font-weight: 500;
-    padding: 4px 0;
+    padding: var(--sl-space-1) 0;
   }
   .sl-marker::before,
   .sl-marker::after {
@@ -1185,7 +1185,7 @@
     position: relative;
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
-    gap: 10px;
+    gap: var(--sl-space-2);
     align-items: center;
     min-height: 52px;
     padding: 6px 6px 6px 8px;
@@ -1226,14 +1226,14 @@
   }
   .sl-quest {
     display: grid;
-    gap: 8px;
+    gap: var(--sl-space-2);
   }
   .sl-quest > button {
     display: flex;
-    gap: 8px;
+    gap: var(--sl-space-2);
     min-height: 44px;
     align-items: center;
-    padding: 0 12px 0 16px;
+    padding: 0 var(--sl-space-3) 0 var(--sl-space-4);
     border-radius: 16px;
     background: var(--sl-fill);
     text-align: start;
@@ -1251,8 +1251,8 @@
   }
   .sl-quest > section {
     display: grid;
-    gap: 12px;
-    padding: 4px 0;
+    gap: var(--sl-space-3);
+    padding: var(--sl-space-1) 0;
     animation: sl-swap 380ms var(--sl-smooth);
   }
   .sl-quest > section strong {
@@ -1275,7 +1275,7 @@
   .sl-trace-row {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(42px, 30%) 48px;
-    gap: 8px;
+    gap: var(--sl-space-2);
     align-items: center;
     min-height: 36px;
     width: 100%;
@@ -1336,10 +1336,10 @@
     border-radius: 26px;
     grid-column: 1 / -1;
     display: grid;
-    gap: 12px;
+    gap: var(--sl-space-3);
   }
   .sl-form-grid:has(> .sl-form-part) {
-    gap: 14px;
+    gap: var(--sl-space-3);
   }
   .sl-form-part > header {
     margin: 10px 10px 2px;
@@ -1347,7 +1347,7 @@
     flex-wrap: wrap;
     align-items: baseline;
     gap: 2px 12px;
-    padding-inline: 4px;
+    padding-inline: var(--sl-space-1);
   }
   .sl-form-part > header h3 {
     font-size: 18px;
@@ -1363,7 +1363,7 @@
     position: relative;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 4px;
+    gap: var(--sl-space-1);
   }
   .sl-form[data-columns="1"] .sl-form-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -1440,7 +1440,7 @@
   .sl-steps {
     grid-column: 1 / -1;
     display: flex;
-    gap: 4px;
+    gap: var(--sl-space-1);
     transition: gap var(--sl-long) var(--sl-smooth);
   }
   .sl-steps > i {
@@ -1495,7 +1495,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: flex-start;
-    gap: 8px 0;
+    gap: var(--sl-space-2) 0;
     margin-inline: -0.14em;
     font-size: clamp(22px, 1.2vw + 17px, 34px);
     line-height: 1.2;
@@ -1582,7 +1582,7 @@
   .sl-repeat-row {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: var(--sl-space-1);
     padding-bottom: 8px;
   }
   .sl-repeat-row > div {
@@ -1590,24 +1590,36 @@
     min-width: 0;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
-    gap: 8px;
+    gap: var(--sl-space-2);
   }
   .sl-repeat > .sl-btn {
     margin-inline-start: -13px;
   }
 
   /* ---- report ---- */
+  /* A popover, so it stays above an open dialog. */
   .sl-toaster {
     position: fixed;
-    z-index: 1000;
-    display: flex;
+    inset: auto;
+    z-index: var(--sl-z-toast);
+    display: none;
     flex-direction: column;
-    gap: 8px;
-    width: min(360px, calc(100vw - 32px));
+    gap: var(--sl-space-2);
+    width: min(380px, calc(100vw - 32px));
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: visible;
+    background: none;
+    color: var(--sl-ink);
     pointer-events: none;
+  }
+  .sl-toaster:popover-open {
+    display: flex;
   }
   .sl-toaster[data-position^="top"] {
     top: max(16px, env(safe-area-inset-top));
+    --from: -10px;
   }
   .sl-toaster[data-position^="bottom"] {
     bottom: max(16px, env(safe-area-inset-bottom));
@@ -1626,32 +1638,78 @@
   .sl-toast {
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 10px 10px 10px 16px;
-    background: var(--sl-pop);
-    box-shadow: var(--sl-shadow-2);
+    gap: var(--sl-space-2);
+    min-height: 44px;
+    padding: 6px 6px 6px 14px;
+    background: var(--sl-toast, var(--sl-pop));
+    color: var(--sl-on-toast, var(--sl-ink));
+    box-shadow: var(--sl-shadow-3);
     border-radius: var(--sl-r-field);
     pointer-events: auto;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
   }
-  .sl-toast > span {
+  .sl-toast[data-leaving] {
+    animation: sl-leave 140ms ease-in both;
+    pointer-events: none;
+  }
+  .sl-toast[data-away] {
+    transition:
+      transform 160ms ease-out,
+      opacity 160ms;
+  }
+  .sl-toast > div {
     flex: 1;
+    min-width: 0;
+    padding-block: 5px;
     overflow-wrap: anywhere;
+    line-height: 1.4;
+    font-weight: 500;
+  }
+  .sl-toast small {
+    display: block;
+    font-weight: 400;
+    font-size: var(--sl-small);
+    color: var(--sl-on-toast-mute, var(--sl-mute));
   }
   .sl-toast > .sl-ico {
-    color: var(--sl-good);
+    color: var(--sl-toast-good, var(--sl-good));
+  }
+  .sl-toast > .sl-ring {
+    flex: none;
+    margin: 1px;
   }
   .sl-toast[data-tone="warn"] > .sl-ico {
-    color: var(--sl-bad);
+    color: var(--sl-toast-bad, var(--sl-bad));
+  }
+  .sl-toast[data-tone="note"] > .sl-ico {
+    color: var(--sl-on-toast-mute, var(--sl-mute));
   }
   .sl-toast button {
-    padding: 8px;
-    color: var(--sl-act-ink);
+    flex: none;
+    display: grid;
+    place-items: center;
+    min-width: 32px;
+    height: 32px;
+    padding: 0 10px;
     font-weight: 600;
-    border-radius: 10px;
-    background: var(--sl-tint);
+    border-radius: calc(var(--sl-r-field) - 2px);
+    color: var(--sl-toast-act, var(--sl-act-ink));
+    transition: background-color var(--sl-quick);
+  }
+  .sl-toast button[aria-label] {
+    padding: 0;
+    color: var(--sl-on-toast-mute, var(--sl-mute));
   }
   .sl-toast button:hover {
-    background: var(--sl-fill-2);
+    background: color-mix(in srgb, currentColor 14%, transparent);
+  }
+  @keyframes sl-leave {
+    to {
+      opacity: 0;
+      transform: scale(0.96);
+    }
   }
   @keyframes sl-rise {
     from {
@@ -1676,7 +1734,7 @@
     align-items: center;
     min-height: 44px;
     padding: 6px 8px 6px 16px;
-    gap: 8px;
+    gap: var(--sl-space-2);
   }
   .sl-ledger > div:first-child > .sl-ico {
     color: var(--sl-good);
@@ -1694,7 +1752,7 @@
   }
   .sl-ledger button {
     height: 32px;
-    padding: 0 12px;
+    padding: 0 var(--sl-space-3);
     border-radius: 99px;
     font-weight: 550;
     color: var(--sl-act-ink);
@@ -1708,9 +1766,9 @@
     position: relative;
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: var(--sl-space-3);
     min-height: 40px;
-    padding: 0 8px 0 16px;
+    padding: 0 var(--sl-space-2) 0 var(--sl-space-4);
   }
   .sl-ledger li > span {
     overflow-wrap: anywhere;

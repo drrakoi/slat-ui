@@ -1,18 +1,18 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "pattern-autosave",
-  "title": "Autosave",
-  "type": "registry:component",
-  "registryDependencies": [
-    "@slat/primitives",
-    "@slat/text"
-  ],
-  "files": [
-    {
-      "path": "components/slat/pattern-autosave.tsx",
-      "target": "components/slat/pattern-autosave.tsx",
-      "type": "registry:component",
-      "content": "\"use client\"\nimport { useState, useEffect } from \"react\"\nimport { Stack } from \"./primitives\"\nimport { Field, Input } from \"./text\"\n\nexport function Autosave() {\n  const [name, setName] = useState(() => {\n    try {\n      return localStorage.getItem(\"slat-demo-studio\") ?? \"\"\n    } catch {\n      return \"\"\n    }\n  })\n  const [status, setStatus] = useState(\"\")\n  useEffect(() => {\n    if (status !== \"Saving…\") return\n    const timer = setTimeout(() => {\n      try {\n        localStorage.setItem(\"slat-demo-studio\", name)\n        setStatus(\"Saved on this device\")\n      } catch {\n        setStatus(\"Storage unavailable\")\n      }\n    }, 450)\n    return () => clearTimeout(timer)\n  }, [name, status])\n  return (\n    <Stack>\n      <Field label=\"Studio name\">\n        <Input\n          value={name}\n          onChange={(e) => {\n            setName(e.target.value)\n            setStatus(\"Saving…\")\n          }}\n        />\n      </Field>\n      <small role=\"status\">{status}</small>\n    </Stack>\n  )\n}"
-    }
-  ]
+  "item": {
+    "name": "pattern-autosave",
+    "kind": "pattern",
+    "title": "Autosave",
+    "description": "",
+    "requires": [
+      "primitives",
+      "text"
+    ],
+    "files": [
+      "pattern-autosave.tsx"
+    ]
+  },
+  "sources": {
+    "pattern-autosave.tsx": "\"use client\"\nimport { useState, useEffect } from \"react\"\nimport { Stack } from \"./primitives\"\nimport { Field, Input } from \"./text\"\n\nexport function Autosave() {\n  const [name, setName] = useState(() => {\n    try {\n      return localStorage.getItem(\"slat-demo-studio\") ?? \"\"\n    } catch {\n      return \"\"\n    }\n  })\n  const [status, setStatus] = useState(\"\")\n  useEffect(() => {\n    if (status !== \"Saving…\") return\n    const timer = setTimeout(() => {\n      try {\n        localStorage.setItem(\"slat-demo-studio\", name)\n        setStatus(\"Saved on this device\")\n      } catch {\n        setStatus(\"Storage unavailable\")\n      }\n    }, 450)\n    return () => clearTimeout(timer)\n  }, [name, status])\n  return (\n    <Stack>\n      <Field label=\"Studio name\">\n        <Input\n          value={name}\n          onChange={(e) => {\n            setName(e.target.value)\n            setStatus(\"Saving…\")\n          }}\n        />\n      </Field>\n      <small role=\"status\">{status}</small>\n    </Stack>\n  )\n}"
+  }
 }

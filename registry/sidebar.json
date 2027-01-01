@@ -1,11 +1,13 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "sidebar",
-  "type": "registry:component",
-  "title": "Sidebar",
-  "description": "Folds to icons.",
-  "registryDependencies": [
-    "@slat/stage"
-  ],
-  "files": []
+  "item": {
+    "name": "sidebar",
+    "kind": "component",
+    "title": "Sidebar",
+    "description": "Folds to icons.",
+    "requires": [
+      "stage"
+    ],
+    "files": []
+  },
+  "sources": {}
 }

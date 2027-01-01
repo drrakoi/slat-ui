@@ -1,11 +1,13 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "alert",
-  "type": "registry:component",
-  "title": "Alert",
-  "description": "A plain statement on a soft tint.",
-  "registryDependencies": [
-    "@slat/show"
-  ],
-  "files": []
+  "item": {
+    "name": "alert",
+    "kind": "component",
+    "title": "Alert",
+    "description": "A plain statement on a soft tint.",
+    "requires": [
+      "show"
+    ],
+    "files": []
+  },
+  "sources": {}
 }

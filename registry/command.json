@@ -1,11 +1,13 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "command",
-  "type": "registry:component",
-  "title": "Command",
-  "description": "Filter actions, move with the arrow keys and run with Enter.",
-  "registryDependencies": [
-    "@slat/choice"
-  ],
-  "files": []
+  "item": {
+    "name": "command",
+    "kind": "component",
+    "title": "Command",
+    "description": "Filter actions, move with the arrow keys and run with Enter.",
+    "requires": [
+      "choice"
+    ],
+    "files": []
+  },
+  "sources": {}
 }

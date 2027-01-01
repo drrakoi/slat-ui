@@ -1,11 +1,13 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "spinner",
-  "type": "registry:component",
-  "title": "Spinner",
-  "description": "Three slats pulse in sequence while work continues.",
-  "registryDependencies": [
-    "@slat/show"
-  ],
-  "files": []
+  "item": {
+    "name": "spinner",
+    "kind": "component",
+    "title": "Spinner",
+    "description": "Three slats pulse in sequence while work continues.",
+    "requires": [
+      "show"
+    ],
+    "files": []
+  },
+  "sources": {}
 }

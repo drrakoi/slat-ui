@@ -10,7 +10,7 @@ import {
   type RefObject,
 } from "react"
 import { clamp, cx, makeSpring } from "./core"
-import { outline, type Blob } from "./shape"
+import { outline, syncSoftness, type Blob } from "./shape"
 
 type Spring = ReturnType<typeof makeSpring>
 export type JoinedProps = {
@@ -150,8 +150,10 @@ export function Joined({
         width: `${r.width}px`,
         height: `${r.height}px`,
         fontSize: getComputedStyle(at).fontSize,
+        fontWeight: getComputedStyle(at).fontWeight,
         letterSpacing: getComputedStyle(at).letterSpacing,
       })
+    syncSoftness(at)
     const style = getComputedStyle(at)
     const radius = Math.min(
       parseFloat(up ? style.borderBottomLeftRadius : style.borderTopLeftRadius) || 18,

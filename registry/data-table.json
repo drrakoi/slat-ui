@@ -1,11 +1,13 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "data-table",
-  "type": "registry:component",
-  "title": "Data Table",
-  "description": "Rows open in place. Neighbors join when picked.",
-  "registryDependencies": [
-    "@slat/table"
-  ],
-  "files": []
+  "item": {
+    "name": "data-table",
+    "kind": "component",
+    "title": "Data Table",
+    "description": "Rows open in place. Neighbors join when picked.",
+    "requires": [
+      "table"
+    ],
+    "files": []
+  },
+  "sources": {}
 }

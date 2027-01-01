@@ -55,6 +55,7 @@ export let rustField: {
   boxes: Float32Array
   hulls: Float32Array
   cells: Float32Array
+  soften(v: number): void
   run(n: number, hulls: number, w: number, h: number, gap: number, ox: number, oy: number): void
 } | null = null
 
@@ -70,6 +71,7 @@ export async function loadRustEngine(source: BufferSource | Promise<Response>) {
       boxes(): number
       hulls(): number
       cells(): number
+      soften(v: number): void
       field(n: number, hulls: number, w: number, h: number, gap: number, ox: number, oy: number): void
     }
     const next = [e.x, e.v, e.t, e.k, e.c].map((f) => new Float32Array(e.memory.buffer, f(), N))
@@ -80,6 +82,7 @@ export async function loadRustEngine(source: BufferSource | Promise<Response>) {
       boxes: new Float32Array(e.memory.buffer, e.boxes(), 256 * 6),
       hulls: new Float32Array(e.memory.buffer, e.hulls(), 6144),
       cells: new Float32Array(e.memory.buffer, e.cells(), 65536),
+      soften: e.soften,
       run: e.field,
     }
     return (rust = true)

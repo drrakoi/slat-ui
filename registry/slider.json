@@ -1,11 +1,13 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "slider",
-  "type": "registry:component",
-  "title": "Slider",
-  "description": "The value rises out of the thumb while you drag.",
-  "registryDependencies": [
-    "@slat/number"
-  ],
-  "files": []
+  "item": {
+    "name": "slider",
+    "kind": "component",
+    "title": "Slider",
+    "description": "The value rises out of the thumb while you drag.",
+    "requires": [
+      "number"
+    ],
+    "files": []
+  },
+  "sources": {}
 }

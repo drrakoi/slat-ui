@@ -1,11 +1,13 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "direction",
-  "type": "registry:component",
-  "title": "Direction",
-  "description": "Right-to-left layouts.",
-  "registryDependencies": [
-    "@slat/show"
-  ],
-  "files": []
+  "item": {
+    "name": "direction",
+    "kind": "component",
+    "title": "Direction",
+    "description": "Right-to-left layouts.",
+    "requires": [
+      "show"
+    ],
+    "files": []
+  },
+  "sources": {}
 }

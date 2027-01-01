@@ -1,18 +1,18 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "pattern-command-center",
-  "title": "CommandCenter",
-  "type": "registry:component",
-  "registryDependencies": [
-    "@slat/primitives",
-    "@slat/choice"
-  ],
-  "files": [
-    {
-      "path": "components/slat/pattern-command-center.tsx",
-      "target": "components/slat/pattern-command-center.tsx",
-      "type": "registry:component",
-      "content": "\"use client\"\nimport { useState } from \"react\"\nimport { Stack } from \"./primitives\"\nimport { Command } from \"./choice\"\n\nexport function CommandCenter() {\n  const [page, setPage] = useState(\"Orders\")\n  return (\n    <Stack>\n      <Command\n        label=\"Go to\"\n        items={[\"Orders\", \"Papers\", \"Invoices\"].map((label) => ({\n          value: label,\n          label,\n          onSelect: () => setPage(label),\n        }))}\n      />\n      <output>Current page · {page}</output>\n    </Stack>\n  )\n}"
-    }
-  ]
+  "item": {
+    "name": "pattern-command-center",
+    "kind": "pattern",
+    "title": "Command Center",
+    "description": "",
+    "requires": [
+      "primitives",
+      "choice"
+    ],
+    "files": [
+      "pattern-command-center.tsx"
+    ]
+  },
+  "sources": {
+    "pattern-command-center.tsx": "\"use client\"\nimport { useState } from \"react\"\nimport { Stack } from \"./primitives\"\nimport { Command } from \"./choice\"\n\nexport function CommandCenter() {\n  const [page, setPage] = useState(\"Orders\")\n  return (\n    <Stack>\n      <Command\n        label=\"Go to\"\n        items={[\"Orders\", \"Papers\", \"Invoices\"].map((label) => ({\n          value: label,\n          label,\n          onSelect: () => setPage(label),\n        }))}\n      />\n      <output>Current page · {page}</output>\n    </Stack>\n  )\n}"
+  }
 }

@@ -10,7 +10,14 @@
       "Bash(git check-ignore *)",
       "mcp__claude-in-chrome__tabs_context_mcp",
       "ClaudeInChromeDomain(127.0.0.1:4179)",
-      "Bash(npx prettier *)"
+      "Bash(npx prettier *)",
+      "mcp__screenrove__search_screens",
+      "mcp__screenrove__get_screen_image",
+      "Bash(ls \"/Applications/Google Chrome.app/Contents/MacOS/\" 2>/dev/null; ls ~/Library/Caches/ms-playwright 2>/dev/null; node -v; cat README.md | sed -n 1,80p; tail -30 README.md)",
+      "Read(//Users/kejdiballa/Library/Caches/ms-playwright/**)",
+      "Bash(xargs ls -lT)",
+      "Bash(awk '{print $8,$10}')",
+      "Bash(pkill -f \"chrome-headless-shell.*cdp-\")"
     ]
   }
 }

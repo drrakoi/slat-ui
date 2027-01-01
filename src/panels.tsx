@@ -5,7 +5,10 @@ import { reducedMotion, useControlled, useIsoLayoutEffect, useSpring, type Sprin
 import { BackIcon, ChevronIcon, DownIcon, FirstIcon, LastIcon } from "./icons"
 import { Joined, rove } from "./join"
 import { Fuse } from "./motion"
-import { outline } from "./shape"
+import { outline, syncSoftness } from "./shape"
+
+const corner = (el: Element | null, fallback: number) =>
+  (el && parseFloat(getComputedStyle(el).borderTopLeftRadius)) || fallback
 
 export type Tab = { value: string; label: string; content: ReactNode }
 /** The open tab and its panel are one shape, so it is always clear which tab you are in.
@@ -39,12 +42,16 @@ export function Tabs({
     if (!l || !p || !path.current) return
     const h = l.offsetHeight,
       left = Math.max(x.get() - l.scrollLeft, 0),
-      right = Math.min(x.get() + w.get() - l.scrollLeft, p.offsetWidth)
+      right = Math.min(x.get() + w.get() - l.scrollLeft, p.offsetWidth),
+      tab = l.querySelector("[aria-selected=true]")
+    syncSoftness(p)
     path.current.setAttribute(
       "d",
       outline([
-        { x: 0, y: h, w: p.offsetWidth, h: p.offsetHeight, r: 24, k: 30 },
-        ...(right - left > 20 ? [{ x: left, y: 0, w: right - left, h: h + 30, r: 18, k: 30 }] : []),
+        { x: 0, y: h, w: p.offsetWidth, h: p.offsetHeight, r: corner(p, 24), k: 30 },
+        ...(right - left > 20
+          ? [{ x: left, y: 0, w: right - left, h: h + 30, r: corner(tab, 18), k: 30 }]
+          : []),
       ]),
     )
   }

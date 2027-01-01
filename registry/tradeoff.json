@@ -1,0 +1,13 @@
+{
+  "item": {
+    "name": "tradeoff",
+    "kind": "component",
+    "title": "Tradeoff",
+    "description": "Three priorities that compete for the same 100%.",
+    "requires": [
+      "foresee"
+    ],
+    "files": []
+  },
+  "sources": {}
+}

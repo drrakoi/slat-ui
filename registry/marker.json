@@ -1,11 +1,13 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "marker",
-  "type": "registry:component",
-  "title": "Marker",
-  "description": "A quiet line in a conversation.",
-  "registryDependencies": [
-    "@slat/chat"
-  ],
-  "files": []
+  "item": {
+    "name": "marker",
+    "kind": "component",
+    "title": "Marker",
+    "description": "A quiet line in a conversation.",
+    "requires": [
+      "chat"
+    ],
+    "files": []
+  },
+  "sources": {}
 }

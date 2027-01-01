@@ -1,11 +1,13 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "input",
-  "type": "registry:component",
-  "title": "Input",
-  "description": "Clears itself and shows a hidden password.",
-  "registryDependencies": [
-    "@slat/text"
-  ],
-  "files": []
+  "item": {
+    "name": "input",
+    "kind": "component",
+    "title": "Input",
+    "description": "Clears itself and shows a hidden password.",
+    "requires": [
+      "text"
+    ],
+    "files": []
+  },
+  "sources": {}
 }

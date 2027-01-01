@@ -1,11 +1,13 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "collapsible",
-  "type": "registry:component",
-  "title": "Collapsible",
-  "description": "One section that opens in place.",
-  "registryDependencies": [
-    "@slat/fold"
-  ],
-  "files": []
+  "item": {
+    "name": "collapsible",
+    "kind": "component",
+    "title": "Collapsible",
+    "description": "One section that opens in place.",
+    "requires": [
+      "fold"
+    ],
+    "files": []
+  },
+  "sources": {}
 }

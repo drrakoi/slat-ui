@@ -1,11 +1,13 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "breadcrumb",
-  "type": "registry:component",
-  "title": "Breadcrumb",
-  "description": "Where you are and the way back.",
-  "registryDependencies": [
-    "@slat/panels"
-  ],
-  "files": []
+  "item": {
+    "name": "breadcrumb",
+    "kind": "component",
+    "title": "Breadcrumb",
+    "description": "Where you are and the way back.",
+    "requires": [
+      "panels"
+    ],
+    "files": []
+  },
+  "sources": {}
 }

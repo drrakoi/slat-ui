@@ -1,0 +1,13 @@
+{
+  "item": {
+    "name": "rewind",
+    "kind": "component",
+    "title": "Rewind",
+    "description": "Scrub back through what something used to be.",
+    "requires": [
+      "foresee"
+    ],
+    "files": []
+  },
+  "sources": {}
+}

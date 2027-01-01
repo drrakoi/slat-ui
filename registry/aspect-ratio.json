@@ -1,11 +1,13 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "aspect-ratio",
-  "type": "registry:component",
-  "title": "Aspect Ratio",
-  "description": "Keeps a shape while the width changes.",
-  "registryDependencies": [
-    "@slat/show"
-  ],
-  "files": []
+  "item": {
+    "name": "aspect-ratio",
+    "kind": "component",
+    "title": "Aspect Ratio",
+    "description": "Keeps a shape while the width changes.",
+    "requires": [
+      "show"
+    ],
+    "files": []
+  },
+  "sources": {}
 }

@@ -1,11 +1,13 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "toggle-group",
-  "type": "registry:component",
-  "title": "Toggle Group",
-  "description": "Several can be on.",
-  "registryDependencies": [
-    "@slat/choice"
-  ],
-  "files": []
+  "item": {
+    "name": "toggle-group",
+    "kind": "component",
+    "title": "Toggle Group",
+    "description": "Several can be on.",
+    "requires": [
+      "choice"
+    ],
+    "files": []
+  },
+  "sources": {}
 }

@@ -1,18 +1,18 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "pattern-conversation",
-  "title": "Conversation",
-  "type": "registry:component",
-  "registryDependencies": [
-    "@slat/primitives",
-    "@slat/chat"
-  ],
-  "files": [
-    {
-      "path": "components/slat/pattern-conversation.tsx",
-      "target": "components/slat/pattern-conversation.tsx",
-      "type": "registry:component",
-      "content": "\"use client\"\nimport { useState } from \"react\"\nimport { Stack } from \"./primitives\"\nimport { Questionnaire } from \"./chat\"\n\nexport function Conversation() {\n  const [summary, setSummary] = useState(\"\")\n  return (\n    <Stack>\n      <Questionnaire\n        questions={[\n          [\"Book\", \"Poster\"],\n          [\"Pickup\", \"Courier\"],\n        ].map((choices, i) => ({\n          id: String(i),\n          ask: i ? \"Delivery?\" : \"Format?\",\n          options: choices.map((label) => ({ value: label, label })),\n        }))}\n        onDone={(v) => setSummary(Object.values(v).join(\" · \"))}\n      />\n      <output>{summary}</output>\n    </Stack>\n  )\n}"
-    }
-  ]
+  "item": {
+    "name": "pattern-conversation",
+    "kind": "pattern",
+    "title": "Conversation",
+    "description": "",
+    "requires": [
+      "primitives",
+      "chat"
+    ],
+    "files": [
+      "pattern-conversation.tsx"
+    ]
+  },
+  "sources": {
+    "pattern-conversation.tsx": "\"use client\"\nimport { useState } from \"react\"\nimport { Stack } from \"./primitives\"\nimport { Questionnaire } from \"./chat\"\n\nexport function Conversation() {\n  const [summary, setSummary] = useState(\"\")\n  return (\n    <Stack>\n      <Questionnaire\n        questions={[\n          [\"Book\", \"Poster\"],\n          [\"Pickup\", \"Courier\"],\n        ].map((choices, i) => ({\n          id: String(i),\n          ask: i ? \"Delivery?\" : \"Format?\",\n          options: choices.map((label) => ({ value: label, label })),\n        }))}\n        onDone={(v) => setSummary(Object.values(v).join(\" · \"))}\n      />\n      <output>{summary}</output>\n    </Stack>\n  )\n}"
+  }
 }

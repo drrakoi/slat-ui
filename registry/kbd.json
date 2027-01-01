@@ -1,11 +1,13 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "kbd",
-  "type": "registry:component",
-  "title": "Kbd",
-  "description": "A key.",
-  "registryDependencies": [
-    "@slat/show"
-  ],
-  "files": []
+  "item": {
+    "name": "kbd",
+    "kind": "component",
+    "title": "Kbd",
+    "description": "A key.",
+    "requires": [
+      "show"
+    ],
+    "files": []
+  },
+  "sources": {}
 }

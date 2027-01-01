@@ -1,0 +1,13 @@
+{
+  "item": {
+    "name": "foresight",
+    "kind": "component",
+    "title": "Foresight",
+    "description": "See what a button will change before you press it.",
+    "requires": [
+      "foresee"
+    ],
+    "files": []
+  },
+  "sources": {}
+}

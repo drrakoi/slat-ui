@@ -1,11 +1,13 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "pagination",
-  "type": "registry:component",
-  "title": "Pagination",
-  "description": "The current page says how many there are.",
-  "registryDependencies": [
-    "@slat/panels"
-  ],
-  "files": []
+  "item": {
+    "name": "pagination",
+    "kind": "component",
+    "title": "Pagination",
+    "description": "The current page says how many there are.",
+    "requires": [
+      "panels"
+    ],
+    "files": []
+  },
+  "sources": {}
 }

@@ -1,18 +1,18 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "pattern-undo-action",
-  "title": "UndoAction",
-  "type": "registry:component",
-  "registryDependencies": [
-    "@slat/show",
-    "@slat/action"
-  ],
-  "files": [
-    {
-      "path": "components/slat/pattern-undo-action.tsx",
-      "target": "components/slat/pattern-undo-action.tsx",
-      "type": "registry:component",
-      "content": "\"use client\"\nimport { useState } from \"react\"\nimport { Item } from \"./show\"\nimport { Button } from \"./action\"\n\nexport function UndoAction() {\n  const [archived, setArchived] = useState(false)\n  return archived ? (\n    <Item title=\"Proof archived\" after={<Button onClick={() => setArchived(false)}>Undo</Button>} />\n  ) : (\n    <Item title=\"Studio proof\" after={<Button onClick={() => setArchived(true)}>Archive</Button>} />\n  )\n}"
-    }
-  ]
+  "item": {
+    "name": "pattern-undo-action",
+    "kind": "pattern",
+    "title": "Undo Action",
+    "description": "",
+    "requires": [
+      "show",
+      "action"
+    ],
+    "files": [
+      "pattern-undo-action.tsx"
+    ]
+  },
+  "sources": {
+    "pattern-undo-action.tsx": "\"use client\"\nimport { useState } from \"react\"\nimport { Item } from \"./show\"\nimport { Button } from \"./action\"\n\nexport function UndoAction() {\n  const [archived, setArchived] = useState(false)\n  return archived ? (\n    <Item title=\"Proof archived\" after={<Button onClick={() => setArchived(false)}>Undo</Button>} />\n  ) : (\n    <Item title=\"Studio proof\" after={<Button onClick={() => setArchived(true)}>Archive</Button>} />\n  )\n}"
+  }
 }

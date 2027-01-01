@@ -1,11 +1,13 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "checkbox",
-  "type": "registry:component",
-  "title": "Checkbox",
-  "description": "The tick draws itself. Mixed state too.",
-  "registryDependencies": [
-    "@slat/choice"
-  ],
-  "files": []
+  "item": {
+    "name": "checkbox",
+    "kind": "component",
+    "title": "Checkbox",
+    "description": "The tick draws itself. Mixed state too.",
+    "requires": [
+      "choice"
+    ],
+    "files": []
+  },
+  "sources": {}
 }

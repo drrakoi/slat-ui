@@ -1,6 +1,33 @@
 /* Slat. What is yours takes colour and holds together. What opens stays attached to what opened it.
    Change the look here: every component reads these tokens and nothing else.
    Spacing sits on a 4px grid. Corners are concentric: inner radius = outer radius - the gap between them. */
+/* Resolve calculated radii to pixels for SVG outlines and geometry inspection. */
+@property --sl-r-item {
+  syntax: "<length-percentage>";
+  inherits: true;
+  initial-value: 8px;
+}
+@property --sl-r-field {
+  syntax: "<length-percentage>";
+  inherits: true;
+  initial-value: 18px;
+}
+@property --sl-r-pop {
+  syntax: "<length-percentage>";
+  inherits: true;
+  initial-value: 22px;
+}
+@property --sl-r-card {
+  syntax: "<length-percentage>";
+  inherits: true;
+  initial-value: 30px;
+}
+@property --sl-r-panel {
+  syntax: "<length-percentage>";
+  inherits: true;
+  initial-value: 38px;
+}
+
 @layer slat {
   :root {
     color-scheme: light dark;
@@ -17,13 +44,15 @@
     --sl-hair: light-dark(oklch(0.4 0.01 var(--sl-hue) / 0.19), oklch(0.95 0.01 var(--sl-hue) / 0.18));
     /* text */
     --sl-ink: light-dark(oklch(0.25 0.008 var(--sl-hue)), oklch(0.955 0.003 var(--sl-hue)));
-    --sl-mute: light-dark(oklch(0.415 0.012 var(--sl-hue)), oklch(0.82 0.012 var(--sl-hue)));
+    --sl-mute: light-dark(oklch(0.415 0.012 var(--sl-hue)), oklch(0.85 0.012 var(--sl-hue)));
     /* accent */
     --sl-act: light-dark(
       oklch(0.51 calc(0.205 * var(--sl-chroma)) var(--sl-hue)),
       oklch(0.52 calc(0.19 * var(--sl-chroma)) var(--sl-hue))
     );
     --sl-on-act: #fff;
+    --sl-focus: light-dark(var(--sl-act), var(--sl-act-ink));
+    --sl-disabled-opacity: 0.45;
     --sl-act-ink: light-dark(
       oklch(0.38 calc(0.18 * var(--sl-chroma)) var(--sl-hue)),
       oklch(0.92 calc(0.055 * var(--sl-chroma)) var(--sl-hue))
@@ -41,7 +70,7 @@
     /* the ghost: where the body could go next */
     --sl-ghost: light-dark(oklch(0.45 0.02 var(--sl-hue) / 0.08), oklch(0.92 0.02 var(--sl-hue) / 0.1));
     /* states */
-    --sl-bad: light-dark(oklch(0.52 0.19 25), oklch(0.77 0.125 22));
+    --sl-bad: light-dark(oklch(0.52 0.19 25), oklch(0.8 0.125 22));
     --sl-bad-fill: oklch(0.51 0.2 25);
     --sl-bad-tint: light-dark(oklch(0.6 0.2 25 / 0.1), oklch(0.68 0.18 25 / 0.18));
     --sl-good: light-dark(oklch(0.47 0.115 152), oklch(0.82 0.13 152));
@@ -66,7 +95,15 @@
     --sl-small: 13px;
     --sl-h: 40px;
     --sl-row: 52px;
-    --sl-pad: 16px;
+    --sl-space-1: 4px;
+    --sl-space-2: 8px;
+    --sl-space-3: 12px;
+    --sl-space-4: 16px;
+    --sl-space-6: 24px;
+    --sl-press-depth: 0.945;
+    --sl-pad: var(--sl-space-4);
+    --sl-r-item: 8px;
+    --sl-r-pop: 22px;
     --sl-r-pill: 999px;
     --sl-r-field: 18px;
     --sl-r-card: 30px;
@@ -191,6 +228,17 @@
       0.997,
       1
     );
+    /* Stacking, back to front. Stage is its own stacking context, so panels never rise above your app's header.
+       Menus, alert dialogs and toasts use the browser's top layer, above every z-index. */
+    --sl-z-sticky: 3;
+    --sl-z-side: 10;
+    --sl-z-modal: 20;
+    --sl-z-toast: 1000;
+
+    /* corners: how far they lean from a circle (0) to a squircle. Set both together. */
+    --sl-corner: superellipse(1.32);
+    --sl-soft: 0.42;
+
     --sl-quick: 130ms;
     --sl-mid: 360ms;
     --sl-long: 460ms;
@@ -216,7 +264,7 @@
   [data-density="compact"] {
     --sl-h: 32px;
     --sl-row: 40px;
-    --sl-pad: 13px;
+    --sl-pad: var(--sl-space-3);
     --sl-size: 14px;
     --sl-small: 12.5px;
     --sl-r-field: 13px;
@@ -289,7 +337,7 @@
     -webkit-tap-highlight-color: transparent;
   }
   .sl :where(input, textarea) {
-    caret-color: var(--sl-act);
+    caret-color: var(--sl-focus);
   }
   .sl ::selection {
     background: color-mix(in oklab, var(--sl-act) 26%, transparent);
@@ -303,7 +351,7 @@
     -webkit-user-select: none;
     touch-action: manipulation;
   }
-  .sl :where(button, select, input):disabled {
+  .sl :where(button, select, input, textarea):disabled {
     cursor: not-allowed;
   }
   .sl :where(h1, h2, h3, h4, p, ul, ol, dl, dd, figure, pre) {
@@ -314,7 +362,7 @@
     list-style: none;
   }
   .sl :where(:focus-visible) {
-    outline: 3px solid color-mix(in srgb, var(--sl-act) 65%, transparent);
+    outline: 2px solid var(--sl-focus);
     outline-offset: 2px;
   }
   /* continuous corners everywhere: curvature eases into the straight side. Browsers without it draw plain round ones. */
@@ -322,7 +370,7 @@
   .sl *,
   .sl *::before,
   .sl *::after {
-    corner-shape: superellipse(1.32);
+    corner-shape: var(--sl-corner);
   }
   .sl-vh {
     position: absolute !important;
@@ -402,7 +450,7 @@
   }
   .sl-ghost[data-trace="focus"] {
     fill: none;
-    stroke: var(--sl-act);
+    stroke: var(--sl-focus);
     stroke-width: 2;
   }
   .sl-fuse[data-ink] > .sl-body {

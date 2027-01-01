@@ -1,11 +1,13 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "message",
-  "type": "registry:component",
-  "title": "Message",
-  "description": "Who, what and when.",
-  "registryDependencies": [
-    "@slat/chat"
-  ],
-  "files": []
+  "item": {
+    "name": "message",
+    "kind": "component",
+    "title": "Message",
+    "description": "Who, what and when.",
+    "requires": [
+      "chat"
+    ],
+    "files": []
+  },
+  "sources": {}
 }

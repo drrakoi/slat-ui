@@ -18,7 +18,9 @@
     "styles": "node scripts/styles.mjs",
     "test": "node scripts/styles.mjs --check && node scripts/registry.mjs --check && node --test scripts/test.mjs",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "slat": "node scripts/slat.mjs",
+    "prepack": "npm run registry"
   },
   "peerDependencies": {
     "react": ">=19",
@@ -33,5 +35,14 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "typescript": "^7.1.2"
-  }
+  },
+  "bin": {
+    "slat-ui": "scripts/slat.mjs"
+  },
+  "files": [
+    "src",
+    "registry",
+    "rust/engine.wasm",
+    "scripts/slat.mjs"
+  ]
 }

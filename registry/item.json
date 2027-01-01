@@ -1,11 +1,13 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "item",
-  "type": "registry:component",
-  "title": "Item",
-  "description": "A row with something on each side.",
-  "registryDependencies": [
-    "@slat/show"
-  ],
-  "files": []
+  "item": {
+    "name": "item",
+    "kind": "component",
+    "title": "Item",
+    "description": "A row with something on each side.",
+    "requires": [
+      "show"
+    ],
+    "files": []
+  },
+  "sources": {}
 }

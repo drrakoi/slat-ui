@@ -1,11 +1,13 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "label",
-  "type": "registry:component",
-  "title": "Label",
-  "description": "A name for a control.",
-  "registryDependencies": [
-    "@slat/text"
-  ],
-  "files": []
+  "item": {
+    "name": "label",
+    "kind": "component",
+    "title": "Label",
+    "description": "A name for a control.",
+    "requires": [
+      "text"
+    ],
+    "files": []
+  },
+  "sources": {}
 }

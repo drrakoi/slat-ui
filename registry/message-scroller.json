@@ -1,11 +1,13 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "message-scroller",
-  "type": "registry:component",
-  "title": "Message Scroller",
-  "description": "Stays at the newest unless you scroll up.",
-  "registryDependencies": [
-    "@slat/chat"
-  ],
-  "files": []
+  "item": {
+    "name": "message-scroller",
+    "kind": "component",
+    "title": "Message Scroller",
+    "description": "Stays at the newest unless you scroll up.",
+    "requires": [
+      "chat"
+    ],
+    "files": []
+  },
+  "sources": {}
 }

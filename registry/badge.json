@@ -1,11 +1,13 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "badge",
-  "type": "registry:component",
-  "title": "Badge",
-  "description": "A short state, in words.",
-  "registryDependencies": [
-    "@slat/show"
-  ],
-  "files": []
+  "item": {
+    "name": "badge",
+    "kind": "component",
+    "title": "Badge",
+    "description": "A short state, in words.",
+    "requires": [
+      "show"
+    ],
+    "files": []
+  },
+  "sources": {}
 }

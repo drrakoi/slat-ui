@@ -13,7 +13,7 @@ import { link, map, names, normalize, search, sets, type ComponentName } from ".
 import { Usage } from "./inspector"
 
 const { Button } = S
-const full = new Set(["Form", "Sentence"]),
+const full = new Set(["Form", "Sentence", "Board", "Tradeoff", "Gist"]),
   hug = new Set([
     "Select",
     "Checkbox",

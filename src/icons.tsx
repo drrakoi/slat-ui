@@ -152,3 +152,5 @@ export const ClockIcon = make(
     <path d="M12 6.5V12l4 2.5" />
   </>,
 )
+export const GripIcon = p("M9 6h.01", "M15 6h.01", "M9 12h.01", "M15 12h.01", "M9 18h.01", "M15 18h.01")
+export const HistoryIcon = p("M4 4.5v4.500h4.500", "M4.600 9A8.300 8.300 0 1 1 3.700 13", "M12 7.800V12l3 2")

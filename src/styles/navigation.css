@@ -12,6 +12,7 @@
     overflow: clip;
     overflow-clip-margin: 28px;
     container-type: size;
+    isolation: isolate;
   }
   .sl-stage-main {
     height: 100%;
@@ -33,10 +34,14 @@
   }
 
   /* --p runs 0 to 1 with the panel's spring. Fading the veil itself would isolate it and switch its blur off mid-way. */
+  .sl-stage > :has(> .sl-veil) {
+    border-radius: inherit;
+  }
   .sl-veil {
     --p: 0;
     position: absolute;
     inset: 0;
+    border-radius: inherit;
     background: light-dark(rgb(24 20 40 / calc(0.18 * var(--p))), rgb(4 3 10 / calc(0.46 * var(--p))));
   }
   .sl-veil::before,
@@ -44,6 +49,7 @@
     content: "";
     position: absolute;
     inset: 0;
+    border-radius: inherit;
     pointer-events: none;
     backdrop-filter: blur(calc(3px * var(--p)));
   }
@@ -91,7 +97,7 @@
     flex: none;
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--sl-space-2);
     padding: var(--edge) var(--edge) 12px;
     touch-action: none;
     cursor: grab;
@@ -187,7 +193,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 12px;
+    gap: var(--sl-space-3);
     padding: 18px 0;
     border-radius: 20px;
     background: var(--sl-fill);
@@ -225,7 +231,7 @@
     flex-direction: column;
     gap: 18px;
     width: 232px;
-    padding: 12px;
+    padding: var(--sl-space-3);
     background: var(--sl-sheet);
     border-radius: var(--sl-r-panel);
     box-shadow: var(--sl-shadow-1);
@@ -246,9 +252,9 @@
     z-index: 1;
     display: flex;
     align-items: center;
-    gap: 11px;
+    gap: var(--sl-space-3);
     height: max(var(--sl-h), 40px);
-    padding: 0 12px;
+    padding: 0 var(--sl-space-3);
     border-radius: 20px;
     color: inherit;
     font-weight: 500;
@@ -298,7 +304,7 @@
     font-size: 12.5px;
     font-weight: 550;
     color: var(--sl-mute);
-    padding: 0 12px 4px;
+    padding: 0 var(--sl-space-3) var(--sl-space-1);
     white-space: nowrap;
     transition: opacity 200ms;
   }
@@ -411,7 +417,7 @@
 
   .sl-rail {
     display: flex;
-    gap: 12px;
+    gap: var(--sl-space-3);
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
@@ -423,9 +429,9 @@
     min-width: 0;
   }
   .sl-rail-nav {
-    margin-top: 12px;
+    margin-top: var(--sl-space-3);
     display: flex;
-    gap: 12px;
+    gap: var(--sl-space-3);
   }
   .sl-rail-nav > span {
     flex: 1;
@@ -510,13 +516,13 @@
     min-width: 0;
     flex-wrap: wrap;
     align-items: center;
-    gap: 4px;
+    gap: var(--sl-space-1);
     font-weight: 550;
   }
   .sl-crumbs li {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: var(--sl-space-1);
     min-width: 0;
     color: var(--sl-mute);
   }
@@ -548,7 +554,7 @@
     max-width: 100%;
     gap: 2px;
     background: var(--sl-fill);
-    padding: 4px;
+    padding: var(--sl-space-1);
     border-radius: var(--sl-r-field);
     font-variant-numeric: tabular-nums;
   }
@@ -566,7 +572,7 @@
     color: var(--sl-ink);
   }
   .sl-page:disabled {
-    opacity: 0.35;
+    opacity: var(--sl-disabled-opacity);
   }
   .sl-pages:dir(rtl) svg {
     scale: -1 1;
@@ -606,7 +612,7 @@
     cursor: ew-resize;
   }
   .sl-jump:focus-within {
-    outline: 2px solid var(--sl-act);
+    outline: 2px solid var(--sl-focus);
   }
   .sl-jump small {
     font-weight: 400;

@@ -66,7 +66,7 @@ function Patterns({ item }: { item: string }) {
             ) : null
           })}
         </S.Inline>
-        <S.CodeBlock title="Install pattern" code={"npx shadcn add @slat/pattern-" + item} />
+        <S.CodeBlock title="Install pattern" code={"npx slat-ui add pattern-" + item} />
         <S.CodeBlock title={title(recipe)} code={code} />
       </div>
     )
@@ -130,7 +130,24 @@ function Foundations() {
         <a href="#playground">Customize tokens ↗</a>
       </p>
       <div className="swatches">
-        {["ground", "sheet", "raised", "fill", "body", "act", "ink", "bad"].map((t) => (
+        {[
+          "ground",
+          "sheet",
+          "raised",
+          "fill",
+          "body",
+          "act",
+          "ink",
+          "mute",
+          "focus",
+          "act-ink",
+          "on-act",
+          "hair",
+          "good",
+          "note",
+          "bad",
+          "bad-fill",
+        ].map((t) => (
           <div key={t}>
             <div style={{ background: "var(--sl-" + t + ")" }} />
             <code>{t}</code>
@@ -149,10 +166,15 @@ function Foundations() {
         <S.Surface>
           <S.Stack>
             <h2>Geometry</h2>
-            {["field", "card", "panel"].map((t) => (
+            {["item", "field", "pop", "card", "panel"].map((t) => (
               <div
                 key={t}
-                style={{ background: "var(--sl-body)", padding: 12, borderRadius: "var(--sl-r-" + t + ")" }}
+                style={{
+                  background: "var(--sl-body)",
+                  color: "var(--sl-act-ink)",
+                  padding: "var(--sl-space-3)",
+                  borderRadius: "var(--sl-r-" + t + ")",
+                }}
               >
                 {t} · {tokens["--sl-r-" + t]}
               </div>
@@ -162,6 +184,8 @@ function Foundations() {
         <S.Surface>
           <S.Stack>
             <h2>Spacing</h2>
+            <p>Control height · {tokens["--sl-h"]}</p>
+            <p>Horizontal padding · {tokens["--sl-pad"]}</p>
             {[1, 2, 3, 4, 6].map((t) => (
               <S.Inline key={t}>
                 <span
@@ -179,6 +203,11 @@ function Foundations() {
               Selected neighbors join. Panels grow from their triggers. Use text and native controls to
               preserve meaning without color. Tab through previews to inspect focus.
             </p>
+            <S.Inline>
+              <S.Button tone="act">Primary</S.Button>
+              <S.Button disabled>Disabled</S.Button>
+            </S.Inline>
+            <S.Checkbox defaultChecked>Selected</S.Checkbox>
             <a href="#playground/motion">Explore motion ↗</a>
           </S.Stack>
         </S.Surface>
@@ -247,7 +276,7 @@ export function System({ section, item, children }: { section: string; item: str
                 </article>
               ))}
             </div>
-            <S.CodeBlock title="Install" code="npx shadcn add @slat/primitives" />
+            <S.CodeBlock title="Install" code="npx slat-ui add primitives" />
           </div>
         )
       ) : component ? (

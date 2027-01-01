@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
 import { execFileSync } from "node:child_process"
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs"
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { createRequire } from "node:module"
 import { tmpdir } from "node:os"
 import { join, resolve } from "node:path"
@@ -11,10 +11,19 @@ import { renderToStaticMarkup } from "react-dom/server"
 import { slug } from "./examples.mjs"
 import { reference } from "./reference.mjs"
 
+const cli = (cwd, ...args) =>
+  execFileSync(process.execPath, [resolve("scripts/slat.mjs"), ...args], {
+    cwd,
+    encoding: "utf8",
+    stdio: "pipe",
+  })
+
 const docs = reference()
 const dir = mkdtempSync(join(tmpdir(), "slat-examples-"))
 try {
   const examples = { ...docs.examples, ...docs.patterns }
+  // Compile against an actual CLI installation, including the copied patterns.
+  cli(dir, "add", "--all", ...Object.keys(docs.patterns).map((name) => "pattern-" + slug(name)))
   for (const [name, code] of Object.entries(examples)) writeFileSync(join(dir, name + ".tsx"), code)
   const config = join(dir, "tsconfig.json")
   writeFileSync(
@@ -24,12 +33,12 @@ try {
       compilerOptions: {
         typeRoots: [resolve("node_modules/@types")],
         paths: {
-          "@/components/slat/*": [resolve("src/*")],
+          "@/components/slat/*": [join(dir, "components/slat/*")],
           react: [resolve("node_modules/@types/react")],
           "react/*": [resolve("node_modules/@types/react/*")],
         },
       },
-      include: ["*.tsx"],
+      include: ["*.tsx", "components/slat"],
     }),
   )
   execFileSync(process.execPath, ["node_modules/typescript/bin/tsc", "-p", config], { stdio: "inherit" })
@@ -64,6 +73,17 @@ const {
   rebalance,
   Field,
   Input,
+  Arrange,
+  Board,
+  Tree,
+  Estimate,
+  Tradeoff,
+  Gist,
+  Rewind,
+  Badge,
+  carry,
+  adjustGuess,
+  triple,
 } = await bundle("src/index.ts")
 const registry = new Set(JSON.parse(readFileSync("registry/registry.json", "utf8")).items.map((i) => i.name))
 test("catalog entries and patterns have examples, declarations and installs", () => {
@@ -179,4 +199,152 @@ test("fields retain explicit control IDs and combine external descriptions with 
   assert.match(html, /for="paper"/)
   const note = html.match(/aria-describedby="note ([^"]+)"/)?.[1]
   assert.ok(note && html.includes(`id="${note}"`))
+})
+
+test("Slat CLI resolves dependencies, previews changes and protects local edits", (t) => {
+  const cwd = mkdtempSync(join(tmpdir(), "slat-cli-"))
+  t.after(() => rmSync(cwd, { recursive: true, force: true }))
+  const target = join(cwd, "components/slat")
+  assert.match(cli(cwd, "search", "select"), /^select\s/m)
+  assert.match(cli(cwd, "add", "select", "--dry-run"), /choice\.tsx/)
+  assert.throws(() => cli(cwd, "add", "select", "unknown-component"), /Unknown Slat entry/)
+  assert.throws(() => cli(cwd, "init", "--dir", "../outside"), /inside the current project/)
+  assert.equal(existsSync(target), false)
+  cli(cwd, "init")
+  cli(cwd, "add", "select")
+  for (const file of [
+    "choice.tsx",
+    "core.ts",
+    "slat.css",
+    "text.tsx",
+    "motion.tsx",
+    "join.tsx",
+    "shape.ts",
+    "icons.tsx",
+  ]) {
+    assert.deepEqual(readFileSync(join(target, file)), readFileSync(join("src", file)))
+  }
+  assert.match(cli(cwd, "add", "select"), /up to date/)
+  const edited = join(target, "choice.tsx")
+  writeFileSync(edited, "// custom")
+  assert.throws(() => cli(cwd, "add", "data-table"), /Local changes detected/)
+  assert.equal(readFileSync(edited, "utf8"), "// custom")
+  assert.equal(existsSync(join(target, "table.tsx")), false)
+  cli(cwd, "add", "data-table", "--dir", "compare")
+  assert.ok(existsSync(join(cwd, "compare/table.tsx")))
+})
+
+test("carrying keeps every item exactly once and clamps the landing place", () => {
+  const lists = [["a", "b", "c"], ["d"], []]
+  assert.deepEqual(carry(lists, "a", 0, 2), [["b", "c", "a"], ["d"], []])
+  assert.deepEqual(carry(lists, "b", 1, 99), [["a", "c"], ["d", "b"], []])
+  assert.deepEqual(carry(lists, "d", 2, -4), [["a", "b", "c"], [], ["d"]])
+  assert.deepEqual(lists, [["a", "b", "c"], ["d"], []])
+})
+test("estimates stay ordered and in range, and moving the guess carries its spread", () => {
+  const g = { low: 6, likely: 10, high: 19 }
+  assert.deepEqual(adjustGuess(g, "likely", 12, 0, 30), { low: 8, likely: 12, high: 21 })
+  assert.deepEqual(adjustGuess(g, "low", 15, 0, 30), { low: 10, likely: 10, high: 19 })
+  assert.deepEqual(adjustGuess(g, "high", 4, 0, 30), { low: 6, likely: 10, high: 10 })
+  for (const part of ["low", "likely", "high"])
+    for (const to of [-50, 0, 7, 30, 99]) {
+      const n = adjustGuess(g, part, to, 0, 30)
+      assert.ok(0 <= n.low && n.low <= n.likely && n.likely <= n.high && n.high <= 30, part + to)
+    }
+})
+test("tradeoffs are whole numbers that always total 100", () => {
+  for (const t of [
+    [1, 1, 1],
+    [0, 0, 0],
+    [5, 0, 0],
+    [33.3, 33.3, 33.4],
+    [-4, 2, 7],
+    [1, 2, 997],
+  ]) {
+    const out = triple(...t)
+    assert.equal(out[0] + out[1] + out[2], 100, t.join())
+    assert.ok(
+      out.every((n) => Number.isInteger(n) && n >= 0),
+      t.join(),
+    )
+  }
+})
+test("new components render named, keyboard-reachable markup", () => {
+  const html = (c, props) => renderToStaticMarkup(createElement(c, props))
+  const items = [
+    { id: "a", label: "Cover" },
+    { id: "b", label: "Inside" },
+  ]
+  const list = html(Arrange, { label: "Order", items })
+  assert.match(list, /aria-label="Order"/)
+  assert.match(list, /aria-label="Move Cover"/)
+  const board = html(Board, {
+    label: "Jobs",
+    columns: [{ id: "x", label: "To print", color: "purple", items: ["a"] }],
+    onColumnsChange() {},
+    name: () => "Poster",
+    card: () => "Poster",
+  })
+  assert.match(board, /role="button"[^>]*aria-label="Poster"/)
+  const tree = html(Tree, {
+    label: "Pages",
+    items: [{ ...items[0], children: [items[1]] }],
+  })
+  assert.match(tree, /role="tree"/)
+  assert.match(tree, /aria-expanded="false"/)
+  assert.equal(tree.match(/tabindex="0"/g).length, 1)
+  assert.equal(
+    html(Estimate, { label: "Days", defaultValue: { low: 1, likely: 2, high: 3 } }).match(
+      /role="slider"|type="range"/g,
+    ).length,
+    3,
+  )
+  const tradeoff = html(Tradeoff, { label: "Focus", names: ["A", "B", "C"] })
+  assert.equal(tradeoff.match(/type="range"/g).length, 3)
+  for (const name of ["A", "B", "C"]) assert.match(tradeoff, new RegExp(`<input[^>]*aria-label="${name}"`))
+  assert.match(html(Gist, { label: "Report", depths: [{ label: "Line", text: "Short." }] }), /Short\./)
+  const moment = { id: "1", value: "Night", when: "Monday" }
+  assert.match(html(Rewind, { label: "Title", moments: [moment], children: (v) => v }), /Night/)
+  assert.match(html(Badge, { color: "purple", children: "New" }), /data-color="purple"/)
+})
+test("the Rust build and JavaScript draw the same outline at every corner softness", async () => {
+  const result = await build({
+    stdin: {
+      contents: 'export * from "./src/core"; export * from "./src/shape"',
+      resolveDir: process.cwd(),
+      loader: "ts",
+    },
+    platform: "node",
+    format: "cjs",
+    packages: "external",
+    bundle: true,
+    write: false,
+  })
+  const module = { exports: {} }
+  new Function("module", "exports", "require", result.outputFiles[0].text)(
+    module,
+    module.exports,
+    createRequire(import.meta.url),
+  )
+  const { outline, setSoftness, loadRustEngine, engineName } = module.exports
+  const shapes = [
+    { x: 0, y: 0, w: 90, h: 36, r: 8, k: 30 },
+    { x: 96, y: 4, w: 120, h: 60, r: 12, k: 30 },
+  ]
+  const draw = () =>
+    [0, 0.42, 1].map((soft) => {
+      setSoftness(soft)
+      return outline(shapes)
+    })
+  const js = draw()
+  assert.equal(new Set(js).size, 3)
+  await loadRustEngine(readFileSync("rust/engine.wasm"))
+  assert.equal(engineName(), "rust")
+  const numbers = (d) => d.match(/-?\d+(\.\d+)?/g).map(Number)
+  draw().forEach((d, i) => {
+    const a = numbers(js[i]),
+      b = numbers(d)
+    assert.equal(a.length, b.length)
+    a.forEach((n, j) => assert.ok(Math.abs(n - b[j]) < 0.1, `${n} ${b[j]}`))
+  })
 })

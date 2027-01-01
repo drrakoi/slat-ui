@@ -252,7 +252,6 @@ export function MultiSelect({
     </fieldset>
   )
 }
-/** The same thing under the name shadcn uses. */
 export const ToggleGroup = MultiSelect
 /** Any number out of thousands. Picks sit in the field as tokens, the list opens as part of the same surface,
  *  and picked rows keep their tick, so one place shows both. Backspace takes back the last pick. */

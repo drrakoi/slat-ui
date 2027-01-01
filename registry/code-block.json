@@ -1,11 +1,13 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "code-block",
-  "type": "registry:component",
-  "title": "Code Block",
-  "description": "Code with Copy.",
-  "registryDependencies": [
-    "@slat/show"
-  ],
-  "files": []
+  "item": {
+    "name": "code-block",
+    "kind": "component",
+    "title": "Code Block",
+    "description": "Code with Copy.",
+    "requires": [
+      "show"
+    ],
+    "files": []
+  },
+  "sources": {}
 }

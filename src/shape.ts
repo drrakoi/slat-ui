@@ -6,7 +6,15 @@ const own = new Float32Array(65536),
   B = new Float32Array(256 * 6),
   H = new Float32Array(6144)
 
-const SOFT = 0.42 // the corner, from 0 (a circle) to 1 (a fourth-power curve)
+let SOFT = 0.42 // the corner, from 0 (a circle) to 1 (a fourth-power curve)
+/** Match drawn outlines to the corners CSS draws. Components read `--sl-soft` and call this for you. */
+export function setSoftness(v: number) {
+  if (v === SOFT || !(v >= 0 && v <= 1)) return
+  SOFT = v
+  ARC = arc()
+}
+export const syncSoftness = (el: Element) =>
+  setSoftness(parseFloat(getComputedStyle(el).getPropertyValue("--sl-soft") || "0.42"))
 
 /** Distance from a point to one box with soft, continuous corners. */
 function edge(x: number, y: number, a: Float32Array, p: number) {
@@ -81,13 +89,15 @@ const PASS: number[][] = [
 ]
 
 /** One box, drawn exactly. */
-const ARC = Array.from({ length: 9 }, (_, i) => {
-  const a = (i / 8) * (Math.PI / 2),
-    c = Math.cos(a),
-    s = Math.sin(a),
-    p = 1 / ((c ** 4 + s ** 4) ** 0.25 * SOFT + 1 - SOFT)
-  return [c * p, s * p] as const
-})
+const arc = () =>
+  Array.from({ length: 9 }, (_, i) => {
+    const a = (i / 8) * (Math.PI / 2),
+      c = Math.cos(a),
+      s = Math.sin(a),
+      p = 1 / ((c ** 4 + s ** 4) ** 0.25 * SOFT + 1 - SOFT)
+    return [c * p, s * p] as const
+  })
+let ARC = arc()
 function solo(b: Blob): string {
   const r = Math.min(b.r, b.w / 2, b.h / 2),
     f = (v: number) => v.toFixed(2),
@@ -190,6 +200,7 @@ export function outline(all: Blob[], rows = false): string {
   }
   let F: Float32Array
   if (rustField) {
+    rustField.soften(SOFT)
     rustField.run(n, m, w, h, g, ox, oy)
     F = rustField.cells
   } else F = jsField(n, m, w, h, g, ox, oy)

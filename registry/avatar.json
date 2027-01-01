@@ -1,11 +1,13 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "avatar",
-  "type": "registry:component",
-  "title": "Avatar",
-  "description": "A photo, or initials.",
-  "registryDependencies": [
-    "@slat/show"
-  ],
-  "files": []
+  "item": {
+    "name": "avatar",
+    "kind": "component",
+    "title": "Avatar",
+    "description": "A photo, or initials.",
+    "requires": [
+      "show"
+    ],
+    "files": []
+  },
+  "sources": {}
 }

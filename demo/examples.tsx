@@ -1139,3 +1139,205 @@ export function Rebalance({ amount = 40 } = {}) {
     </S.Stack>
   )
 }
+export function Arrange({ numbered = true } = {}) {
+  return (
+    <S.Arrange
+      label="Press order"
+      numbered={numbered}
+      items={[
+        { id: "a", label: "Cover, spot blue" },
+        { id: "b", label: "Inside pages" },
+        { id: "c", label: "Dust jacket" },
+        { id: "d", label: "Bookmark" },
+      ]}
+    />
+  )
+}
+export function Board({ addLabel = "New job" } = {}) {
+  const [names, setNames] = useState<Record<string, string>>({
+    a: "Autumn catalog",
+    b: "Gallery poster",
+    c: "Wedding set",
+    d: "Menu, folded",
+    e: "Zine, issue 4",
+  })
+  const [columns, setColumns] = useState([
+    { id: "todo", label: "To print", color: "purple" as const, items: ["a", "b"] },
+    { id: "press", label: "On press", color: "yellow" as const, items: ["c", "d"] },
+    { id: "done", label: "Shipped", color: "green" as const, items: ["e"] },
+  ])
+  return (
+    <S.Board
+      label="Print jobs"
+      columns={columns}
+      onColumnsChange={(next) => setColumns(next as typeof columns)}
+      name={(id) => names[id]!}
+      card={(id) => names[id]}
+      add={{
+        label: addLabel,
+        run: (column) => {
+          const id = "job" + Object.keys(names).length
+          setNames({ ...names, [id]: "Untitled job" })
+          setColumns(columns.map((c) => (c.id === column ? { ...c, items: [...c.items, id] } : c)))
+        },
+      }}
+    />
+  )
+}
+export function Tree({ label = "Pages" } = {}) {
+  return (
+    <S.Tree
+      label={label}
+      defaultValue="spring"
+      defaultOpen={["studio", "jobs"]}
+      items={[
+        {
+          id: "studio",
+          label: "Studio",
+          icon: <S.GridIcon size={16} />,
+          children: [
+            {
+              id: "jobs",
+              label: "Jobs",
+              icon: <S.PrinterIcon size={16} />,
+              children: [
+                { id: "spring", label: "Spring catalog", icon: <S.FileIcon size={16} /> },
+                { id: "zine", label: "Zine, issue 4", icon: <S.FileIcon size={16} /> },
+              ],
+            },
+            { id: "calendar", label: "Press calendar", icon: <S.CalendarIcon size={16} /> },
+          ],
+        },
+        {
+          id: "archive",
+          label: "Archive",
+          icon: <S.TrayIcon size={16} />,
+          children: [{ id: "old", label: "Proofs, 2026", icon: <S.FileIcon size={16} /> }],
+        },
+      ]}
+    />
+  )
+}
+export function Foresight({ batch = 3 } = {}) {
+  const [waiting, setWaiting] = useState(12)
+  const [shipped, setShipped] = useState(48)
+  const n = Math.min(batch, waiting)
+  return (
+    <S.Foresight>
+      <S.Stack>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+          <S.Outcome id="waiting" label="Waiting" value={waiting} good="down" />
+          <S.Outcome id="shipped" label="Shipped" value={shipped} />
+        </div>
+        <S.Inline>
+          <S.Preview changes={{ waiting: -n, shipped: n }}>
+            <S.Button
+              tone="act"
+              disabled={!n}
+              onClick={() => {
+                setWaiting(waiting - n)
+                setShipped(shipped + n)
+              }}
+            >
+              Ship {n}
+            </S.Button>
+          </S.Preview>
+          <S.Preview changes={{ waiting: 5 }}>
+            <S.Button onClick={() => setWaiting(waiting + 5)}>Import 5</S.Button>
+          </S.Preview>
+        </S.Inline>
+      </S.Stack>
+    </S.Foresight>
+  )
+}
+export function Estimate({ label = "Time to print", disabled = false } = {}) {
+  return (
+    <S.Estimate
+      label={label}
+      disabled={disabled}
+      max={30}
+      defaultValue={{ low: 6, likely: 10, high: 19 }}
+      format={(n) => n + (n === 1 ? " day" : " days")}
+    />
+  )
+}
+export function Tradeoff({ label = "What matters for this run", disabled = false } = {}) {
+  return (
+    <S.Tradeoff
+      label={label}
+      disabled={disabled}
+      names={["Quality", "Speed", "Cost"]}
+      defaultValue={[50, 20, 30]}
+    />
+  )
+}
+export function Gist({ start = 0 } = {}) {
+  return (
+    <S.Gist
+      key={start}
+      label="Press report"
+      defaultValue={start}
+      depths={[
+        { label: "Line", text: "Press 2 is down until Thursday, and two jobs moved to press 1." },
+        {
+          label: "Brief",
+          text: "Press 2 is down until Thursday because a roller cracked overnight. The gallery poster and the zine moved to press 1. Both still ship on time. The autumn catalog waits.",
+        },
+        {
+          label: "Full",
+          text: "Press 2 stopped at 02:40 when the lower ink roller cracked. The night crew shut it down safely and nothing on the bed was lost. A new roller arrives on Wednesday, and fitting it takes half a day.\n\nThe gallery poster and the zine moved to press 1, which has room until Friday. Both still ship on time. The autumn catalog needs the wider bed, so it waits for press 2 and will be two days late. The customer knows and has agreed to the new date.",
+        },
+      ]}
+    />
+  )
+}
+export function Rewind({ label = "Poster title" } = {}) {
+  const [moments, setMoments] = useState([
+    { id: "1", value: "Night Market", when: "Monday 09:12", who: "Mara", note: "First draft" },
+    { id: "2", value: "Night Market, June", when: "Monday 15:40", who: "Idris", note: "Added the month" },
+    { id: "3", value: "Midnight Market", when: "Tuesday 11:05", who: "Mara", note: "Shorter" },
+    { id: "4", value: "Midnight in June", when: "Today 08:30", who: "Idris", note: "Final wording" },
+  ])
+  return (
+    <S.Rewind
+      label={label}
+      moments={moments}
+      onRestore={(m) =>
+        setMoments([
+          ...moments,
+          {
+            ...m,
+            id: String(moments.length + 1),
+            when: "Just now",
+            who: "You",
+            note: "Restored from " + m.when,
+          },
+        ])
+      }
+    >
+      {(title) => <strong style={{ fontSize: "1.7em", letterSpacing: "-0.03em" }}>{title}</strong>}
+    </S.Rewind>
+  )
+}
+export function Carry({ addLabel = "Cotton rag" } = {}) {
+  const [lists, setLists] = useState([[addLabel, "Kraft"], ["Tracing"]])
+  const c = S.useCarry<HTMLDivElement>({ lists, onMove: setLists, name: (id) => id })
+  return (
+    <div ref={c.root} style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+      {c.lists.map((ids, i) => (
+        <S.Surface key={i} radius="sm" padding="sm">
+          <div {...c.list(i)} style={{ position: "relative", display: "grid", gap: 6, minHeight: 90 }}>
+            {ids.map((id) => (
+              <div key={id} {...c.item(id)}>
+                <S.Button {...c.handle(id)} style={{ width: "100%", touchAction: "none" }}>
+                  {id}
+                </S.Button>
+              </div>
+            ))}
+          </div>
+        </S.Surface>
+      ))}
+      {c.status}
+    </div>
+  )
+}

@@ -1,12 +1,4 @@
 @layer slat {
-  :root {
-    --sl-space-1: 4px;
-    --sl-space-2: 8px;
-    --sl-space-3: 12px;
-    --sl-space-4: 16px;
-    --sl-space-6: 24px;
-    --sl-press-depth: 0.945;
-  }
   :where(.sl-surface, .sl-stack, .sl-inline) {
     --sl-space: var(--sl-space-3);
   }
@@ -60,19 +52,27 @@
     align-items: center;
   }
   .sl-pressable {
-    transition: scale var(--sl-mid) var(--sl-snappy);
+    border-radius: var(--sl-r-item);
+    transition:
+      scale var(--sl-mid) var(--sl-snappy),
+      background-color var(--sl-quick);
+  }
+  @media (hover: hover) {
+    .sl-pressable:hover:enabled {
+      background-color: var(--sl-fill);
+    }
   }
   .sl-pressable:active:enabled {
     scale: 1.015 var(--sl-press-depth);
   }
   .sl-pressable:disabled {
-    opacity: 0.5;
+    opacity: var(--sl-disabled-opacity);
   }
   .sl-collection {
     position: relative;
     display: flex;
     flex-wrap: wrap;
-    gap: 4px;
+    gap: var(--sl-space-1);
     border: 0;
     padding: 0;
     margin: 0;
@@ -81,8 +81,21 @@
   .sl-collection label {
     position: relative;
     cursor: pointer;
-    padding: 8px 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--sl-h);
+    padding-inline: var(--sl-pad);
+    transition: background-color var(--sl-quick);
     border-radius: var(--sl-r-pill);
+  }
+  @media (hover: hover) {
+    .sl-collection label:hover:has(:enabled):not([data-fuse="true"]) {
+      background: var(--sl-fill);
+    }
+  }
+  .sl-collection label:active:has(:enabled) {
+    background: var(--sl-fill-2);
   }
   .sl-collection label[data-fuse="true"] {
     color: var(--sl-act-ink);
@@ -94,12 +107,12 @@
     text-underline-offset: 4px;
   }
   .sl-collection label:has(:focus-visible) {
-    outline: 2px solid var(--sl-act);
+    outline: 2px solid var(--sl-focus);
     outline-offset: 2px;
   }
   .sl-collection label:has(:disabled) {
-    opacity: 0.5;
-    cursor: default;
+    opacity: var(--sl-disabled-opacity);
+    cursor: not-allowed;
   }
   @media (prefers-reduced-motion: reduce) {
     .sl-pressable:active:enabled {
@@ -138,7 +151,7 @@
     overflow: hidden;
   }
   .sl-proof-frame:has(:focus-visible) {
-    outline: 3px solid var(--sl-act);
+    outline: 2px solid var(--sl-focus);
     outline-offset: 3px;
   }
   .sl-proof-frame input {
@@ -181,7 +194,7 @@
     gap: 6px;
     color: var(--sl-mute);
     font-size: var(--sl-small);
-    margin-top: 8px;
+    margin-top: var(--sl-space-2);
     justify-content: space-between;
     font-variant-numeric: tabular-nums;
   }
@@ -192,7 +205,7 @@
   .sl-allocation legend {
     display: block;
     font-weight: 600;
-    margin-bottom: 8px;
+    margin-bottom: var(--sl-space-2);
   }
   .sl-revision-foot {
     flex-wrap: wrap;
@@ -224,7 +237,7 @@
   .sl-allocation label {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: var(--sl-space-2);
     min-width: 0;
   }
   .sl-allocation label {

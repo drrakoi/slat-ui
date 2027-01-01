@@ -1,0 +1,13 @@
+{
+  "item": {
+    "name": "gist",
+    "kind": "component",
+    "title": "Gist",
+    "description": "One text, at the length you have time for.",
+    "requires": [
+      "foresee"
+    ],
+    "files": []
+  },
+  "sources": {}
+}

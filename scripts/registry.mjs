@@ -1,91 +1,58 @@
-// Builds registry/*.json in the shadcn registry format. Run: npm run registry
+// Slat's offline catalog. The manifest holds the dependency graph and each entry owns its sources.
 import { mkdirSync, readFileSync as read, writeFileSync as write } from "node:fs"
-import { examples, modules as files, slug } from "./examples.mjs"
+import { examples, modules, slug } from "./examples.mjs"
 
 const map = JSON.parse(read("scripts/map.json", "utf8"))
-mkdirSync("registry", { recursive: true })
-const file = (n) => ({
-  path: `src/${n}`,
-  content: read(`src/${n}`, "utf8"),
-  type: "registry:component",
-  target: `components/slat/${n}`,
-})
-const items = files.map((f) => {
-  const src = read(`src/${f}.${f === "core" || f === "shape" ? "ts" : "tsx"}`, "utf8")
-  const deps = [...new Set([...src.matchAll(/from "\.\/(\w+)"/g)].map((m) => "@slat/" + m[1]))]
-  return {
-    $schema: "https://ui.shadcn.com/schema/registry-item.json",
-    name: f,
-    type: "registry:component",
-    title: `Slat ${f}`,
-    dependencies: [],
-    registryDependencies: deps,
-    files:
-      f === "core" ? [file("core.ts"), file("slat.css")] : [file(f === "shape" ? "shape.ts" : `${f}.tsx`)],
+const { version } = JSON.parse(read("package.json", "utf8"))
+const check = process.argv.includes("--check")
+if (!check) mkdirSync("registry", { recursive: true })
+
+function output(name, value) {
+  const path = `registry/${name}.json`
+  const content = JSON.stringify(value, null, 2) + "\n"
+  if (!check) write(path, content)
+  else if (read(path, "utf8") !== content) throw Error("Stale " + path + ". Run npm run registry")
+}
+
+const entries = new Map()
+function add(name, kind, title, sources = {}, requires = [], description = "") {
+  if (!/^[a-z0-9-]+$/.test(name) || name === "registry" || entries.has(name))
+    throw Error("Invalid or duplicate Slat entry " + name)
+  const dependencies = new Set(requires)
+  for (const [file, source] of Object.entries(sources)) {
+    if (file.endsWith(".css")) continue
+    for (const [, mod] of source.matchAll(/from ["']\.\/(\w+)["']/g)) dependencies.add(mod)
   }
-})
-for (const [n, { module: f, description: d }] of Object.entries(map))
-  if (slug(n) !== f)
-    items.push({
-      $schema: "https://ui.shadcn.com/schema/registry-item.json",
-      name: slug(n),
-      type: "registry:component",
-      title: n,
-      description: d,
-      registryDependencies: ["@slat/" + f],
-      files: [],
-    })
-items.push({
-  $schema: "https://ui.shadcn.com/schema/registry-item.json",
-  name: "all",
-  type: "registry:component",
-  title: "All of Slat",
-  registryDependencies: files.map((f) => "@slat/" + f),
-  files: [file("index.ts")],
-})
-for (const [name, content] of Object.entries(examples("patterns"))) {
+  const item = { name, kind, title, description, requires: [...dependencies], files: Object.keys(sources) }
+  entries.set(name, { item, sources })
+}
+
+const source = (file) => read("src/" + file, "utf8")
+for (const mod of modules) {
+  const file = mod + (mod === "core" || mod === "shape" ? ".ts" : ".tsx")
+  const files = { [file]: source(file) }
+  if (mod === "core") files["slat.css"] = source("slat.css")
+  add(mod, "module", mod, files)
+}
+for (const [title, info] of Object.entries(map)) {
+  const name = slug(title)
+  if (name === info.module) {
+    const { item } = entries.get(name)
+    item.title = title
+    item.description = info.description
+  } else add(name, "component", title, {}, [info.module], info.description)
+}
+add("all", "library", "All Slat modules", { "index.ts": source("index.ts") }, modules)
+for (const [name, code] of Object.entries(examples("patterns"))) {
   const id = "pattern-" + slug(name)
-  const path = "components/slat/" + id + ".tsx"
-  items.push({
-    $schema: "https://ui.shadcn.com/schema/registry-item.json",
-    name: id,
-    title: name,
-    type: "registry:component",
-    registryDependencies: [...content.matchAll(/from "@\/components\/slat\/(\w+)"/g)].map(
-      (m) => "@slat/" + m[1],
-    ),
-    files: [
-      {
-        path,
-        target: path,
-        type: "registry:component",
-        content: content.replaceAll("@/components/slat/", "./"),
-      },
-    ],
+  add(id, "pattern", name.replace(/([a-z])([A-Z])/g, "$1 $2"), {
+    [id + ".tsx"]: code.replaceAll("@/components/slat/", "./"),
   })
 }
-const ids = new Set(items.map((i) => i.name))
-if (ids.size !== items.length) throw Error("Duplicate registry names")
-for (const item of items)
-  for (const dep of item.registryDependencies)
-    if (!ids.has(dep.slice(6))) throw Error("Unknown dependency " + dep)
-function output(path, content) {
-  if (process.argv.includes("--check")) {
-    if (read(path, "utf8") !== content) throw Error("Stale " + path + ". Run npm run registry")
-  } else write(path, content)
+for (const { item } of entries.values()) {
+  for (const dep of item.requires)
+    if (!entries.has(dep)) throw Error(`Unknown Slat module ${dep} required by ${item.name}`)
 }
-for (const i of items) output(`registry/${i.name}.json`, JSON.stringify(i, null, 2))
-output(
-  "registry/registry.json",
-  JSON.stringify(
-    {
-      $schema: "https://ui.shadcn.com/schema/registry.json",
-      name: "slat",
-      homepage: "https://example.com",
-      items: items.map(({ $schema, files, ...i }) => ({ ...i, files: files.map(({ content, ...f }) => f) })),
-    },
-    null,
-    2,
-  ),
-)
-console.log(items.length, "items")
+for (const [name, entry] of entries) output(name, entry)
+output("registry", { format: "slat/v1", version, items: Array.from(entries.values(), (entry) => entry.item) })
+console.log(`Slat ${version} · ${entries.size} entries`)

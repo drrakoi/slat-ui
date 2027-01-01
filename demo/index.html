@@ -7,7 +7,7 @@
     <link rel="icon" href="favicon.ico" />
     <meta
       name="claude:search"
-      content="The showcase of Slat, a React component library. An overview with a print order written as a fill-in sentence, a gallery of 77 live components with code, a working example app with 10,000 orders, and install steps. Whatever people choose takes one accent color and joins its neighbours into a single shape. Light and dark themes and six accent colors. A design system or UI kit, an alternative take on shadcn."
+      content="The showcase of Slat, a React component library. An overview with a print order written as a fill-in sentence, a gallery of 85 live components with code, a working example app with 10,000 orders, and install steps. Whatever people choose takes one accent color and joins its neighbours into a single shape. Light and dark themes and six accent colors. Install source directly with the Slat CLI."
     />
     <link rel="stylesheet" href="slat.css" />
     <style>
@@ -171,7 +171,7 @@
         display: flex;
         flex-direction: column;
         padding: clamp(22px, 3vw, 36px);
-        border-radius: clamp(28px, 3.4vw, 40px);
+        border-radius: var(--sl-r-panel);
         background: var(--sl-sheet);
         min-width: 0;
       }
@@ -383,7 +383,7 @@
         min-width: 0;
         border-radius: var(--sl-r-card);
         background: var(--sl-sheet);
-        padding: 8px;
+        overflow: clip;
       }
       .tile.full,
       .tile:only-child,
@@ -398,7 +398,7 @@
         align-items: flex-start;
         justify-content: space-between;
         gap: 12px;
-        padding: 10px 8px 14px 14px;
+        padding: 16px 12px 14px 20px;
       }
       .tile h3 {
         font-size: 17px;
@@ -488,7 +488,8 @@
       }
       .mini {
         height: 236px;
-        border-radius: 22px;
+        border-radius: var(--sl-r-card);
+        box-shadow: 0 0 0 1px var(--sl-hair);
         overflow: hidden;
       }
       .mini + .sl-btn {
@@ -548,9 +549,6 @@
       }
       .proof-art i:nth-child(3) {
         background: var(--sl-act-ink);
-      }
-      .proof-stage .sl-panel {
-        border-radius: 16px;
       }
       .proof-stage .sl-panel[data-kind="sheet"] {
         width: min(84%, 290px);
@@ -634,11 +632,11 @@
         gap: 4px;
         background: var(--sl-fill);
         padding: 5px;
-        border-radius: 16px;
+        border-radius: var(--sl-r-pop, 20px);
       }
       .positions button {
         height: 34px;
-        border-radius: 11px;
+        border-radius: var(--sl-r-item);
         display: grid;
         place-items: center;
       }
@@ -1081,7 +1079,7 @@
         }
         .tile > header {
           gap: 6px;
-          padding-inline: 8px;
+          padding-inline: 16px 10px;
         }
         .tools {
           gap: 0;

@@ -1,11 +1,13 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "multi-select",
-  "type": "registry:component",
-  "title": "Multi Select",
-  "description": "Any of a few. Press and sweep for several.",
-  "registryDependencies": [
-    "@slat/choice"
-  ],
-  "files": []
+  "item": {
+    "name": "multi-select",
+    "kind": "component",
+    "title": "Multi Select",
+    "description": "Any of a few. Press and sweep for several.",
+    "requires": [
+      "choice"
+    ],
+    "files": []
+  },
+  "sources": {}
 }

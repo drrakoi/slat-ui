@@ -1,18 +1,18 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "pattern-editable-table",
-  "title": "EditableTable",
-  "type": "registry:component",
-  "registryDependencies": [
-    "@slat/table",
-    "@slat/text"
-  ],
-  "files": [
-    {
-      "path": "components/slat/pattern-editable-table.tsx",
-      "target": "components/slat/pattern-editable-table.tsx",
-      "type": "registry:component",
-      "content": "\"use client\"\nimport { useState } from \"react\"\nimport { Table } from \"./table\"\nimport { Input } from \"./text\"\n\nexport function EditableTable() {\n  const [rows, setRows] = useState([\n    { name: \"Poster\", count: \"100\" },\n    { name: \"Menu\", count: \"40\" },\n  ])\n  return (\n    <Table aria-label=\"Print queue\">\n      <thead>\n        <tr>\n          <th>Job</th>\n          <th>Copies</th>\n        </tr>\n      </thead>\n      <tbody>\n        {rows.map(({ name, count }, i) => (\n          <tr key={name}>\n            <td>{name}</td>\n            <td>\n              <Input\n                aria-label={\"Copies for \" + name}\n                type=\"number\"\n                min={1}\n                value={count}\n                onChange={(e) => setRows(rows.map((r, j) => (i === j ? { ...r, count: e.target.value } : r)))}\n              />\n            </td>\n          </tr>\n        ))}\n      </tbody>\n    </Table>\n  )\n}"
-    }
-  ]
+  "item": {
+    "name": "pattern-editable-table",
+    "kind": "pattern",
+    "title": "Editable Table",
+    "description": "",
+    "requires": [
+      "table",
+      "text"
+    ],
+    "files": [
+      "pattern-editable-table.tsx"
+    ]
+  },
+  "sources": {
+    "pattern-editable-table.tsx": "\"use client\"\nimport { useState } from \"react\"\nimport { Table } from \"./table\"\nimport { Input } from \"./text\"\n\nexport function EditableTable() {\n  const [rows, setRows] = useState([\n    { name: \"Poster\", count: \"100\" },\n    { name: \"Menu\", count: \"40\" },\n  ])\n  return (\n    <Table aria-label=\"Print queue\">\n      <thead>\n        <tr>\n          <th>Job</th>\n          <th>Copies</th>\n        </tr>\n      </thead>\n      <tbody>\n        {rows.map(({ name, count }, i) => (\n          <tr key={name}>\n            <td>{name}</td>\n            <td>\n              <Input\n                aria-label={\"Copies for \" + name}\n                type=\"number\"\n                min={1}\n                value={count}\n                onChange={(e) => setRows(rows.map((r, j) => (i === j ? { ...r, count: e.target.value } : r)))}\n              />\n            </td>\n          </tr>\n        ))}\n      </tbody>\n    </Table>\n  )\n}"
+  }
 }

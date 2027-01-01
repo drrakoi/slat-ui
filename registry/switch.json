@@ -1,11 +1,13 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "switch",
-  "type": "registry:component",
-  "title": "Switch",
-  "description": "The thumb slides over and draws a tick.",
-  "registryDependencies": [
-    "@slat/choice"
-  ],
-  "files": []
+  "item": {
+    "name": "switch",
+    "kind": "component",
+    "title": "Switch",
+    "description": "The thumb slides over and draws a tick.",
+    "requires": [
+      "choice"
+    ],
+    "files": []
+  },
+  "sources": {}
 }

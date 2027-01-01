@@ -1,11 +1,13 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "combobox",
-  "type": "registry:component",
-  "title": "Combobox",
-  "description": "Type to narrow 10,000 names.",
-  "registryDependencies": [
-    "@slat/choice"
-  ],
-  "files": []
+  "item": {
+    "name": "combobox",
+    "kind": "component",
+    "title": "Combobox",
+    "description": "Type to narrow 10,000 names.",
+    "requires": [
+      "choice"
+    ],
+    "files": []
+  },
+  "sources": {}
 }

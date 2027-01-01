@@ -1,19 +1,19 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "pattern-create-account",
-  "title": "CreateAccount",
-  "type": "registry:component",
-  "registryDependencies": [
-    "@slat/show",
-    "@slat/form",
-    "@slat/text"
-  ],
-  "files": [
-    {
-      "path": "components/slat/pattern-create-account.tsx",
-      "target": "components/slat/pattern-create-account.tsx",
-      "type": "registry:component",
-      "content": "\"use client\"\nimport { useState } from \"react\"\nimport { Alert } from \"./show\"\nimport { Form, FormField } from \"./form\"\nimport { Input } from \"./text\"\n\nexport function CreateAccount() {\n  const [email, setEmail] = useState(\"\")\n  const [name, setName] = useState(\"\")\n  const [account, setAccount] = useState(\"\")\n  return account ? (\n    <Alert title={\"Welcome, \" + account}>Your demo profile is ready.</Alert>\n  ) : (\n    <Form label=\"Create account\" submit=\"Create demo profile\" onSubmit={() => setAccount(name)}>\n      <FormField label=\"Name\" name=\"name\" value={name}>\n        <Input autoComplete=\"name\" value={name} onChange={(e) => setName(e.target.value)} />\n      </FormField>\n      <FormField\n        label=\"Email\"\n        name=\"email\"\n        value={email}\n        check={(v) => (/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(v) ? undefined : \"Enter a valid email\")}\n      >\n        <Input type=\"email\" autoComplete=\"email\" value={email} onChange={(e) => setEmail(e.target.value)} />\n      </FormField>\n    </Form>\n  )\n}"
-    }
-  ]
+  "item": {
+    "name": "pattern-create-account",
+    "kind": "pattern",
+    "title": "Create Account",
+    "description": "",
+    "requires": [
+      "show",
+      "form",
+      "text"
+    ],
+    "files": [
+      "pattern-create-account.tsx"
+    ]
+  },
+  "sources": {
+    "pattern-create-account.tsx": "\"use client\"\nimport { useState } from \"react\"\nimport { Alert } from \"./show\"\nimport { Form, FormField } from \"./form\"\nimport { Input } from \"./text\"\n\nexport function CreateAccount() {\n  const [email, setEmail] = useState(\"\")\n  const [name, setName] = useState(\"\")\n  const [account, setAccount] = useState(\"\")\n  return account ? (\n    <Alert title={\"Welcome, \" + account}>Your demo profile is ready.</Alert>\n  ) : (\n    <Form label=\"Create account\" submit=\"Create demo profile\" onSubmit={() => setAccount(name)}>\n      <FormField label=\"Name\" name=\"name\" value={name}>\n        <Input autoComplete=\"name\" value={name} onChange={(e) => setName(e.target.value)} />\n      </FormField>\n      <FormField\n        label=\"Email\"\n        name=\"email\"\n        value={email}\n        check={(v) => (/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(v) ? undefined : \"Enter a valid email\")}\n      >\n        <Input type=\"email\" autoComplete=\"email\" value={email} onChange={(e) => setEmail(e.target.value)} />\n      </FormField>\n    </Form>\n  )\n}"
+  }
 }

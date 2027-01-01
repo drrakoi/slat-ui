@@ -43,9 +43,22 @@ export function Avatar({ name, src }: { name: string; src?: string }) {
     </span>
   )
 }
-export const Badge = ({ tone = "plain", ...p }: ComponentProps<"span"> & { tone?: Tone }) => (
-  <span {...p} data-tone={tone} className={cx("sl-badge", p.className)}>
-    <i aria-hidden />
+export type TagColor =
+  "gray" | "brown" | "orange" | "yellow" | "green" | "teal" | "blue" | "purple" | "pink" | "red"
+/** A state in words. `tone` carries meaning. `color` only tells categories apart, and shows no dot unless you ask. */
+export const Badge = ({
+  tone = "plain",
+  color,
+  dot = !color,
+  ...p
+}: Omit<ComponentProps<"span">, "color"> & { tone?: Tone; color?: TagColor; dot?: boolean }) => (
+  <span
+    {...p}
+    data-tone={color ? undefined : tone}
+    data-color={color}
+    className={cx("sl-badge", p.className)}
+  >
+    {dot && <i aria-hidden />}
     {p.children}
   </span>
 )

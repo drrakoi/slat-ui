@@ -86,7 +86,7 @@ use core::arch::wasm32::*;
 
 const BOXES: usize = 256;
 const CELLS: usize = 65536;
-const SOFT: f32 = 0.42; // same value in shape.ts; matches corner-shape: superellipse(1.32) in slat.css
+static mut SOFT: f32 = 0.42; // set from --sl-soft by shape.ts; 0.42 matches corner-shape: superellipse(1.32), 0 is a true circle
 static mut B: [f32; BOXES * 6] = [0.0; BOXES * 6]; // cx, cy, half width, half height, radius, blend
 const HULLS: usize = 1024;
 static mut H: [f32; HULLS * 6] = [0.0; HULLS * 6]; // cx, cy, half width, half height, radius, unused: the room each joint may use
@@ -103,6 +103,11 @@ pub extern "C" fn hulls() -> *mut f32 {
 #[no_mangle]
 pub extern "C" fn cells() -> *mut f32 {
     unsafe { F.as_mut_ptr() }
+}
+
+#[no_mangle]
+pub extern "C" fn soften(v: f32) {
+    unsafe { SOFT = v }
 }
 
 /// Distance from four points to one box with soft, continuous corners.

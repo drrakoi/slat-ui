@@ -1,11 +1,13 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "tooltip",
-  "type": "registry:component",
-  "title": "Tooltip",
-  "description": "A short note on hover, focus or touch.",
-  "registryDependencies": [
-    "@slat/fold"
-  ],
-  "files": []
+  "item": {
+    "name": "tooltip",
+    "kind": "component",
+    "title": "Tooltip",
+    "description": "A short note on hover, focus or touch.",
+    "requires": [
+      "fold"
+    ],
+    "files": []
+  },
+  "sources": {}
 }

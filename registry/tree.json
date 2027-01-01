@@ -1,0 +1,13 @@
+{
+  "item": {
+    "name": "tree",
+    "kind": "component",
+    "title": "Tree",
+    "description": "Pages inside pages.",
+    "requires": [
+      "arrange"
+    ],
+    "files": []
+  },
+  "sources": {}
+}

@@ -1,11 +1,13 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "proof-compare",
-  "type": "registry:component",
-  "title": "Proof Compare",
-  "description": "Slide across two versions of the same work.",
-  "registryDependencies": [
-    "@slat/review"
-  ],
-  "files": []
+  "item": {
+    "name": "proof-compare",
+    "kind": "component",
+    "title": "Proof Compare",
+    "description": "Slide across two versions of the same work.",
+    "requires": [
+      "review"
+    ],
+    "files": []
+  },
+  "sources": {}
 }

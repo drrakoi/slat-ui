@@ -1,11 +1,13 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "separator",
-  "type": "registry:component",
-  "title": "Separator",
-  "description": "A line.",
-  "registryDependencies": [
-    "@slat/show"
-  ],
-  "files": []
+  "item": {
+    "name": "separator",
+    "kind": "component",
+    "title": "Separator",
+    "description": "A line.",
+    "requires": [
+      "show"
+    ],
+    "files": []
+  },
+  "sources": {}
 }

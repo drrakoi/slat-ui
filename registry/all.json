@@ -1,37 +1,39 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "all",
-  "type": "registry:component",
-  "title": "All of Slat",
-  "registryDependencies": [
-    "@slat/core",
-    "@slat/fold",
-    "@slat/action",
-    "@slat/text",
-    "@slat/choice",
-    "@slat/number",
-    "@slat/stage",
-    "@slat/panels",
-    "@slat/table",
-    "@slat/date",
-    "@slat/show",
-    "@slat/chat",
-    "@slat/report",
-    "@slat/motion",
-    "@slat/icons",
-    "@slat/shape",
-    "@slat/form",
-    "@slat/join",
-    "@slat/sentence",
-    "@slat/primitives",
-    "@slat/review"
-  ],
-  "files": [
-    {
-      "path": "src/index.ts",
-      "content": "export * from \"./core\"\nexport * from \"./fold\"\nexport * from \"./action\"\nexport * from \"./text\"\nexport * from \"./choice\"\nexport * from \"./number\"\nexport * from \"./stage\"\nexport * from \"./panels\"\nexport * from \"./table\"\nexport * from \"./date\"\nexport * from \"./show\"\nexport * from \"./chat\"\nexport * from \"./report\"\nexport * from \"./motion\"\nexport * from \"./icons\"\nexport * from \"./shape\"\nexport * from \"./form\"\nexport * from \"./join\"\nexport * from \"./sentence\"\nexport * from \"./primitives\"\nexport * from \"./review\"\n",
-      "type": "registry:component",
-      "target": "components/slat/index.ts"
-    }
-  ]
+  "item": {
+    "name": "all",
+    "kind": "library",
+    "title": "All Slat modules",
+    "description": "",
+    "requires": [
+      "core",
+      "fold",
+      "action",
+      "text",
+      "choice",
+      "number",
+      "stage",
+      "panels",
+      "table",
+      "date",
+      "show",
+      "chat",
+      "report",
+      "motion",
+      "icons",
+      "shape",
+      "form",
+      "join",
+      "sentence",
+      "primitives",
+      "review",
+      "arrange",
+      "foresee"
+    ],
+    "files": [
+      "index.ts"
+    ]
+  },
+  "sources": {
+    "index.ts": "export * from \"./core\"\nexport * from \"./fold\"\nexport * from \"./action\"\nexport * from \"./text\"\nexport * from \"./choice\"\nexport * from \"./number\"\nexport * from \"./stage\"\nexport * from \"./panels\"\nexport * from \"./table\"\nexport * from \"./date\"\nexport * from \"./show\"\nexport * from \"./chat\"\nexport * from \"./report\"\nexport * from \"./motion\"\nexport * from \"./icons\"\nexport * from \"./shape\"\nexport * from \"./form\"\nexport * from \"./join\"\nexport * from \"./sentence\"\nexport * from \"./primitives\"\nexport * from \"./review\"\nexport * from \"./arrange\"\nexport * from \"./foresee\"\n"
+  }
 }

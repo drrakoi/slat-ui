@@ -1,19 +1,19 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "pattern-bulk-actions",
-  "title": "BulkActions",
-  "type": "registry:component",
-  "registryDependencies": [
-    "@slat/primitives",
-    "@slat/show",
-    "@slat/action"
-  ],
-  "files": [
-    {
-      "path": "components/slat/pattern-bulk-actions.tsx",
-      "target": "components/slat/pattern-bulk-actions.tsx",
-      "type": "registry:component",
-      "content": "\"use client\"\nimport { useState } from \"react\"\nimport { Stack, Cluster, Inline } from \"./primitives\"\nimport { Empty } from \"./show\"\nimport { Button } from \"./action\"\n\nexport function BulkActions() {\n  const [jobs, setJobs] = useState([\"Poster\", \"Card\", \"Menu\"])\n  const [picked, setPicked] = useState<string[]>([])\n  return (\n    <Stack>\n      {jobs.length ? (\n        <Cluster\n          label=\"Jobs\"\n          selection=\"multiple\"\n          options={jobs.map((label) => ({ value: label, label }))}\n          value={picked}\n          onValueChange={setPicked}\n        />\n      ) : (\n        <Empty title=\"All archived\" />\n      )}\n      <Inline>\n        <Button\n          disabled={!picked.length}\n          onClick={() => {\n            setJobs(jobs.filter((j) => !picked.includes(j)))\n            setPicked([])\n          }}\n        >\n          Archive {picked.length}\n        </Button>\n        <Button\n          onClick={() => {\n            setJobs([\"Poster\", \"Card\", \"Menu\"])\n            setPicked([])\n          }}\n        >\n          Reset\n        </Button>\n      </Inline>\n    </Stack>\n  )\n}"
-    }
-  ]
+  "item": {
+    "name": "pattern-bulk-actions",
+    "kind": "pattern",
+    "title": "Bulk Actions",
+    "description": "",
+    "requires": [
+      "primitives",
+      "show",
+      "action"
+    ],
+    "files": [
+      "pattern-bulk-actions.tsx"
+    ]
+  },
+  "sources": {
+    "pattern-bulk-actions.tsx": "\"use client\"\nimport { useState } from \"react\"\nimport { Stack, Cluster, Inline } from \"./primitives\"\nimport { Empty } from \"./show\"\nimport { Button } from \"./action\"\n\nexport function BulkActions() {\n  const [jobs, setJobs] = useState([\"Poster\", \"Card\", \"Menu\"])\n  const [picked, setPicked] = useState<string[]>([])\n  return (\n    <Stack>\n      {jobs.length ? (\n        <Cluster\n          label=\"Jobs\"\n          selection=\"multiple\"\n          options={jobs.map((label) => ({ value: label, label }))}\n          value={picked}\n          onValueChange={setPicked}\n        />\n      ) : (\n        <Empty title=\"All archived\" />\n      )}\n      <Inline>\n        <Button\n          disabled={!picked.length}\n          onClick={() => {\n            setJobs(jobs.filter((j) => !picked.includes(j)))\n            setPicked([])\n          }}\n        >\n          Archive {picked.length}\n        </Button>\n        <Button\n          onClick={() => {\n            setJobs([\"Poster\", \"Card\", \"Menu\"])\n            setPicked([])\n          }}\n        >\n          Reset\n        </Button>\n      </Inline>\n    </Stack>\n  )\n}"
+  }
 }

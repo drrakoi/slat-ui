@@ -1,11 +1,13 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "carousel",
-  "type": "registry:component",
-  "title": "Carousel",
-  "description": "Native scrolling with Previous and Next.",
-  "registryDependencies": [
-    "@slat/panels"
-  ],
-  "files": []
+  "item": {
+    "name": "carousel",
+    "kind": "component",
+    "title": "Carousel",
+    "description": "Native scrolling with Previous and Next.",
+    "requires": [
+      "panels"
+    ],
+    "files": []
+  },
+  "sources": {}
 }

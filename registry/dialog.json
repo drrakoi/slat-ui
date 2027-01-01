@@ -1,11 +1,13 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "dialog",
-  "type": "registry:component",
-  "title": "Dialog",
-  "description": "Focus on a task. Drag the header to return.",
-  "registryDependencies": [
-    "@slat/stage"
-  ],
-  "files": []
+  "item": {
+    "name": "dialog",
+    "kind": "component",
+    "title": "Dialog",
+    "description": "Focus on a task. Drag the header to return.",
+    "requires": [
+      "stage"
+    ],
+    "files": []
+  },
+  "sources": {}
 }

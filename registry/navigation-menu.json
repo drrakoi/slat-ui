@@ -1,11 +1,13 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "navigation-menu",
-  "type": "registry:component",
-  "title": "Navigation Menu",
-  "description": "Links for a site, with groups.",
-  "registryDependencies": [
-    "@slat/panels"
-  ],
-  "files": []
+  "item": {
+    "name": "navigation-menu",
+    "kind": "component",
+    "title": "Navigation Menu",
+    "description": "Links for a site, with groups.",
+    "requires": [
+      "panels"
+    ],
+    "files": []
+  },
+  "sources": {}
 }

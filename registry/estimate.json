@@ -1,0 +1,13 @@
+{
+  "item": {
+    "name": "estimate",
+    "kind": "component",
+    "title": "Estimate",
+    "description": "A guess, and how sure you are of it.",
+    "requires": [
+      "foresee"
+    ],
+    "files": []
+  },
+  "sources": {}
+}

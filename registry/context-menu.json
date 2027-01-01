@@ -1,11 +1,13 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "context-menu",
-  "type": "registry:component",
-  "title": "Context Menu",
-  "description": "Right-click: the menu grows from that point.",
-  "registryDependencies": [
-    "@slat/action"
-  ],
-  "files": []
+  "item": {
+    "name": "context-menu",
+    "kind": "component",
+    "title": "Context Menu",
+    "description": "Right-click: the menu grows from that point.",
+    "requires": [
+      "action"
+    ],
+    "files": []
+  },
+  "sources": {}
 }

@@ -1,11 +1,13 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "typography",
-  "type": "registry:component",
-  "title": "Typography",
-  "description": "Headings and text that belong together.",
-  "registryDependencies": [
-    "@slat/show"
-  ],
-  "files": []
+  "item": {
+    "name": "typography",
+    "kind": "component",
+    "title": "Typography",
+    "description": "Headings and text that belong together.",
+    "requires": [
+      "show"
+    ],
+    "files": []
+  },
+  "sources": {}
 }

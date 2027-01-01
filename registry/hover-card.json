@@ -1,11 +1,13 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "hover-card",
-  "type": "registry:component",
-  "title": "Hover Card",
-  "description": "A card about a person or thing. Press to open.",
-  "registryDependencies": [
-    "@slat/fold"
-  ],
-  "files": []
+  "item": {
+    "name": "hover-card",
+    "kind": "component",
+    "title": "Hover Card",
+    "description": "A card about a person or thing. Press to open.",
+    "requires": [
+      "fold"
+    ],
+    "files": []
+  },
+  "sources": {}
 }

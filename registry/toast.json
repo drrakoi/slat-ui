@@ -1,11 +1,13 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "toast",
-  "type": "registry:component",
-  "title": "Toast",
-  "description": "A temporary message in one of six screen positions.",
-  "registryDependencies": [
-    "@slat/report"
-  ],
-  "files": []
+  "item": {
+    "name": "toast",
+    "kind": "component",
+    "title": "Toast",
+    "description": "A temporary message in one of six screen positions.",
+    "requires": [
+      "report"
+    ],
+    "files": []
+  },
+  "sources": {}
 }

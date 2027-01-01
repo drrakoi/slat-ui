@@ -1,0 +1,349 @@
+@layer slat {
+  /* ---- tags: one formula, ten hues, the same contrast for each ---- */
+  [data-color] {
+    --tag-h: 80;
+    --tag-c: 0.004;
+  }
+  [data-color="brown"] {
+    --tag-h: 50;
+    --tag-c: 0.035;
+  }
+  [data-color="orange"] {
+    --tag-h: 58;
+    --tag-c: 0.085;
+  }
+  [data-color="yellow"] {
+    --tag-h: 92;
+    --tag-c: 0.085;
+  }
+  [data-color="green"] {
+    --tag-h: 155;
+    --tag-c: 0.06;
+  }
+  [data-color="teal"] {
+    --tag-h: 200;
+    --tag-c: 0.055;
+  }
+  [data-color="blue"] {
+    --tag-h: 250;
+    --tag-c: 0.065;
+  }
+  [data-color="purple"] {
+    --tag-h: 303;
+    --tag-c: 0.07;
+  }
+  [data-color="pink"] {
+    --tag-h: 350;
+    --tag-c: 0.07;
+  }
+  [data-color="red"] {
+    --tag-h: 25;
+    --tag-c: 0.08;
+  }
+  .sl-badge[data-color] {
+    background: light-dark(
+      oklch(0.925 calc(var(--tag-c) * 0.55) var(--tag-h)),
+      oklch(0.37 calc(var(--tag-c) * 0.8) var(--tag-h))
+    );
+    color: light-dark(
+      oklch(0.37 var(--tag-c) var(--tag-h)),
+      oklch(0.92 calc(var(--tag-c) * 0.5) var(--tag-h))
+    );
+  }
+  .sl-badge[data-color] > i {
+    background: light-dark(
+      oklch(0.62 calc(var(--tag-c) * 1.9) var(--tag-h)),
+      oklch(0.72 calc(var(--tag-c) * 1.6) var(--tag-h))
+    );
+  }
+
+  /* ---- carrying ---- */
+  .sl-carried {
+    position: fixed;
+    inset: 0 auto auto 0;
+    margin: 0;
+    border: 0;
+    overflow: visible;
+    color: inherit;
+    pointer-events: none;
+    will-change: transform;
+  }
+  .sl-carried,
+  .sl-carried * {
+    cursor: grabbing !important;
+  }
+  /* what is left behind is the place it will land */
+  [data-held="pointer"] > * {
+    visibility: hidden;
+  }
+
+  .sl-arrange > ol {
+    position: relative;
+    display: grid;
+    gap: 2px;
+  }
+  .sl-arrange li {
+    display: flex;
+    align-items: center;
+    gap: var(--sl-space-2);
+    min-height: calc(var(--sl-h) + 4px);
+    padding: 4px 10px 4px 4px;
+    border-radius: var(--sl-r-field);
+    background: var(--sl-sheet);
+    box-shadow: inset 0 0 0 1px var(--sl-hair);
+  }
+  .sl-arrange li > div {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .sl-arrange li > b {
+    min-width: 1.4em;
+    font-weight: 500;
+    color: var(--sl-mute);
+    font-variant-numeric: tabular-nums;
+  }
+  .sl-arrange li.sl-carried {
+    background: var(--sl-pop);
+    box-shadow: var(--sl-shadow-3);
+  }
+  .sl-arrange li[data-held="pointer"] {
+    background: var(--sl-tint);
+    box-shadow: none;
+  }
+  .sl-arrange li[data-held="keys"] {
+    background: var(--sl-body);
+    color: var(--sl-act-ink);
+    box-shadow: inset 0 0 0 1.5px var(--sl-focus);
+  }
+  .sl-grip {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 24px;
+    height: 28px;
+    border-radius: var(--sl-r-item);
+    color: var(--sl-mute);
+    cursor: grab !important;
+    touch-action: none !important;
+    transition: background-color var(--sl-quick);
+  }
+  .sl-grip:hover {
+    background: var(--sl-fill-2);
+    color: var(--sl-ink);
+  }
+  @media (pointer: coarse) {
+    .sl-grip {
+      width: 40px;
+      height: 44px;
+    }
+  }
+
+  /* ---- board ---- */
+  .sl-board {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(200px, 1fr);
+    gap: var(--sl-space-2);
+    align-items: start;
+    min-width: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--sl-fill-2) transparent;
+    padding: 2px;
+  }
+  .sl-board > section {
+    min-width: 0;
+    padding: var(--sl-space-2);
+    border-radius: var(--sl-r-card);
+    background: light-dark(
+      oklch(0.55 var(--tag-c, 0.01) var(--tag-h, 80) / 0.07),
+      oklch(0.75 var(--tag-c, 0.01) var(--tag-h, 80) / 0.07)
+    );
+  }
+  .sl-board header {
+    display: flex;
+    align-items: center;
+    gap: var(--sl-space-2);
+    padding: 0 2px 8px;
+  }
+  .sl-board h3 {
+    font: inherit;
+    min-width: 0;
+  }
+  .sl-board header > span {
+    color: var(--sl-mute);
+    font-size: var(--sl-small);
+    font-variant-numeric: tabular-nums;
+  }
+  .sl-board ul {
+    position: relative;
+    display: grid;
+    gap: 6px;
+    min-height: 44px;
+    align-content: start;
+  }
+  .sl-board li {
+    border-radius: var(--sl-r-field);
+    background: var(--sl-raised);
+    box-shadow: var(--sl-shadow-1);
+  }
+  .sl-board li > div {
+    padding: 10px 12px;
+    border-radius: inherit;
+    cursor: grab;
+    touch-action: pan-x pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+    overflow-wrap: anywhere;
+    transition: background-color var(--sl-quick);
+  }
+  .sl-board li > div:hover {
+    background: var(--sl-fill);
+  }
+  .sl-board li small {
+    color: var(--sl-mute);
+    font-size: var(--sl-small);
+  }
+  .sl-board li.sl-carried {
+    box-shadow: var(--sl-shadow-3);
+  }
+  .sl-board li[data-held="pointer"] {
+    background: light-dark(rgb(0 0 0 / 0.045), rgb(255 255 255 / 0.06));
+    box-shadow: none;
+  }
+  .sl-board li[data-held="keys"] {
+    box-shadow:
+      0 0 0 2px var(--sl-act),
+      var(--sl-shadow-2);
+  }
+  .sl-board-add {
+    width: 100%;
+    min-height: 32px;
+    margin-top: var(--sl-space-1);
+    padding: 0 10px;
+    border-radius: var(--sl-r-item);
+    text-align: start;
+    color: var(--sl-mute);
+    transition: background-color var(--sl-quick);
+  }
+  .sl-board-add:hover {
+    background: var(--sl-fill-2);
+    color: var(--sl-ink);
+  }
+
+  /* ---- tree ---- */
+  .sl-tree {
+    display: grid;
+    gap: 1px;
+    min-width: 0;
+  }
+  .sl-tree-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: max(calc(var(--sl-h) - 6px), 30px);
+    padding-inline: calc(4px + var(--depth) * 18px) 4px;
+    border-radius: var(--sl-r-item);
+    cursor: pointer;
+    outline-offset: -2px;
+    animation: sl-swap 160ms var(--sl-smooth);
+  }
+  /* a guide down from each parent */
+  .sl-tree-row::before {
+    content: "";
+    position: absolute;
+    inset-block: -1px;
+    inset-inline-start: 15px;
+    width: calc(var(--depth) * 18px);
+    background: repeating-linear-gradient(90deg, var(--sl-hair) 0 1px, transparent 1px 18px);
+    pointer-events: none;
+  }
+  .sl-tree-row:dir(rtl)::before {
+    background: repeating-linear-gradient(-90deg, var(--sl-hair) 0 1px, transparent 1px 18px);
+  }
+  .sl-tree-row:hover {
+    background: var(--sl-fill);
+  }
+  .sl-tree-row[aria-selected="true"] {
+    background: var(--sl-body);
+    color: var(--sl-act-ink);
+    font-weight: 560;
+  }
+  .sl-tree-row > i {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 5px;
+    color: var(--sl-mute);
+    font-style: normal;
+  }
+  .sl-tree-row > i > * {
+    grid-area: 1/1;
+    transition:
+      opacity var(--sl-quick),
+      rotate var(--sl-mid) var(--sl-smooth);
+  }
+  .sl-tree-row:not(.sl-tree-parent) > i > .sl-ico:only-child {
+    opacity: 0;
+  }
+  .sl-tree-parent > i:hover {
+    background: var(--sl-fill-2);
+    color: var(--sl-ink);
+  }
+  .sl-tree-parent > i > span + .sl-ico {
+    opacity: 0;
+  }
+  .sl-tree-row:dir(rtl) > i > .sl-ico {
+    scale: -1 1;
+  }
+  .sl-tree-parent[aria-expanded="true"] > i > .sl-ico {
+    rotate: 90deg;
+  }
+  /* the icon turns into the arrow when you reach for it */
+  @media (hover: hover) {
+    .sl-tree-parent:is(:hover, :focus-visible) > i > span {
+      opacity: 0;
+    }
+    .sl-tree-parent:is(:hover, :focus-visible) > i > span + .sl-ico {
+      opacity: 1;
+    }
+  }
+  @media (hover: none) {
+    .sl-tree-parent > i > span {
+      display: none;
+    }
+    .sl-tree-parent > i > span + .sl-ico {
+      opacity: 1;
+    }
+  }
+  .sl-tree-row > span {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .sl-tree-row > div {
+    display: flex;
+    gap: 2px;
+  }
+  @media (hover: hover) {
+    .sl-tree-row:not(:hover, :focus-within) > div {
+      opacity: 0;
+    }
+  }
+  .sl-tree-row > div button {
+    --sl-h: 24px;
+    border-radius: 5px;
+  }
+  /* the number belongs to the place, not to the thing in your hand */
+  .sl-carried.sl-carried > b {
+    visibility: hidden;
+  }
+}

@@ -1,11 +1,13 @@
 {
-  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "calendar",
-  "type": "registry:component",
-  "title": "Calendar",
-  "description": "Jump by month or year, then choose a day.",
-  "registryDependencies": [
-    "@slat/date"
-  ],
-  "files": []
+  "item": {
+    "name": "calendar",
+    "kind": "component",
+    "title": "Calendar",
+    "description": "Jump by month or year, then choose a day.",
+    "requires": [
+      "date"
+    ],
+    "files": []
+  },
+  "sources": {}
 }

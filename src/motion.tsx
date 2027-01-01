@@ -2,7 +2,7 @@
 
 import { useRef, type ReactNode, type RefObject } from "react"
 import { makeSpring, reducedMotion, useIsoLayoutEffect } from "./core"
-import { outline, type Blob } from "./shape"
+import { outline, syncSoftness, type Blob } from "./shape"
 
 /** The same curves as --sl-smooth, --sl-snappy and --sl-bouncy, for animations started from code. */
 export const SNAPPY =
@@ -89,6 +89,7 @@ export function Fuse({
     due: boolean
     dead: boolean
     stamp: number
+    r: number
   }>(null)
   const m = (me.current ??= {
     bodies: new Map(),
@@ -99,11 +100,12 @@ export function Fuse({
     due: false,
     dead: false,
     stamp: -1e9,
+    r: radius,
   })
   const blob = (b: Box, s: number, k: number): Blob => {
     const w = b.w * s,
       h = b.h * s
-    return { x: b.x + b.w / 2 - w / 2, y: b.y + b.h / 2 - h / 2, w, h, r: radius * s, k }
+    return { x: b.x + b.w / 2 - w / 2, y: b.y + b.h / 2 - h / 2, w, h, r: m.r * s, k }
   }
   const draw = () => {
     m.due = false
@@ -124,7 +126,7 @@ export function Fuse({
       if (far > 1) list.push(blob({ x: tx, y: ty, w, h }, 1 - lean * 0.42, reach + 14))
     } else if (runs) {
       for (const b of m.bands.values())
-        if (b.w.get() > 3) list.push({ x: b.x.get(), y: b.y, w: b.w.get(), h: b.h, r: radius, k: reach })
+        if (b.w.get() > 3) list.push({ x: b.x.get(), y: b.y, w: b.w.get(), h: b.h, r: m.r, k: reach })
     } else
       for (const b of m.bodies.values()) {
         const s = b.size.get()
@@ -153,6 +155,10 @@ export function Fuse({
   const place = (glide: boolean) => {
     const r = root()
     if (!r) return
+    // A theme can set its own corner. It wins over the prop, so one stylesheet keeps every shape in step.
+    syncSoftness(r)
+    const corner = parseFloat(getComputedStyle(r).getPropertyValue("--sl-fuse-r"))
+    m.r = Number.isFinite(corner) ? Math.max(0, corner) : radius
     const on = [...r.querySelectorAll<HTMLElement>('[data-fuse="true"]')].filter(
       (e) => e.closest("[data-fuse-root]") === r,
     )
@@ -320,7 +326,14 @@ export function Fuse({
           }
       }
     look()
-    const mo = new MutationObserver(look)
+    const mo = new MutationObserver((records) => {
+      if (records.some((record) => record.type === "attributes")) place(false)
+      if (records.some((record) => record.type === "childList")) look()
+    })
+    mo.observe(r.ownerDocument.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-corners", "data-style", "data-density"],
+    })
     mo.observe(r, { childList: true, subtree: true })
     const mine = (t: EventTarget | null) => {
       const el = (t as Element | null)?.closest?.<HTMLElement>("[data-fuse]") ?? null
