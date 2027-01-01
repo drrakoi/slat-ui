@@ -3,7 +3,7 @@
   "name": "dialog",
   "type": "registry:component",
   "title": "Dialog",
-  "description": "The page steps back beside it. Drag to return.",
+  "description": "Focus on a task. Drag the header to return.",
   "registryDependencies": [
     "@slat/stage"
   ],

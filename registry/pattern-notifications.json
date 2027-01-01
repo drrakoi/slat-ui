@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pattern-notifications",
+  "title": "Notifications",
+  "type": "registry:component",
+  "registryDependencies": [
+    "@slat/primitives",
+    "@slat/show",
+    "@slat/action"
+  ],
+  "files": [
+    {
+      "path": "components/slat/pattern-notifications.tsx",
+      "target": "components/slat/pattern-notifications.tsx",
+      "type": "registry:component",
+      "content": "\"use client\"\nimport { useState } from \"react\"\nimport { Stack } from \"./primitives\"\nimport { Badge, Item, Empty } from \"./show\"\nimport { Button } from \"./action\"\n\nexport function Notifications() {\n  const [unread, setUnread] = useState([\"Proof approved\", \"Courier arrived\"])\n  return (\n    <Stack>\n      <Badge>{unread.length} unread</Badge>\n      {unread.map((title) => (\n        <Item\n          key={title}\n          title={title}\n          after={\n            <Button\n              aria-label={\"Mark read \" + title}\n              onClick={() => setUnread(unread.filter((t) => t !== title))}\n            >\n              Read\n            </Button>\n          }\n        />\n      ))}\n      {!unread.length && <Empty title=\"All caught up\" />}\n    </Stack>\n  )\n}"
+    }
+  ]
+}

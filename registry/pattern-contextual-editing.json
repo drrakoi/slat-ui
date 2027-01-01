@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pattern-contextual-editing",
+  "title": "ContextualEditing",
+  "type": "registry:component",
+  "registryDependencies": [
+    "@slat/sentence"
+  ],
+  "files": [
+    {
+      "path": "components/slat/pattern-contextual-editing.tsx",
+      "target": "components/slat/pattern-contextual-editing.tsx",
+      "type": "registry:component",
+      "content": "\"use client\"\nimport { useState } from \"react\"\nimport { Sentence, Blank } from \"./sentence\"\n\nexport function ContextualEditing() {\n  const [stock, setStock] = useState(\"Cotton\")\n  return (\n    <Sentence label=\"Paper choice\">\n      Print 100 copies on{\" \"}\n      <Blank\n        label=\"Stock\"\n        placeholder=\"paper\"\n        options={[\"Cotton\", \"Kraft\", \"Card\"].map((label) => ({ value: label, label }))}\n        value={stock}\n        onValueChange={setStock}\n      />\n      .\n    </Sentence>\n  )\n}"
+    }
+  ]
+}

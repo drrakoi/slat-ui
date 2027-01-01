@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pattern-master-detail",
+  "title": "MasterDetail",
+  "type": "registry:component",
+  "registryDependencies": [
+    "@slat/table"
+  ],
+  "files": [
+    {
+      "path": "components/slat/pattern-master-detail.tsx",
+      "target": "components/slat/pattern-master-detail.tsx",
+      "type": "registry:component",
+      "content": "\"use client\"\nimport { DataTable } from \"./table\"\n\nexport function MasterDetail() {\n  return (\n    <DataTable\n      label=\"Orders\"\n      height={240}\n      minWidth={240}\n      rows={[\n        { title: \"Poster\", paper: \"Cotton\" },\n        { title: \"Menu\", paper: \"Card\" },\n      ]}\n      columns={[{ key: \"title\", header: \"Job\", cell: (r) => r.title }]}\n      rowKey={(r) => r.title}\n      detail={(r) => <p>Stock · {r.paper}</p>}\n    />\n  )\n}"
+    }
+  ]
+}

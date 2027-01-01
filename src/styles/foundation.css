@@ -1,0 +1,509 @@
+/* Slat. What is yours takes colour and holds together. What opens stays attached to what opened it.
+   Change the look here: every component reads these tokens and nothing else.
+   Spacing sits on a 4px grid. Corners are concentric: inner radius = outer radius - the gap between them. */
+@layer slat {
+  :root {
+    color-scheme: light dark;
+    /* one accent, made from a hue (0 to 360) and how much colour it carries (0 to 1.3) */
+    --sl-hue: 288;
+    --sl-chroma: 1;
+    /* surfaces, back to front: neutral, so the accent is the only colour */
+    --sl-ground: light-dark(oklch(0.968 0.003 var(--sl-hue)), oklch(0.15 0.005 var(--sl-hue)));
+    --sl-sheet: light-dark(#fff, oklch(0.212 0.007 var(--sl-hue)));
+    --sl-raised: light-dark(#fff, oklch(0.34 0.009 var(--sl-hue)));
+    /* fills sit on any surface */
+    --sl-fill: light-dark(oklch(0.45 0.015 var(--sl-hue) / 0.085), oklch(0.92 0.015 var(--sl-hue) / 0.1));
+    --sl-fill-2: light-dark(oklch(0.45 0.012 var(--sl-hue) / 0.13), oklch(0.92 0.015 var(--sl-hue) / 0.17));
+    --sl-hair: light-dark(oklch(0.4 0.01 var(--sl-hue) / 0.19), oklch(0.95 0.01 var(--sl-hue) / 0.18));
+    /* text */
+    --sl-ink: light-dark(oklch(0.25 0.008 var(--sl-hue)), oklch(0.955 0.003 var(--sl-hue)));
+    --sl-mute: light-dark(oklch(0.415 0.012 var(--sl-hue)), oklch(0.82 0.012 var(--sl-hue)));
+    /* accent */
+    --sl-act: light-dark(
+      oklch(0.51 calc(0.205 * var(--sl-chroma)) var(--sl-hue)),
+      oklch(0.52 calc(0.19 * var(--sl-chroma)) var(--sl-hue))
+    );
+    --sl-on-act: #fff;
+    --sl-act-ink: light-dark(
+      oklch(0.38 calc(0.18 * var(--sl-chroma)) var(--sl-hue)),
+      oklch(0.92 calc(0.055 * var(--sl-chroma)) var(--sl-hue))
+    );
+    --sl-tint: light-dark(
+      oklch(0.55 calc(0.2 * var(--sl-chroma)) var(--sl-hue) / 0.09),
+      oklch(0.7 calc(0.16 * var(--sl-chroma)) var(--sl-hue) / 0.17)
+    );
+    /* the body behind larger things: a row, a range, where you are */
+    --sl-body: light-dark(
+      oklch(0.9 calc(0.055 * var(--sl-chroma)) var(--sl-hue)),
+      oklch(0.37 calc(0.1 * var(--sl-chroma)) var(--sl-hue))
+    );
+    --sl-pop: light-dark(#fff, oklch(0.27 0.012 var(--sl-hue)));
+    /* the ghost: where the body could go next */
+    --sl-ghost: light-dark(oklch(0.45 0.02 var(--sl-hue) / 0.08), oklch(0.92 0.02 var(--sl-hue) / 0.1));
+    /* states */
+    --sl-bad: light-dark(oklch(0.52 0.19 25), oklch(0.77 0.125 22));
+    --sl-bad-fill: oklch(0.51 0.2 25);
+    --sl-bad-tint: light-dark(oklch(0.6 0.2 25 / 0.1), oklch(0.68 0.18 25 / 0.18));
+    --sl-good: light-dark(oklch(0.47 0.115 152), oklch(0.82 0.13 152));
+    --sl-good-tint: light-dark(oklch(0.65 0.16 152 / 0.15), oklch(0.75 0.15 152 / 0.16));
+    --sl-note: light-dark(oklch(0.5 0.11 65), oklch(0.84 0.115 80));
+    --sl-note-tint: light-dark(oklch(0.78 0.15 75 / 0.2), oklch(0.8 0.14 78 / 0.16));
+
+    --sl-shadow-1:
+      0 0 0 0.5px light-dark(rgb(20 20 40 / 0.06), rgb(255 255 255 / 0.07)),
+      0 1px 2px light-dark(rgb(20 20 40 / 0.05), rgb(0 0 0 / 0.3));
+    --sl-shadow-2:
+      0 0 0 0.5px light-dark(rgb(20 20 40 / 0.07), rgb(255 255 255 / 0.1)),
+      0 1px 1px light-dark(rgb(20 20 40 / 0.05), rgb(0 0 0 / 0.3)),
+      0 3px 10px light-dark(rgb(20 20 40 / 0.1), rgb(0 0 0 / 0.35));
+    --sl-shadow-3:
+      0 0 0 0.5px light-dark(rgb(20 20 40 / 0.07), rgb(255 255 255 / 0.09)),
+      0 2px 6px light-dark(rgb(20 20 40 / 0.05), rgb(0 0 0 / 0.3)),
+      0 10px 28px -8px light-dark(rgb(20 20 40 / 0.16), rgb(0 0 0 / 0.55));
+
+    --sl-font: "Onest Variable", Onest, system-ui, sans-serif;
+    --sl-size: 15px;
+    --sl-small: 13px;
+    --sl-h: 40px;
+    --sl-row: 52px;
+    --sl-pad: 16px;
+    --sl-r-pill: 999px;
+    --sl-r-field: 18px;
+    --sl-r-card: 30px;
+    --sl-r-panel: 38px;
+    --sl-spine-w: 60px;
+
+    /* real springs, sampled */
+    --sl-smooth: linear(
+      0,
+      0.014,
+      0.049,
+      0.1,
+      0.16,
+      0.226,
+      0.294,
+      0.361,
+      0.427,
+      0.489,
+      0.548,
+      0.602,
+      0.652,
+      0.697,
+      0.738,
+      0.774,
+      0.806,
+      0.835,
+      0.86,
+      0.881,
+      0.9,
+      0.916,
+      0.93,
+      0.942,
+      0.952,
+      0.961,
+      0.968,
+      0.974,
+      0.979,
+      0.984,
+      0.987,
+      0.99,
+      0.992,
+      0.994,
+      0.996,
+      0.997,
+      1
+    );
+    --sl-snappy: linear(
+      0,
+      0.022,
+      0.078,
+      0.155,
+      0.244,
+      0.338,
+      0.431,
+      0.52,
+      0.602,
+      0.676,
+      0.741,
+      0.798,
+      0.846,
+      0.886,
+      0.918,
+      0.945,
+      0.965,
+      0.981,
+      0.993,
+      1.002,
+      1.008,
+      1.012,
+      1.014,
+      1.015,
+      1.015,
+      1.015,
+      1.014,
+      1.012,
+      1.011,
+      1.009,
+      1.008,
+      1.007,
+      1.006,
+      1.004,
+      1.004,
+      1.003,
+      1
+    );
+    --sl-bouncy: linear(
+      0,
+      0.033,
+      0.117,
+      0.234,
+      0.368,
+      0.505,
+      0.636,
+      0.754,
+      0.856,
+      0.94,
+      1.004,
+      1.051,
+      1.082,
+      1.1,
+      1.107,
+      1.105,
+      1.097,
+      1.085,
+      1.071,
+      1.056,
+      1.042,
+      1.029,
+      1.018,
+      1.008,
+      1.001,
+      0.996,
+      0.992,
+      0.99,
+      0.989,
+      0.989,
+      0.989,
+      0.991,
+      0.992,
+      0.994,
+      0.995,
+      0.997,
+      1
+    );
+    --sl-quick: 130ms;
+    --sl-mid: 360ms;
+    --sl-long: 460ms;
+  }
+  /* !important, because some hosts write color-scheme straight onto <html>, and the choice made in the app has to win */
+  [data-theme="light"] {
+    color-scheme: light !important;
+  }
+  [data-theme="dark"] {
+    color-scheme: dark !important;
+  }
+  /* Black and white: set data-accent="ink" */
+  [data-accent="ink"] .sl-switch:has(:checked) > i > b {
+    background: var(--sl-on-act);
+  }
+  [data-accent="ink"] {
+    --sl-hue: 270;
+    --sl-chroma: 0.12;
+    --sl-act: light-dark(oklch(0.27 0.008 270), oklch(0.93 0.003 270));
+    --sl-on-act: light-dark(#fff, oklch(0.2 0.005 270));
+    --sl-act-ink: var(--sl-ink);
+  }
+  [data-density="compact"] {
+    --sl-h: 32px;
+    --sl-row: 40px;
+    --sl-pad: 13px;
+    --sl-size: 14px;
+    --sl-small: 12.5px;
+    --sl-r-field: 13px;
+    --sl-r-card: 23px;
+    --sl-r-panel: 30px;
+    --sl-spine-w: 52px;
+  }
+  [data-density="spacious"] {
+    --sl-h: 48px;
+    --sl-row: 60px;
+    --sl-size: 16px;
+    --sl-small: 14px;
+    --sl-pad: 20px;
+    --sl-r-field: 20px;
+    --sl-r-card: 32px;
+    --sl-spine-w: 68px;
+  }
+  @media (pointer: coarse) {
+    :root,
+    [data-density="compact"] {
+      --sl-h: 44px;
+      --sl-row: 52px;
+      --sl-size: 16px;
+      --sl-small: 13.5px;
+    }
+  }
+  @media (prefers-contrast: more) {
+    :root {
+      --sl-hair: light-dark(#6b6b74, #a6a6b2);
+      --sl-mute: var(--sl-ink);
+    }
+  }
+
+  .sl {
+    background: var(--sl-ground);
+    color: var(--sl-ink);
+    font: 400 var(--sl-size)/1.45 var(--sl-font);
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  .sl :where(*, *::before, *::after) {
+    box-sizing: border-box;
+  }
+  .sl :where(button, input, textarea, select) {
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    margin: 0;
+    border: 0;
+    background: none;
+    padding: 0;
+  }
+  .sl
+    :where(
+      a[href],
+      button,
+      summary,
+      label,
+      select,
+      [role="button"],
+      [role="option"],
+      [role="switch"],
+      [type="checkbox"],
+      [type="radio"],
+      [aria-expanded]
+    ) {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .sl :where(input, textarea) {
+    caret-color: var(--sl-act);
+  }
+  .sl ::selection {
+    background: color-mix(in oklab, var(--sl-act) 26%, transparent);
+  }
+  .sl :is(input, textarea, select):autofill {
+    -webkit-text-fill-color: var(--sl-ink);
+    transition: background-color 9999s;
+  }
+  .sl :where(button) {
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+  }
+  .sl :where(button, select, input):disabled {
+    cursor: not-allowed;
+  }
+  .sl :where(h1, h2, h3, h4, p, ul, ol, dl, dd, figure, pre) {
+    margin: 0;
+  }
+  .sl :where(ul, ol) {
+    padding: 0;
+    list-style: none;
+  }
+  .sl :where(:focus-visible) {
+    outline: 3px solid color-mix(in srgb, var(--sl-act) 65%, transparent);
+    outline-offset: 2px;
+  }
+  /* continuous corners everywhere: curvature eases into the straight side. Browsers without it draw plain round ones. */
+  .sl,
+  .sl *,
+  .sl *::before,
+  .sl *::after {
+    corner-shape: superellipse(1.32);
+  }
+  .sl-vh {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .sl-ico {
+    flex: none;
+    display: block;
+  }
+  .sl-sheet {
+    background: var(--sl-sheet);
+    border-radius: var(--sl-r-card);
+  }
+
+  /* while the theme changes, everything changes at once */
+  [data-still] *,
+  [data-still] *::before,
+  [data-still] *::after {
+    transition: none !important;
+  }
+
+  /* new content arrives softly: short blur, slight rise */
+  .sl-swap {
+    animation: sl-swap 240ms var(--sl-smooth) both;
+  }
+  @keyframes sl-swap {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
+  .sl-draw path {
+    stroke-dasharray: 26;
+    animation: sl-draw 380ms 60ms cubic-bezier(0.3, 0.7, 0.2, 1) both;
+  }
+  @keyframes sl-draw {
+    from {
+      stroke-dashoffset: 26;
+    }
+  }
+  .sl-ring {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: conic-gradient(from 90deg, transparent 12%, currentColor);
+    mask: radial-gradient(circle, transparent 5.4px, #000 6px);
+    animation: sl-spin 800ms linear infinite;
+    vertical-align: middle;
+  }
+  @keyframes sl-spin {
+    to {
+      rotate: 1turn;
+    }
+  }
+
+  /* the body, the ghost that runs ahead of it, and the ink that turns over at its edge */
+  .sl-fuse {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .sl-body {
+    fill: var(--sl-surface-selected, var(--sl-body));
+  }
+  .sl-ghost {
+    fill: var(--sl-ghost);
+    opacity: 0;
+  }
+  .sl-ghost[data-trace="focus"] {
+    fill: none;
+    stroke: var(--sl-act);
+    stroke-width: 2;
+  }
+  .sl-fuse[data-ink] > .sl-body {
+    display: none;
+  }
+  .sl-ink {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    display: flex;
+    flex-wrap: inherit;
+    gap: inherit;
+    background: var(--sl-act);
+    color: var(--sl-on-act);
+  }
+  .sl-strip-set[data-soft] > .sl-ink {
+    background: var(--sl-body);
+    color: var(--sl-act-ink);
+  }
+
+  /* fold */
+  .sl-fold {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition:
+      grid-template-rows 240ms var(--sl-smooth),
+      visibility 0s 240ms;
+  }
+  .sl-fold > div {
+    overflow: clip;
+    overflow-clip-margin: 0px;
+    min-height: 0;
+    min-width: 0;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition:
+      opacity 160ms,
+      transform var(--sl-mid) var(--sl-smooth);
+  }
+  .sl-fold[data-open="true"] {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition:
+      grid-template-rows 280ms var(--sl-smooth),
+      visibility 0s;
+  }
+  .sl-fold[data-open="true"] > div {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 260ms 60ms,
+      transform var(--sl-mid) var(--sl-smooth);
+  }
+  .sl-foldx {
+    display: inline-grid;
+    grid-template-columns: 0fr;
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      grid-template-columns var(--sl-mid) var(--sl-snappy),
+      opacity 160ms,
+      visibility 0s 300ms;
+  }
+  .sl-foldx > * {
+    overflow: clip;
+    min-width: 0;
+    white-space: nowrap;
+  }
+  .sl-foldx[data-open="true"] {
+    grid-template-columns: 1fr;
+    visibility: visible;
+    opacity: 1;
+    transition:
+      grid-template-columns var(--sl-mid) var(--sl-snappy),
+      opacity 260ms 60ms,
+      visibility 0s;
+  }
+  .sl-turn {
+    transition: rotate var(--sl-mid) var(--sl-snappy);
+    color: var(--sl-mute);
+  }
+  [aria-expanded="true"] > .sl-turn,
+  [aria-expanded="true"] > span > .sl-turn,
+  [data-open="true"] .sl-more > .sl-turn {
+    rotate: 90deg;
+  }
+  .sl-down {
+    rotate: 90deg;
+    transition: rotate var(--sl-mid) var(--sl-snappy);
+  }
+  [aria-expanded="true"] > .sl-down {
+    rotate: 270deg;
+  }
+  .sl-flip {
+    transition: rotate var(--sl-mid) var(--sl-snappy);
+    opacity: 0.7;
+  }
+  [aria-expanded="true"] .sl-flip {
+    rotate: 180deg;
+  }
+
+}

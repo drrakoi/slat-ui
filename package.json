@@ -13,8 +13,10 @@
   },
   "scripts": {
     "check": "tsc -p .",
-    "demo": "node scripts/demo.mjs",
-    "registry": "node scripts/registry.mjs"
+    "demo": "npm run styles && node scripts/demo.mjs",
+    "registry": "npm run styles && node scripts/registry.mjs",
+    "styles": "node scripts/styles.mjs",
+    "test": "node scripts/styles.mjs --check && node scripts/registry.mjs --check && node --test scripts/test.mjs"
   },
   "peerDependencies": {
     "react": ">=19",

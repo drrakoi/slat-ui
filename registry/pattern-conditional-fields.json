@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pattern-conditional-fields",
+  "title": "ConditionalFields",
+  "type": "registry:component",
+  "registryDependencies": [
+    "@slat/primitives",
+    "@slat/choice",
+    "@slat/text"
+  ],
+  "files": [
+    {
+      "path": "components/slat/pattern-conditional-fields.tsx",
+      "target": "components/slat/pattern-conditional-fields.tsx",
+      "type": "registry:component",
+      "content": "\"use client\"\nimport { useState } from \"react\"\nimport { Stack, Reveal } from \"./primitives\"\nimport { Checkbox } from \"./choice\"\nimport { Field, Textarea } from \"./text\"\n\nexport function ConditionalFields() {\n  const [deliver, setDeliver] = useState(false)\n  return (\n    <Stack>\n      <Checkbox checked={deliver} onChange={(e) => setDeliver(e.target.checked)}>\n        Send by courier\n      </Checkbox>\n      <Reveal open={deliver}>\n        <Field label=\"Delivery instructions\">\n          <Textarea disabled={!deliver} />\n        </Field>\n      </Reveal>\n    </Stack>\n  )\n}"
+    }
+  ]
+}

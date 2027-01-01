@@ -1,76 +1,30 @@
-export const code: Record<string, string> = {
-  Select: `<Select label="Size" options={sizes}\n  value={size} onValueChange={setSize} />`,
-  Picker: `<Picker label="Paper" options={papers}\n  value={paper} onValueChange={setPaper} />`,
-  "Multi Select": `<MultiSelect label="Finishing" options={finishes}\n  value={picked} onValueChange={setPicked} />`,
-  Combobox: `<Combobox label="Customer" options={customers}\n  value={id} onValueChange={setId} />`,
-  "Multi Combobox": `<MultiCombobox label="Customers" options={customers}\n  value={ids} onValueChange={setIds} />`,
-  Checkbox: `<Checkbox hint="One PDF by email">Send a proof</Checkbox>`,
-  "Radio Group": `<RadioGroup label="Speed" options={[\n  { value: "n", label: "Normal", hint: "5 days" },\n]} />`,
-  Switch: `<Switch label="Finish" off="Matte" on="Gloss" />`,
-  Toggle: `<Toggle defaultPressed>Show grid</Toggle>`,
-  "Toggle Group": `<ToggleGroup label="Inks" options={inks} />`,
-  "Native Select": `<NativeSelect aria-label="City" options={cities} />`,
-  Form: `<Form label="New order" submit="Place order" onSubmit={save}>\n  <FormSection title="Who is it for">\n    <FormField name="mail" label="Email" value={mail}\n      check={(v) => v.includes("@") ? undefined : "Add an @"}>\n      <Input value={mail} onChange={...} />\n    </FormField>\n  </FormSection>\n</Form>`,
-  Sentence: `<Sentence label="Order">\n  Print on\n  <Blank label="Paper" placeholder="which paper"\n    value={paper} onValueChange={setPaper} options={papers} />\n</Sentence>`,
-  Field: `<Field label="Name" hint="As on the label">\n  <Input maxLength={30} />\n</Field>`,
-  Input: `<Input type="password" />`,
-  "Input Group": `<InputGroup after={<span>euro</span>} />`,
-  Textarea: `<Textarea defaultValue="Keep the red light." />`,
-  "Input OTP": `<InputOTP length={6} onComplete={verify} />`,
-  Label: `<Label htmlFor="copies">Copies</Label>`,
-  Slider: `<Slider label="Copies" max={500} step={10}\n  value={n} onValueChange={setN} />`,
-  Tape: `<Tape label="Copies" min={1} max={120} />`,
-  "Time Input": `<TimeInput label="Pickup time" defaultValue="14:30" min="09:00" max="18:00" />`,
-  "Date Picker": `<DatePicker value={due} onValueChange={setDue} />`,
-  "Date Range": `<DateRange value={span} onValueChange={setSpan} />\n\n// one line that opens\n<DateRange fold label="Dates" />`,
-  Calendar: `<Calendar value={day} onValueChange={setDay}\n  min="2027-01-01" weekStart={1} />`,
-  Button: `<Button tone="act" onRun={async () => {\n  await save()\n  return "Saved"\n}}>Save</Button>`,
-  "Button Group": `<ButtonGroup label="Align">\n  <Button>Left</Button>\n  <Button>Right</Button>\n</ButtonGroup>`,
-  "Dropdown Menu": `<DropdownMenu label="Actions" items={[\n  { label: "Copy", onSelect: copy },\n  { label: "Remove", tone: "danger", onSelect: remove },\n]} />`,
-  Menubar: `<Menubar label="File" menus={menus} />`,
-  "Context Menu": `<ContextMenu label="Proof actions" items={items}>\n  <Proof />\n</ContextMenu>`,
-  "Alert Dialog": `<AlertDialog label="Delete 3 proofs" question="Delete 3 proofs?" confirm="Delete"\n  onConfirm={remove} onUndo={restore} />`,
-  Command: `<Command label="Commands" items={commands} />`,
-  Popover: `<Popover before="Paper is " label="300 gsm">\n  <p>About as thick as a postcard.</p>\n</Popover>`,
-  Tooltip: `<Tooltip text="Grams per square metre">300 gsm</Tooltip>`,
-  "Hover Card": `<HoverCard label="Mara Hoti">\n  <Item title="Mara Hoti" hint="Press room" />\n</HoverCard>`,
-  Accordion: `<Accordion multiple items={[\n  { value: "a", label: "Delivery", content: "Thursday." },\n]} />`,
-  Collapsible: `<Collapsible label="Shipping notes">...</Collapsible>`,
-  Dialog: `<Stage title="Orders">\n  <OrdersPage />\n  <Dialog open={open} onOpenChange={setOpen}\n    title="New order">...</Dialog>\n</Stage>`,
-  Sheet: `<Sheet open={open} onOpenChange={setOpen}\n  title="Press load">...</Sheet>`,
-  Drawer: `<Drawer open={open} onOpenChange={setOpen}\n  title="Job log">...</Drawer>`,
-  Tabs: `<Tabs label="Order" tabs={[\n  { value: "proof", label: "Proof", content: <Proof /> },\n]} />`,
-  "Navigation Menu": `<NavigationMenu label="Site" items={items} />`,
-  Breadcrumb: `<Breadcrumb items={[\n  { label: "Orders", href: "/orders" },\n  { label: "P-10004" },\n]} />`,
-  Pagination: `<Pagination pages={9} page={page} onPageChange={setPage} />`,
-  Sidebar: `<Sidebar label="Main" groups={[{ items: links }]} />`,
-  Carousel: `<Carousel label="Papers" itemWidth={180}>{cards}</Carousel>`,
-  Resizable: `<Resizable label="Panes" start={<Files />} end={<Preview />} />`,
-  "Scroll Area": `<ScrollArea label="Notes" style={{ height: 120 }}>...</ScrollArea>`,
-  "Data Table": `<DataTable label="Orders" rows={orders}\n  columns={columns} rowKey={(o) => o.id}\n  selectable detail={(o) => <Details order={o} />} />`,
-  Table: `<Table aria-label="Papers">...</Table>`,
-  Chart: `<Chart title="Sheets per day" data={week} />`,
-  Trace: `<Trace label="Job" steps={steps} />`,
-  Progress: `<Progress label="Blue plate" value={64} />`,
-  "Message Scroller": `<MessageScroller label="Chat" count={messages.length}>\n  {messages.map(...)}\n</MessageScroller>`,
-  Message: `<Message from="Mara Hoti" time="14:02">Hi</Message>`,
-  Bubble: `<Bubble>The red looks heavy.</Bubble>`,
-  Marker: `<Marker>Mara joined</Marker>`,
-  Attachment: `<Attachment name="cover.png" progress={62} />`,
-  Questionnaire: `<Questionnaire questions={questions} onDone={save} />`,
-  Toast: `report("Proof archived.", { undo: restore })\n\n// once, in your layout\n<Toaster position="bottom-right" duration={4500} />`,
-  Card: `<Card title="Cotton rag">...</Card>`,
-  Item: `<Item title="Press Room" hint="4 jobs"\n  before={<Avatar name="Press Room" />} />`,
-  Alert: `<Alert title="Press 2 is offline" tone="warn">...</Alert>`,
-  Badge: `<Badge tone="good">Shipped</Badge>`,
-  Avatar: `<Avatar name="Mara Hoti" src={photo} />`,
-  Typography: `<Typography><h3>Title</h3><p>Text</p></Typography>`,
-  "Code Block": `<CodeBlock title="Terminal" code={command} />`,
-  Empty: `<Empty title="No proofs yet">...</Empty>`,
-  Kbd: `<Kbd>K</Kbd>`,
-  Spinner: `<Spinner label="Loading" />`,
-  Skeleton: `<Skeleton width="60%" />`,
-  Separator: `<Separator />`,
-  "Aspect Ratio": `<AspectRatio ratio={16 / 9}>...</AspectRatio>`,
-  Direction: `<Direction dir="rtl">...</Direction>`,
+import { symbol } from "./catalog"
+declare const SLAT_DOCS: {
+  examples: Record<string, string>
+  api: Record<string, string>
+  patterns: Record<string, string>
+}
+export const docs = SLAT_DOCS
+export type Values = Record<string, string | number | boolean>
+export function defaults(key: string): Values {
+  const params = docs.examples[key]!.split("= {}")[0]!
+  return Object.fromEntries(
+    [...params.matchAll(/(\w+)\s*=\s*("(?:[^"\\]|\\.)*"|true|false|\d+)/g)].map(([, name, value]) => [
+      name,
+      JSON.parse(value!),
+    ]),
+  )
+}
+export function snippet(name: string, values: Values = {}) {
+  const key = symbol(name)
+  const code = docs.examples[key]!
+  return code.replace(
+    /(export function \w+\()([^]*?)(\) \{)/,
+    (_, start, args, end) =>
+      start +
+      args.replace(/(\w+)\s*=\s*("(?:[^"\\]|\\.)*"|true|false|\d+)/g, (s: string, k: string) =>
+        Object.hasOwn(values, k) ? k + " = " + JSON.stringify(values[k]) : s,
+      ) +
+      end,
+  )
 }

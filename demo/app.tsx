@@ -1,5 +1,4 @@
 import {
-  memo,
   useCallback,
   useEffect,
   useLayoutEffect,
@@ -10,9 +9,11 @@ import {
 } from "react"
 import { createRoot } from "react-dom/client"
 import * as S from "../src"
-import map from "../scripts/map.json"
+import {Gallery} from "./gallery"
+import {names,type ComponentName} from "./catalog"
+import {System, Sections} from "./system"
 import { customers, orders as seed, week, type Order } from "./data"
-import { code } from "./code"
+import {snippet} from "./code"
 declare const WASM: string
 const { Button, Select, report } = S
 const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms))
@@ -709,7 +710,7 @@ const acts: S.Action[] = [
     onSelect: () => report("Removed.", { undo() {} }),
   },
 ]
-const G: Record<string, () => ReactNode> = {
+const G: Record<ComponentName, () => ReactNode> = {
   Accordion: () => (
     <S.Accordion
       defaultValue={["a"]}
@@ -1161,7 +1162,6 @@ const G: Record<string, () => ReactNode> = {
     </S.Typography>
   ),
 }
-const names = Object.keys(map) as (keyof typeof map)[]
 const pattern = (
   <svg className="print" viewBox="0 0 360 240" aria-hidden="true">
     {[0, 1, 2, 3].map((i) => (
@@ -1271,7 +1271,7 @@ function Home({ go }: { go: (v: string) => void }) {
             <Order big />
           </div>
           <div className="sl-group">
-            <Button onClick={() => go("components")}>See all {names.length} components</Button>
+            <Button onClick={() => go("components")}>Explore {names.length} components</Button>
             <Button tone="quiet" onClick={() => go("orders")}>
               Open the example app
             </Button>
@@ -1459,318 +1459,6 @@ const fewCols: S.Column<Order>[] = [
   },
   { key: "t", header: "Total", num: true, sort: (r) => r.total, cell: (r) => euro(r.total) },
 ]
-const sets: [string, string[]][] = [
-  [
-    "Choose",
-    [
-      "Select",
-      "Picker",
-      "Multi Select",
-      "Combobox",
-      "Multi Combobox",
-      "Checkbox",
-      "Radio Group",
-      "Switch",
-      "Toggle",
-      "Toggle Group",
-      "Native Select",
-    ],
-  ],
-  [
-    "Fill in",
-    [
-      "Form",
-      "Sentence",
-      "Field",
-      "Input",
-      "Input Group",
-      "Textarea",
-      "Input OTP",
-      "Label",
-      "Slider",
-      "Tape",
-      "Date Picker","Time Input",
-      "Date Range",
-      "Calendar",
-    ],
-  ],
-  ["Act", ["Button", "Button Group", "Dropdown Menu", "Menubar", "Context Menu", "Alert Dialog", "Command"]],
-  ["Open", ["Popover", "Tooltip", "Hover Card", "Accordion", "Collapsible", "Dialog", "Sheet", "Drawer"]],
-  [
-    "Move around",
-    [
-      "Tabs",
-      "Navigation Menu",
-      "Breadcrumb",
-      "Pagination",
-      "Sidebar",
-      "Carousel",
-      "Resizable",
-      "Scroll Area",
-    ],
-  ],
-  ["See data", ["Data Table", "Table", "Chart", "Trace", "Progress"]],
-  ["Talk", ["Message Scroller", "Message", "Bubble", "Marker", "Attachment", "Questionnaire", "Toast"]],
-  [
-    "Build with",
-    [
-      "Card",
-      "Item",
-      "Alert",
-      "Badge",
-      "Avatar",
-      "Typography",
-      "Code Block",
-      "Empty",
-      "Kbd",
-      "Spinner",
-      "Skeleton",
-      "Separator",
-      "Aspect Ratio",
-      "Direction",
-    ],
-  ],
-]
-const full = new Set(["Form", "Sentence"]),
-  hug = new Set([
-    "Select",
-    "Checkbox",
-    "Switch",
-    "Toggle",
-    "Toggle Group",
-    "Button",
-    "Button Group",
-    "Dropdown Menu",
-    "Menubar",
-    "Alert Dialog",
-    "Popover",
-    "Tooltip",
-    "Hover Card",
-    "Navigation Menu",
-    "Breadcrumb",
-    "Pagination",
-    "Message",
-    "Bubble",
-    "Marker",
-    "Toast",
-    "Badge",
-    "Avatar",
-    "Typography",
-    "Empty",
-    "Kbd",
-    "Spinner",
-    "Direction",
-    "Input OTP",
-  ])
-type ComponentName = keyof typeof map
-const slug = (name: string) => name.toLowerCase().replaceAll(" ", "-")
-const Tile = memo(function Tile({
-  n,
-  saved,
-  toggle,
-}: {
-  n: ComponentName
-  saved: boolean
-  toggle: (n: ComponentName) => void
-}) {
-  const [codeOpen, setCodeOpen] = useState<boolean>()
-  return (
-    <section className={S.cx("tile", full.has(n) && "full")} aria-label={n}>
-      <header>
-        <div>
-          <h3>{n}</h3>
-          <p>{map[n][1]}</p>
-        </div>
-        <div className="tools">
-          <S.IconButton
-            label={saved ? `Unsave ${n}` : `Save ${n}`}
-            aria-pressed={saved}
-            tone="quiet"
-            onClick={() => toggle(n)}
-            icon={
-              <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true">
-                <path
-                  d="M5 17V4Q5 2.5 6.5 2.5H13.5Q15 2.5 15 4V17L10 13.5Z"
-                  fill={saved ? "currentColor" : "none"}
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            }
-          />
-          <S.Toggle pressed={codeOpen ?? false} onPressedChange={setCodeOpen} aria-label={`Code for ${n}`}>
-            Code
-          </S.Toggle>
-        </div>
-      </header>
-      <div className="sample">
-        <div className="demo">
-          <div className={hug.has(n) ? "" : "f"}>{G[n]!()}</div>
-        </div>
-        <S.Fold open={codeOpen ?? false}>
-          {codeOpen !== undefined && (
-            <S.CodeBlock title={`npx shadcn add @slat/${slug(n)}`} code={code[n] ?? ""} />
-          )}
-        </S.Fold>
-      </div>
-    </section>
-  )
-})
-const normalize = (s: string) => s.toLowerCase().replace(/[\s_-]/g, "")
-function Gallery() {
-  const [q, setQ] = useState(""),
-    [here, setHere] = useState(sets[0]![0])
-  const [saved, setSaved] = useState<ComponentName[]>(() => {
-    try {
-      const list = JSON.parse(localStorage.getItem("slat-saved") ?? "[]")
-      return Array.isArray(list) ? names.filter((n) => list.includes(n)) : []
-    } catch {
-      return []
-    }
-  })
-  const [onlySaved, setOnlySaved] = useState(false)
-  const toggle = useCallback(
-    (n: ComponentName) => setSaved((list) => (list.includes(n) ? list.filter((x) => x !== n) : [...list, n])),
-    [],
-  )
-  useEffect(() => {
-    try {
-      localStorage.setItem("slat-saved", JSON.stringify(saved))
-    } catch {}
-  }, [saved])
-  const query = normalize(q)
-  const shown = sets
-    .map(
-      ([k, l]) =>
-        [
-          k,
-          (l as ComponentName[]).filter(
-            (n) =>
-              (!onlySaved || saved.includes(n)) &&
-              (normalize(n).includes(query) || normalize(map[n][1] ?? "").includes(query)),
-          ),
-        ] as const,
-    )
-    .filter(([, l]) => l.length)
-  const count = shown.reduce((n, [, list]) => n + list.length, 0)
-  S.useHotkey("k", () => {
-    if (!document.querySelector(".sl-panel:not([inert]),.sl-join")) {
-      const input = document.querySelector<HTMLInputElement>("#find")
-      input?.focus()
-      input?.select()
-    }
-  })
-  const shelf = useRef<HTMLDivElement>(null)
-  const active = shown.some(([k]) => k === here) ? here : shown[0]?.[0]
-  useEffect(() => {
-    const main = shelf.current!.closest("main")!
-
-    const sections = shelf.current!.querySelectorAll<HTMLElement>(".kind")
-    const update = () => {
-      const y = main.getBoundingClientRect().top + Math.min(180, main.clientHeight * 0.3)
-      let current = sections[0]
-      for (const section of sections) {
-        if (section.getBoundingClientRect().top > y) break
-        current = section
-      }
-      if (main.scrollTop > 0 && main.scrollTop + main.clientHeight >= main.scrollHeight - 1)
-        current = sections[sections.length - 1]
-      if (current) setHere(current.dataset.kind!)
-    }
-    update()
-    main.addEventListener("scroll", update)
-    return () => {
-      main.removeEventListener("scroll", update)
-    }
-  }, [query, onlySaved, saved])
-  useLayoutEffect(() => {
-    shelf.current?.closest("main")?.scrollTo(0, 0)
-  }, [query, onlySaved])
-  const jump = (k: string) => {
-    shelf.current
-      ?.querySelector(`[data-kind="${k}"]`)
-      ?.scrollIntoView({ behavior: S.reducedMotion() ? "auto" : "smooth" })
-  }
-  return (
-    <div className="lib">
-      <nav className="rail" aria-label="Kinds of component">
-        <S.Input
-          id="find"
-          aria-label="Find a component"
-          placeholder="Find a component"
-          before={<S.SearchIcon size={16} />}
-          value={q}
-          onKeyDown={(e) => {
-            if (e.key === "Escape") setQ("")
-          }}
-          onChange={(e) => setQ(e.target.value)}
-        />
-        <div className="railset">
-          <S.Fuse one at={active + String(shown.length)} />
-          {shown.map(([k, l]) => (
-            <button
-              type="button"
-              key={k}
-              data-fuse={k === active}
-              aria-current={k === active || undefined}
-              onClick={() => jump(k)}
-            >
-              {k}
-              <small>{l.length}</small>
-            </button>
-          ))}
-        </div>
-      </nav>
-      <div className="shelf" ref={shelf}>
-        <div className="library-title">
-          <h1>Components</h1>
-          <S.Select
-            label="Collection"
-            soft
-            value={onlySaved ? "saved" : "all"}
-            onValueChange={(v) => setOnlySaved(v === "saved")}
-            options={[
-              { value: "all", label: "All", hint: String(names.length) },
-              { value: "saved", label: "Saved", hint: String(saved.length) },
-            ]}
-          />
-        </div>
-        <p className="lead" role="status">
-          {query || onlySaved
-            ? `${count} ${count === 1 ? "component" : "components"}`
-            : "Try the controls, inspect the code, and save your favorites."}
-        </p>
-        {shown.map(([k, list]) => (
-          <section key={k} data-kind={k} className="kind">
-            <h2>
-              <Mark size={22} />
-              {k}
-            </h2>
-            <div className="tiles">
-              {list.map((n) => (
-                <Tile key={n} n={n} saved={saved.includes(n)} toggle={toggle} />
-              ))}
-            </div>
-          </section>
-        ))}
-        {!count && (
-          <S.Empty title={query ? "No matching components" : "No saved components yet"}>
-            <p>{query ? "Try a shorter word." : "Use the bookmark on any example to save it here."}</p>
-            <Button
-              onClick={() => {
-                setQ("")
-                setOnlySaved(false)
-              }}
-            >
-              Show all components
-            </Button>
-          </S.Empty>
-        )}
-      </div>
-    </div>
-  )
-}
 const Install = () => (
   <div className="page">
     <S.Typography>
@@ -1797,7 +1485,7 @@ const Install = () => (
         title="Make it yours"
         code={`:root {\n  --sl-hue: 155;\n  --sl-chroma: .72;\n  --sl-r-card: 22px;\n}`}
       />
-      <S.CodeBlock title="A form" code={code.Form!} />
+      <S.CodeBlock title="A form" code={snippet("Form")} />
       <S.CodeBlock
         title="Rust engine, optional"
         code={`import { loadRustEngine } from "@/components/slat/core"\n\nloadRustEngine(fetch("/engine.wasm"))`}
@@ -1809,7 +1497,7 @@ const Install = () => (
 const views = ["home", "components", "orders", "install"],
   titles: Record<string, string> = {
     home: "Overview",
-    components: "Components",
+    components: "Library",
     orders: "Example app",
     install: "Install",
   }
@@ -1844,9 +1532,11 @@ const keep = {
   },
 }
 function App({ saved }: { saved: Saved }) {
-  const read = () => (views.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home")
-  const [view, setView] = useState(read),
+  const read = () => location.hash.slice(1)
+  const [route, setView] = useState(read),
     main = useRef<HTMLElement>(null)
+  const [section = "", item = ""] = route.split("/")
+  const view = views.includes(section) ? section : Object.hasOwn(Sections, section) ? "components" : "home"
   const [dark, setDark] = useState(
     () =>
       saved.dark ??
@@ -1867,7 +1557,7 @@ function App({ saved }: { saved: Saved }) {
   }, [])
   useLayoutEffect(() => {
     main.current?.scrollTo(0, 0)
-  }, [view])
+  }, [route])
   useLayoutEffect(() => {
     const h = document.documentElement
     h.dataset.still = ""
@@ -2038,7 +1728,9 @@ function App({ saved }: { saved: Saved }) {
         {view === "home" ? (
           <Home go={go} />
         ) : view === "components" ? (
-          <Gallery />
+          <System section={section} item={item} key={route}>
+            <Gallery examples={G} Mark={Mark} />
+          </System>
         ) : view === "orders" ? (
           <Orders density={density} go={go} />
         ) : (

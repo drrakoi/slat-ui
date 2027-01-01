@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pattern-filter-builder",
+  "title": "FilterBuilder",
+  "type": "registry:component",
+  "registryDependencies": [
+    "@slat/primitives",
+    "@slat/choice",
+    "@slat/number"
+  ],
+  "files": [
+    {
+      "path": "components/slat/pattern-filter-builder.tsx",
+      "target": "components/slat/pattern-filter-builder.tsx",
+      "type": "registry:component",
+      "content": "\"use client\"\nimport { useState } from \"react\"\nimport { Stack } from \"./primitives\"\nimport { MultiSelect } from \"./choice\"\nimport { Slider } from \"./number\"\n\nexport function FilterBuilder() {\n  const [inks, setInks] = useState<string[]>([])\n  const [min, setMin] = useState(0)\n  const jobs = [\n    { ink: \"Blue\", copies: 40 },\n    { ink: \"Gold\", copies: 100 },\n    { ink: \"Black\", copies: 80 },\n  ]\n  return (\n    <Stack>\n      <MultiSelect\n        label=\"Ink\"\n        options={jobs.map(({ ink }) => ({ label: ink, value: ink }))}\n        value={inks}\n        onValueChange={setInks}\n      />\n      <Slider label=\"Minimum copies\" value={min} onValueChange={setMin} max={100} typed />\n      <output>\n        {jobs.filter((j) => j.copies >= min && (!inks.length || inks.includes(j.ink))).length} orders\n      </output>\n    </Stack>\n  )\n}"
+    }
+  ]
+}

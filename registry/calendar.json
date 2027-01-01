@@ -3,7 +3,7 @@
   "name": "calendar",
   "type": "registry:component",
   "title": "Calendar",
-  "description": "One day, with arrow keys and limits.",
+  "description": "Jump by month or year, then choose a day.",
   "registryDependencies": [
     "@slat/date"
   ],

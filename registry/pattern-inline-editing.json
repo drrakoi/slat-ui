@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pattern-inline-editing",
+  "title": "InlineEditing",
+  "type": "registry:component",
+  "registryDependencies": [
+    "@slat/primitives",
+    "@slat/action",
+    "@slat/text"
+  ],
+  "files": [
+    {
+      "path": "components/slat/pattern-inline-editing.tsx",
+      "target": "components/slat/pattern-inline-editing.tsx",
+      "type": "registry:component",
+      "content": "\"use client\"\nimport { useState } from \"react\"\nimport { Inline } from \"./primitives\"\nimport { Button } from \"./action\"\nimport { Input } from \"./text\"\n\nexport function InlineEditing() {\n  const [name, setName] = useState(\"Studio poster\")\n  const [draft, setDraft] = useState<string>()\n  return draft === undefined ? (\n    <Inline>\n      <strong>{name}</strong>\n      <Button onClick={() => setDraft(name)}>Rename</Button>\n    </Inline>\n  ) : (\n    <form\n      onSubmit={(e) => {\n        e.preventDefault()\n        if (draft.trim()) {\n          setName(draft.trim())\n          setDraft(undefined)\n        }\n      }}\n    >\n      <Inline>\n        <Input\n          aria-label=\"Order name\"\n          autoFocus\n          value={draft}\n          onChange={(e) => setDraft(e.target.value)}\n          onKeyDown={(e) => {\n            if (e.key === \"Escape\") setDraft(undefined)\n          }}\n        />\n        <Button type=\"submit\">Save</Button>\n        <Button onClick={() => setDraft(undefined)}>Cancel</Button>\n      </Inline>\n    </form>\n  )\n}"
+    }
+  ]
+}

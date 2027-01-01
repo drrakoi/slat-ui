@@ -5,10 +5,6 @@
   "title": "All of Slat",
   "registryDependencies": [
     "@slat/core",
-    "@slat/shape",
-    "@slat/motion",
-    "@slat/icons",
-    "@slat/join",
     "@slat/fold",
     "@slat/action",
     "@slat/text",
@@ -20,14 +16,19 @@
     "@slat/date",
     "@slat/show",
     "@slat/chat",
+    "@slat/report",
+    "@slat/motion",
+    "@slat/icons",
+    "@slat/shape",
     "@slat/form",
+    "@slat/join",
     "@slat/sentence",
-    "@slat/report"
+    "@slat/primitives"
   ],
   "files": [
     {
       "path": "src/index.ts",
-      "content": "export * from \"./core\"\nexport * from \"./fold\"\nexport * from \"./action\"\nexport * from \"./text\"\nexport * from \"./choice\"\nexport * from \"./number\"\nexport * from \"./stage\"\nexport * from \"./panels\"\nexport * from \"./table\"\nexport * from \"./date\"\nexport * from \"./show\"\nexport * from \"./chat\"\nexport * from \"./report\"\nexport * from \"./motion\"\nexport * from \"./icons\"\nexport * from \"./shape\"\nexport * from \"./form\"\nexport * from \"./join\"\nexport * from \"./sentence\"\n",
+      "content": "export * from \"./core\"\nexport * from \"./fold\"\nexport * from \"./action\"\nexport * from \"./text\"\nexport * from \"./choice\"\nexport * from \"./number\"\nexport * from \"./stage\"\nexport * from \"./panels\"\nexport * from \"./table\"\nexport * from \"./date\"\nexport * from \"./show\"\nexport * from \"./chat\"\nexport * from \"./report\"\nexport * from \"./motion\"\nexport * from \"./icons\"\nexport * from \"./shape\"\nexport * from \"./form\"\nexport * from \"./join\"\nexport * from \"./sentence\"\nexport * from \"./primitives\"\n",
       "type": "registry:component",
       "target": "components/slat/index.ts"
     }

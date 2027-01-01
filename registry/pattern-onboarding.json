@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pattern-onboarding",
+  "title": "Onboarding",
+  "type": "registry:component",
+  "registryDependencies": [
+    "@slat/primitives",
+    "@slat/number",
+    "@slat/text",
+    "@slat/choice",
+    "@slat/show",
+    "@slat/action"
+  ],
+  "files": [
+    {
+      "path": "components/slat/pattern-onboarding.tsx",
+      "target": "components/slat/pattern-onboarding.tsx",
+      "type": "registry:component",
+      "content": "\"use client\"\nimport { useState } from \"react\"\nimport { Stack, Inline } from \"./primitives\"\nimport { Progress } from \"./number\"\nimport { Field, Input } from \"./text\"\nimport { Switch } from \"./choice\"\nimport { Alert } from \"./show\"\nimport { Button } from \"./action\"\n\nexport function Onboarding() {\n  const [step, setStep] = useState(0)\n  const [name, setName] = useState(\"\")\n  const [proof, setProof] = useState(true)\n  return (\n    <Stack>\n      <Progress label=\"Setup\" value={step + 1} max={3} />\n      {step === 0 ? (\n        <Field label=\"Studio\">\n          <Input value={name} onChange={(e) => setName(e.target.value)} />\n        </Field>\n      ) : step === 1 ? (\n        <Switch\n          label=\"Proofs\"\n          checked={proof}\n          onCheckedChange={setProof}\n          off=\"Skip proofs\"\n          on=\"Email proofs\"\n        />\n      ) : (\n        <Alert title={name}>{proof ? \"Email proofs\" : \"Skip proofs\"}</Alert>\n      )}\n      <Inline>\n        {step > 0 && <Button onClick={() => setStep(step - 1)}>Back</Button>}\n        {step < 2 && (\n          <Button disabled={!name.trim()} onClick={() => setStep(step + 1)}>\n            Continue\n          </Button>\n        )}\n      </Inline>\n    </Stack>\n  )\n}"
+    }
+  ]
+}

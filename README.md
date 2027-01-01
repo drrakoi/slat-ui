@@ -7,6 +7,17 @@ A React component library with two laws.
 
 React 19, TypeScript, no other runtime dependencies. You own the source.
 
+## Explore the system
+
+Run `npm run demo` and open `dist-demo/index.html`. The demo runs from disk and supports direct hash links.
+
+- **Library** at `#components` searches by name and intent. Try “choose one”, “autocomplete” or “confirm a dangerous action”. Press Cmd/Ctrl+K to focus search, Enter to open the first result or Escape to clear.
+- **Inspector** at `#components/select` shows a live example, editable example props, generated TypeScript declarations, keyboard guidance and related components. Anatomy measures the preview DOM and shows tokens with matching values. Matching values alone cannot identify the originating CSS rule.
+- **Foundations** at `#foundations` shows resolved root tokens. Use the toolbar to change theme, finish, accent and density.
+- **Primitives** at `#primitives` demonstrates layout, selection, disclosure, accessible text and motion.
+- **Patterns** at `#patterns` includes 18 working compositions. Each detail page has an install command and source. Account, inventory and streaming examples use sample data. Autosave writes to local storage.
+- **Playground** at `#playground` exports scoped preview settings as CSS for your project. `#playground/motion` runs the spring and outline engines with adjustable parameters and respects reduced motion.
+
 ## Install
 
 Host the `registry` folder on any static host. In your project's `components.json`:
@@ -29,6 +40,35 @@ import "@/components/slat/slat.css"
 
 Type is Onest (`npm i @fontsource-variable/onest`, then `import "@fontsource-variable/onest"`). Set your own with `--sl-font`.
 
+## Compose primitives
+
+Install `@slat/primitives` for Surface, Stack, Inline, Pressable, Collection, Cluster, Reveal and VisuallyHidden. For example, install a complete pattern with `npx shadcn add @slat/pattern-bulk-actions`.
+
+```tsx
+import { Surface, Stack, Cluster } from "@/components/slat/primitives"
+
+export function InkOptions() {
+  return (
+    <Surface padding="lg">
+      <Stack gap="md">
+        <strong>Print colors</strong>
+        <Cluster
+          label="Print colors"
+          selection="multiple"
+          name="inks"
+          defaultValue={["Cyan", "Gold"]}
+          options={["Cyan", "Gold", "Black"].map(label => ({ label, value: label }))}
+        />
+      </Stack>
+    </Surface>
+  )
+}
+```
+
+Collection and Cluster render native radios by default. Multiple selection uses checkboxes and an array of values. Supply unique option values. Use `value` and `onValueChange` to control selection. Keep interactive controls outside option labels.
+
+Spacing uses `none`, `xs`, `sm`, `md`, `lg` and `xl`. Customize the scale with `--sl-space-1` through `--sl-space-4` and `--sl-space-6`. Optional semantic overrides include `--sl-surface-default`, `--sl-text-primary` and `--sl-surface-selected`. Buttons accept `--sl-button-height`, `--sl-button-radius` and `--sl-press-depth` (vertical scale). Existing tokens remain the defaults.
+
 ## Look and motion
 
 - **The body.** `Fuse` draws one outline behind every child marked `data-fuse="true"`. Neighbors grow a neck and join. Put it first in any positioned parent and change `at` when the marks change. With `one`, a single body travels between children. `rows` joins only along a row, and `runs` makes one sliding band per row, for ranges.
@@ -49,7 +89,7 @@ Type is Onest (`npm i @fontsource-variable/onest`, then `import "@fontsource-var
 ```tsx
 <Form label="New order" submit="Place order" onSubmit={save}>
   <FormField name="mail" label="Email" value={mail} check={(v) => (v.includes("@") ? undefined : "Add an @")}>
-    <Input value={mail} onChange={...} />
+    <Input value={mail} onChange={e => setMail(e.target.value)} />
   </FormField>
   <FormField group name="extras" label="Finishing" optional value={extras}>
     <MultiSelect label="Finishing" options={options} value={extras} onValueChange={setExtras} />
@@ -71,10 +111,10 @@ For short requests, a form can be a sentence:
 
 ```tsx
 <div className="app">
-  <Sidebar ... />
+  <Sidebar label="Main" groups={groups} />
   <Stage title="Orders">      {/* one per main area */}
     <OrdersPage />
-    <Dialog open={open} onOpenChange={setOpen} title="New order">...</Dialog>
+    <Dialog open={open} onOpenChange={setOpen} title="New order"><OrderForm /></Dialog>
   </Stage>
   <Toaster position="bottom-right" duration={4500} />
 </div>
@@ -184,4 +224,8 @@ APIs are shorter than shadcn's and are not drop-in replacements.
 
 ## Work on it
 
-`npm i`, then `npm run check` (types), `npm run demo` (builds `dist-demo`), `npm run registry`.
+Run `npm i`, then `npm run check` for types. Edit source styles in `src/styles/`. Both `npm run demo` and `npm run registry` regenerate the standalone `src/slat.css`. Use `npm run styles` for CSS alone.
+
+Component metadata lives in `scripts/map.json`. Add a matching gallery sample and a self-contained exported function in `demo/examples.tsx`. Use simple string, number or boolean parameter defaults for inspector controls. An optional function with the suffix `Controlled` enables the state toggle. Pattern functions in `demo/patterns.tsx` are also registry entries. The snippet builder resolves `S.Component` references to individual module imports.
+
+Run `npm run registry`, `npm run demo` and `npm test` before shipping. Tests check generated CSS and registry files, compile the standalone examples and verify discovery and accessible markup.

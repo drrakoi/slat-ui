@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pattern-address",
+  "title": "Address",
+  "type": "registry:component",
+  "registryDependencies": [
+    "@slat/primitives",
+    "@slat/form",
+    "@slat/text"
+  ],
+  "files": [
+    {
+      "path": "components/slat/pattern-address.tsx",
+      "target": "components/slat/pattern-address.tsx",
+      "type": "registry:component",
+      "content": "\"use client\"\nimport { useState } from \"react\"\nimport { Stack } from \"./primitives\"\nimport { Form, FormField } from \"./form\"\nimport { Input } from \"./text\"\n\nexport function Address() {\n  const [address, setAddress] = useState({ street: \"\", city: \"\", postal: \"\" })\n  const [saved, setSaved] = useState(\"\")\n  return (\n    <Stack>\n      <Form\n        label=\"Shipping address\"\n        submit=\"Preview label\"\n        onSubmit={() => setSaved(Object.values(address).join(\", \"))}\n      >\n        {([\"street\", \"city\", \"postal\"] as const).map((key, i) => (\n          <FormField\n            key={key}\n            name={key}\n            label={[\"Street\", \"City\", \"Postal code\"][i]!}\n            value={address[key]}\n          >\n            <Input\n              autoComplete={[\"address-line1\", \"address-level2\", \"postal-code\"][i]}\n              value={address[key]}\n              onChange={(e) => setAddress({ ...address, [key]: e.target.value })}\n            />\n          </FormField>\n        ))}\n      </Form>\n      <output>{saved}</output>\n    </Stack>\n  )\n}"
+    }
+  ]
+}

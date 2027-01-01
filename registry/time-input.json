@@ -1,0 +1,11 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "time-input",
+  "type": "registry:component",
+  "title": "Time Input",
+  "description": "Type a time or choose hours and minutes.",
+  "registryDependencies": [
+    "@slat/date"
+  ],
+  "files": []
+}

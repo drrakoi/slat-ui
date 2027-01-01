@@ -1,0 +1,237 @@
+.sections,
+.suggestions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.sections {
+  max-width: 1400px;
+  margin: auto;
+  padding: 8px var(--gut) 12px;
+  border-bottom: 1px solid var(--sl-hair);
+  margin-bottom: 10px;
+}
+.sections a,
+.chip,
+.suggestions button,
+.recipes a,
+.tile h3 a,
+.crumb {
+  text-decoration: none;
+  color: inherit;
+}
+.sections a,
+.chip,
+.suggestions button {
+  font-size: 14px;
+  font-weight: 550;
+  border-radius: 30px;
+  padding: 9px 15px;
+  white-space: nowrap;
+  color: var(--sl-mute);
+}
+.chip,
+.suggestions button {
+  background: var(--sl-sheet);
+}
+.suggestions {
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+.sections [aria-current],
+.chip[aria-current],
+.sections a:hover,
+.chip:hover,
+.suggestions button:hover {
+  background: var(--sl-body);
+  color: var(--sl-act-ink);
+}
+.tile h3 a span,
+.crumb,
+.handbook a:not(.chip):hover,
+.tile h3 a:hover {
+  color: var(--sl-act-ink);
+}
+.handbook {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1fr);
+  padding-bottom: 80px;
+}
+.handbook h2 {
+  font-size: 23px;
+  letter-spacing: -0.025em;
+}
+.handbook h3 {
+  font-size: 17px;
+  font-weight: 640;
+}
+.handbook > p.soft {
+  margin-top: -10px;
+  font-size: 16px;
+  max-width: 62ch;
+}
+.handbook > .sl-strip-set {
+  justify-self: start;
+  max-width: 100%;
+}
+.handbook .sl-code,
+.usage .sl-code {
+  min-width: 0;
+  max-width: 100%;
+}
+.usage {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.bench {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(245px, 28%);
+  background: var(--sl-sheet);
+  border-radius: var(--sl-r-card);
+  padding: 8px;
+  gap: 6px;
+}
+.stage-preview {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.bench .demo {
+  min-height: 320px;
+}
+.demo > .specimen {
+  width: 100%;
+  max-width: 480px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.specimen > .sl-strip-set,
+.specimen > .sl-btn:only-child {
+  margin-inline: auto;
+}
+.specimen > .sl-strip-set:not([data-fill="true"]) {
+  display: flex;
+  width: fit-content;
+}
+.specimen > .sl-btn:only-child {
+  display: flex;
+}
+.knobs {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+  padding: 12px 16px 20px;
+  min-width: 0;
+}
+.knobs > .sl-inline {
+  justify-content: space-between;
+}
+.knobs > .sl-switch {
+  align-self: flex-start;
+}
+.measure {
+  overflow: auto;
+  max-height: 185px;
+  font:
+    12px/1.9 ui-monospace,
+    monospace;
+  padding: 12px;
+  white-space: nowrap;
+}
+.dissect .specimen :is([class^="sl-"], [data-fuse]) {
+  outline: 1px solid var(--sl-hair);
+  outline-offset: -1px;
+}
+.dissect .specimen :is(button, input, a, [tabindex], label:has(input)) {
+  outline: 1px dashed var(--sl-act);
+  outline-offset: 2px;
+}
+.dissect .specimen :focus-visible,
+.dissect .specimen label:has(:focus-visible) {
+  outline: 3px solid var(--sl-act);
+}
+.tuner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  font-size: 14px;
+  font-weight: 550;
+  gap: 4px;
+}
+.tuner input {
+  grid-column: 1/-1;
+  width: 100%;
+  accent-color: var(--sl-act);
+  cursor: pointer;
+}
+.tuner output {
+  color: var(--sl-mute);
+  font-variant-numeric: tabular-nums;
+}
+.recipes,
+.swatches {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+}
+section > .recipes {
+  margin-top: 14px;
+}
+.recipes article {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 12px;
+  padding: 8px;
+  background: var(--sl-sheet);
+  border-radius: var(--sl-r-card);
+}
+.recipes article h3 {
+  padding: 10px 12px 0;
+}
+.swatches {
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  font-size: 12px;
+}
+.swatches > div > div {
+  height: 92px;
+  border-radius: var(--sl-r-field);
+  box-shadow: inset 0 0 0 1px var(--sl-hair);
+  margin-bottom: 6px;
+}
+@media (max-width: 760px) {
+  .bench {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bench .demo {
+    min-height: 215px;
+  }
+  .swatches {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .sections {
+    padding-block: 4px 10px;
+  }
+  .sections a {
+    padding: 8px 11px;
+  }
+  .handbook .demo {
+    padding: 16px 12px;
+  }
+  .knobs {
+    gap: 12px;
+  }
+}
+.reading {
+  position: sticky;
+  top: 0;
+  width: fit-content;
+  color: var(--sl-act-ink);
+  background: var(--sl-body);
+  padding: 2px 8px;
+  border-radius: 8px;
+}

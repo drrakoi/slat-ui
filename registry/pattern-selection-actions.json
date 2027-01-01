@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pattern-selection-actions",
+  "title": "SelectionActions",
+  "type": "registry:component",
+  "registryDependencies": [
+    "@slat/primitives",
+    "@slat/table",
+    "@slat/action"
+  ],
+  "files": [
+    {
+      "path": "components/slat/pattern-selection-actions.tsx",
+      "target": "components/slat/pattern-selection-actions.tsx",
+      "type": "registry:component",
+      "content": "\"use client\"\nimport { useState } from \"react\"\nimport { Stack, Reveal } from \"./primitives\"\nimport { DataTable } from \"./table\"\nimport { Button } from \"./action\"\n\nexport function SelectionActions() {\n  const [selected, setSelected] = useState<ReadonlySet<string>>(new Set())\n  const [summary, setSummary] = useState(\"\")\n  return (\n    <Stack>\n      <DataTable\n        label=\"Proofs\"\n        height={184}\n        minWidth={220}\n        selectable\n        selected={selected}\n        onSelectedChange={setSelected}\n        rows={[\"Cover\", \"Index\", \"Back\"]}\n        columns={[{ key: \"proof\", header: \"Proof\", cell: (v) => v }]}\n        rowKey={(v) => v}\n      />\n      <Reveal open={selected.size > 0}>\n        <Button onClick={() => setSummary(Array.from(selected).join(\", \"))}>\n          Preview {selected.size} proofs\n        </Button>\n      </Reveal>\n      <output>{summary}</output>\n    </Stack>\n  )\n}"
+    }
+  ]
+}

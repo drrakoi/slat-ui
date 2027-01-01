@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "primitives",
+  "type": "registry:component",
+  "title": "Slat primitives",
+  "dependencies": [],
+  "registryDependencies": [
+    "@slat/core",
+    "@slat/motion",
+    "@slat/fold"
+  ],
+  "files": [
+    {
+      "path": "src/primitives.tsx",
+      "content": "\"use client\"\nimport { useId, type ComponentProps, type ReactNode } from \"react\"\nimport { cx, useControlled } from \"./core\"\nimport { Fuse } from \"./motion\"\nimport { Fold } from \"./fold\"\n\ntype Space = \"none\" | \"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"\ntype BoxProps = ComponentProps<\"div\">\ntype Layout = BoxProps & { gap?: Space }\nexport function Surface({\n  padding = \"md\",\n  radius = \"md\",\n  raised,\n  className,\n  ...props\n}: BoxProps & {\n  padding?: Space\n  radius?: \"sm\" | \"md\" | \"lg\"\n  raised?: boolean\n}) {\n  return (\n    <div\n      {...props}\n      className={cx(\"sl-surface\", className)}\n      data-padding={padding}\n      data-radius={radius}\n      data-raised={raised}\n    />\n  )\n}\nexport function Stack({ gap = \"sm\", className, ...props }: Layout) {\n  return <div {...props} data-gap={gap} className={cx(\"sl-stack\", className)} />\n}\nexport function Inline({ gap = \"sm\", className, ...props }: Layout) {\n  return <div {...props} data-gap={gap} className={cx(\"sl-inline\", className)} />\n}\nexport function Pressable({ className, ...props }: ComponentProps<\"button\">) {\n  return <button type=\"button\" {...props} className={cx(\"sl-pressable\", className)} />\n}\nexport function VisuallyHidden({ className, ...props }: ComponentProps<\"span\">) {\n  return <span {...props} className={cx(\"sl-vh\", className)} />\n}\nexport const Reveal = Fold\n\ntype Selection<T> = { value?: T; defaultValue?: T; onValueChange?: (value: T) => void }\ntype CollectionProps = {\n  label: string\n  name?: string\n  disabled?: boolean\n  options: readonly { value: string; label: ReactNode; disabled?: boolean }[]\n  className?: string\n} & (({ selection?: \"single\" } & Selection<string>) | ({ selection: \"multiple\" } & Selection<string[]>))\n\n/** Native radios or checkboxes with custom option content. */\nexport function Collection(props: CollectionProps & { connected?: boolean }) {\n  const id = useId()\n  const many = props.selection === \"multiple\"\n  const [current, set] = useControlled<string | string[] | undefined>(\n    props.value,\n    props.defaultValue ?? (many ? [] : undefined),\n    (next) => {\n      if (props.selection === \"multiple\") {\n        if (Array.isArray(next)) props.onValueChange?.(next)\n      } else if (typeof next === \"string\") props.onValueChange?.(next)\n    },\n  )\n  const values = current === undefined ? [] : Array.isArray(current) ? current : [current]\n  return (\n    <fieldset\n      className={cx(\"sl-collection\", props.className)}\n      disabled={props.disabled}\n      aria-label={props.label}\n    >\n      {props.connected && (\n        <Fuse one={!many} at={JSON.stringify([current, props.options.map((o) => o.value)])} />\n      )}\n      {props.options.map(({ value, label, disabled }) => (\n        <label key={value} data-fuse={values.includes(value)}>\n          <input\n            className=\"sl-vh\"\n            type={many ? \"checkbox\" : \"radio\"}\n            name={props.name ?? id}\n            value={value}\n            disabled={disabled}\n            checked={values.includes(value)}\n            onChange={(e) =>\n              set(!many ? value : e.target.checked ? [...values, value] : values.filter((v) => v !== value))\n            }\n          />\n          {label}\n        </label>\n      ))}\n    </fieldset>\n  )\n}\nexport function Cluster(props: CollectionProps) {\n  return <Collection {...props} connected />\n}\n",
+      "type": "registry:component",
+      "target": "components/slat/primitives.tsx"
+    }
+  ]
+}

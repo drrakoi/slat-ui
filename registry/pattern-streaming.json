@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pattern-streaming",
+  "title": "Streaming",
+  "type": "registry:component",
+  "registryDependencies": [
+    "@slat/primitives",
+    "@slat/action",
+    "@slat/number"
+  ],
+  "files": [
+    {
+      "path": "components/slat/pattern-streaming.tsx",
+      "target": "components/slat/pattern-streaming.tsx",
+      "type": "registry:component",
+      "content": "\"use client\"\nimport { useState, useEffect } from \"react\"\nimport { Stack } from \"./primitives\"\nimport { Button } from \"./action\"\nimport { Progress } from \"./number\"\n\nexport function Streaming() {\n  const [count, setCount] = useState(0)\n  const words = \"Your proof is ready for review in the studio.\".split(\" \")\n  useEffect(() => {\n    if (!count || count >= words.length) return\n    const timer = setTimeout(() => setCount(count + 1), 180)\n    return () => clearTimeout(timer)\n  }, [count, words.length])\n  return (\n    <Stack>\n      <Button onClick={() => setCount(1)}>Stream sample</Button>\n      <Progress label=\"Response\" value={count} max={words.length} />\n      <output>{words.slice(0, count).join(\" \")}</output>\n    </Stack>\n  )\n}"
+    }
+  ]
+}
