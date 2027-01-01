@@ -6,7 +6,11 @@
       "Read(//private/tmp/claude-501/**)",
       "Bash(python3 -m http.server 4179 --bind 127.0.0.1)",
       "Bash(curl -sI http://127.0.0.1:4179/)",
-      "Bash(python3 -c \"import PIL;print\\(PIL.__version__\\)\")"
+      "Bash(python3 -c \"import PIL;print\\(PIL.__version__\\)\")",
+      "Bash(git check-ignore *)",
+      "mcp__claude-in-chrome__tabs_context_mcp",
+      "ClaudeInChromeDomain(127.0.0.1:4179)",
+      "Bash(npx prettier *)"
     ]
   }
 }

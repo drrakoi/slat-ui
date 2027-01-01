@@ -1,7 +1,8 @@
 "use client"
+
 import { useEffect, useId, useState, useSyncExternalStore } from "react"
-import { CheckIcon, CloseIcon, WarnIcon } from "./icons"
 import { Fold } from "./fold"
+import { CheckIcon, CloseIcon, WarnIcon } from "./icons"
 
 export type Report = { id: number; text: string; at: number; tone?: "warn"; undo?: () => void }
 let log: Report[] = []

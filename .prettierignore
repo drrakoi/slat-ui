@@ -1,0 +1,7 @@
+node_modules
+package-lock.json
+.claude
+# generated: npm run demo, npm run registry, npm run styles
+dist-demo
+registry
+src/slat.css

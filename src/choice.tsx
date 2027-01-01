@@ -1,4 +1,5 @@
 "use client"
+
 import {
   useDeferredValue,
   useEffect,
@@ -10,18 +11,18 @@ import {
   type PointerEvent,
   type ReactNode,
 } from "react"
-import { useControlled, cx, useIsoLayoutEffect } from "./core"
-import { Joined, rove } from "./join"
+import { cx, useControlled, useIsoLayoutEffect } from "./core"
 import {
   CheckIcon,
   CloseIcon,
-  DownIcon,
-  SearchIcon,
-  UpDownIcon,
-  StackIcon,
   CommandIcon,
+  DownIcon,
   ReturnIcon,
+  SearchIcon,
+  StackIcon,
+  UpDownIcon,
 } from "./icons"
+import { Joined, rove } from "./join"
 import { Fuse, useGlide } from "./motion"
 import { Box, useField } from "./text"
 
@@ -368,6 +369,7 @@ export function MultiCombobox({
               setQuery(e.target.value)
             }}
             onKeyDown={(e) => {
+              if (e.nativeEvent.isComposing) return
               if (e.key === "Escape" && open) {
                 e.stopPropagation()
                 close()
@@ -375,7 +377,7 @@ export function MultiCombobox({
               else if (!open && e.key === "ArrowDown") {
                 e.preventDefault()
                 setOpen(true)
-              } else if (open && !e.nativeEvent.isComposing && s.onKey(e.key)) e.preventDefault()
+              } else if (open && s.onKey(e.key)) e.preventDefault()
             }}
           />
         </span>
@@ -615,9 +617,11 @@ export function useSieve(
   )
   const render = (label: string, chosen?: string | string[]) =>
     found.length === 0 ? (
-      <p id={id} role="status" className="sl-none">
-        Nothing matches. Try fewer letters.
-      </p>
+      <div id={id} role="listbox" aria-label={label} aria-multiselectable={stay || undefined}>
+        <p role="option" aria-disabled="true" aria-selected="false" className="sl-none">
+          Nothing matches. Try fewer letters.
+        </p>
+      </div>
     ) : (
       <div
         ref={list}
@@ -680,7 +684,7 @@ export function useSieve(
     count,
     id,
     current: found[active],
-    activeId: active >= from && active < to ? `${id}-${active}` : undefined,
+    activeId: active >= from && active < to && !found[active]?.disabled ? `${id}-${active}` : undefined,
   }
 }
 /** The classic select: a field that shows the choice, with the list joined under it. For 4 to 15 options. */
@@ -859,13 +863,14 @@ export function Combobox({
             setQuery(e.target.value)
           }}
           onKeyDown={(e) => {
+            if (e.nativeEvent.isComposing) return
             if (e.key === "Escape" && open) {
               e.stopPropagation()
               close()
             } else if (!open && e.key === "ArrowDown") {
               e.preventDefault()
               setOpen(true)
-            } else if (open && !e.nativeEvent.isComposing && s.onKey(e.key)) e.preventDefault()
+            } else if (open && s.onKey(e.key)) e.preventDefault()
           }}
         />
       </Box>

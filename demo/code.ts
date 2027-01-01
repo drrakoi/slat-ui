@@ -1,4 +1,5 @@
 import { symbol } from "./catalog"
+
 declare const SLAT_DOCS: {
   examples: Record<string, string>
   api: Record<string, string>

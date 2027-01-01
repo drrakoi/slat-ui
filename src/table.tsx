@@ -1,4 +1,5 @@
 "use client"
+
 import {
   useEffect,
   useMemo,
@@ -8,8 +9,8 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from "react"
-import { cx, useControlled } from "./core"
 import { Checkbox } from "./choice"
+import { cx, useControlled } from "./core"
 import { ChevronIcon } from "./icons"
 
 export const Table = (p: ComponentProps<"table">) => (

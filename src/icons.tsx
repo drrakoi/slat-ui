@@ -1,4 +1,5 @@
 import type { ReactNode } from "react"
+
 const make = (d: ReactNode) =>
   function Icon({ size = 18, className }: { size?: number; className?: string }) {
     return (
@@ -145,4 +146,9 @@ export const InfoIcon = make(
     <path d="M12 11v5m0-9v.2" />
   </>,
 )
-export const ClockIcon=make(<><circle cx="12" cy="12" r="9"/><path d="M12 6.5V12l4 2.5"/></>)
+export const ClockIcon = make(
+  <>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M12 6.5V12l4 2.5" />
+  </>,
+)

@@ -1,4 +1,5 @@
 "use client"
+
 import { useEffect, useId, useRef, useState, type ComponentProps, type ReactNode } from "react"
 import { cx, useControlled } from "./core"
 import { CheckIcon, DownIcon, WarnIcon } from "./icons"
@@ -266,7 +267,8 @@ export function Confirm({
   )
 }
 export function AlertDialog({
-  description,label,
+  description,
+  label,
   icon,
   question = "Are you sure?",
   confirm = "Yes",
@@ -275,7 +277,7 @@ export function AlertDialog({
   disabled,
   onConfirm,
   onUndo,
-}: ComponentProps<typeof Confirm>&{description?:ReactNode}) {
+}: ComponentProps<typeof Confirm> & { description?: ReactNode }) {
   const modal = useRef<HTMLDialogElement>(null),
     title = useId()
   const [state, set] = useState<"ready" | "busy" | "failed" | "done">("ready")
@@ -330,7 +332,8 @@ export function AlertDialog({
         ref={modal}
         className="sl-alert-dialog"
         role="alertdialog"
-        aria-labelledby={title} aria-describedby={description?title+"-note":undefined}
+        aria-labelledby={title}
+        aria-describedby={description ? title + "-note" : undefined}
         onCancel={(e) => {
           e.stopPropagation()
           if (busy) e.preventDefault()
@@ -341,7 +344,12 @@ export function AlertDialog({
       >
         <div className="sl-decision">
           <span>{icon ?? <WarnIcon />}</span>
-          <div id={title}>{question}</div>{description&&<div id={title+"-note"} className="sl-decision-note">{description}</div>}
+          <div id={title}>{question}</div>
+          {description && (
+            <div id={title + "-note"} className="sl-decision-note">
+              {description}
+            </div>
+          )}
         </div>
         {state === "failed" && <p role="alert">Couldn’t complete this action. Try again.</p>}
         <div className="sl-decision-actions">

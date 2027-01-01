@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react"
+import { useEffect, useRef, useState } from "react"
 import * as S from "../src"
 
 const ranges = {
@@ -158,8 +158,9 @@ export function Playground({ motion }: { motion: boolean }) {
           {settings.map((k) => (
             <label className="tuner" key={k}>
               {ranges[k][0]}
-              <output>{v[k]}</output>
+              <span aria-hidden="true">{v[k]}</span>
               <input
+                aria-label={ranges[k][0]}
                 type="range"
                 min={ranges[k][1]}
                 max={ranges[k][2]}

@@ -1,10 +1,11 @@
 "use client"
+
 import { useId, useRef, useState, type ReactNode } from "react"
 import { reducedMotion, useControlled, useIsoLayoutEffect, useSpring, type SpringApi } from "./core"
-import { outline } from "./shape"
-import { Joined, rove } from "./join"
 import { BackIcon, ChevronIcon, DownIcon, FirstIcon, LastIcon } from "./icons"
+import { Joined, rove } from "./join"
 import { Fuse } from "./motion"
+import { outline } from "./shape"
 
 export type Tab = { value: string; label: string; content: ReactNode }
 /** The open tab and its panel are one shape, so it is always clear which tab you are in.

@@ -1,0 +1,110 @@
+@layer slat {
+  :root[data-style="paper"] {
+    --sl-ground: light-dark(#fafaf9, #191918);
+    --sl-sheet: light-dark(#fff, #232322);
+    --sl-raised: light-dark(#fff, #30302f);
+    --sl-pop: light-dark(#fff, #2c2c2b);
+    --sl-ink: light-dark(#191918, #f3f3f1);
+    --sl-mute: light-dark(#615f5b, #bdbcb8);
+    --sl-hair: light-dark(rgb(32 29 20/0.13), rgb(255 255 250/0.15));
+    --sl-fill: light-dark(rgb(46 41 21/0.055), rgb(255 255 246/0.08));
+    --sl-fill-2: light-dark(rgb(46 41 21/0.09), rgb(255 255 246/0.13));
+    --sl-r-field: 10px;
+    --sl-r-card: 16px;
+    --sl-r-panel: 20px;
+    --sl-button-radius: 8px;
+    --sl-press-depth: 0.97;
+    --sl-quick: 110ms;
+    --sl-mid: 280ms;
+  }
+  :root[data-style="paper"]:not([data-accent="ink"]) {
+    --sl-body: light-dark(
+      oklch(0.932 calc(0.037 * var(--sl-chroma)) var(--sl-hue)),
+      oklch(0.35 calc(0.078 * var(--sl-chroma)) var(--sl-hue))
+    );
+  }
+  :where([data-style="paper"]) .sl-btn {
+    font-weight: 580;
+    letter-spacing: -0.012em;
+  }
+  :where([data-style="paper"]) .sl-btn[data-tone="act"] {
+    box-shadow:
+      inset 0 0 0 1px rgb(0 0 0/0.08),
+      0 1px 2px rgb(0 0 0/0.08);
+  }
+  :where([data-style="paper"])
+    .sl-btn[data-tone="plain"]:not(.sl-icon, .sl-toggle, [data-state], [aria-expanded="true"]) {
+    box-shadow: inset 0 0 0 1px var(--sl-hair);
+    background: var(--sl-sheet);
+  }
+  :where([data-style="paper"]) :is(.sl-code, .sl-alert, .sl-bubble) {
+    border-radius: var(--sl-r-field);
+  }
+  :where([data-style="paper"]) .sl-badge {
+    border-radius: 5px;
+    font-weight: 540;
+  }
+  :where([data-style="paper"]) .sl-card > h3::before {
+    display: none;
+  }
+  :where([data-style="paper"]) .sl-card > h3 {
+    letter-spacing: -0.022em;
+  }
+  :where([data-style="paper"]) .sl-label {
+    font-weight: 580;
+  }
+  :where([data-style="paper"]) .sl-box:not([data-join], [data-bad], :focus-within) {
+    box-shadow: inset 0 0 0 1px var(--sl-hair);
+  }
+  :where([data-style="paper"]) .sl-box:focus-within:not([data-join], [data-bad]) {
+    box-shadow:
+      inset 0 0 0 1.5px var(--sl-act),
+      0 0 0 3px var(--sl-tint);
+  }
+  :where([data-style="paper"]) .sl-item-btn {
+    border-radius: 6px;
+  }
+  :where([data-style="paper"]) .sl-code {
+    box-shadow: inset 0 0 0 1px var(--sl-hair);
+  }
+  :where([data-style="paper"]) .sl-code > header {
+    border-bottom: 1px solid var(--sl-hair);
+    padding-block: 3px;
+  }
+  :where([data-style="paper"]) .sl-code pre {
+    padding-block: 14px;
+  }
+  :where([data-style="paper"]) :is(.sl-table, .sl-grid, .sl-trace, .sl-cal) {
+    font-variant-numeric: tabular-nums;
+  }
+  :where([data-style="paper"]) .sl-table th {
+    color: var(--sl-mute);
+    font-size: var(--sl-small);
+  }
+  :where([data-style="paper"]) .sl-table td {
+    border-inline-end: 1px solid var(--sl-hair);
+  }
+  :where([data-style="paper"]) .sl-table td:last-child {
+    border-inline-end: 0;
+  }
+  @media (prefers-contrast: more) {
+    :root[data-style="paper"] {
+      --sl-mute: var(--sl-ink);
+      --sl-hair: light-dark(#676768, #bdbdbd);
+    }
+  }
+  @media (forced-colors: active) {
+    .sl :where(button, [role="slider"], .sl-box) {
+      outline: 1px solid ButtonText;
+      outline-offset: -1px;
+    }
+    .sl :where([data-fuse="true"], [aria-pressed="true"]) {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+    .sl :where(:focus-visible, label:has(:focus-visible)) {
+      outline: 3px solid Highlight;
+      outline-offset: 2px;
+    }
+  }
+}

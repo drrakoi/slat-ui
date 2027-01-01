@@ -1,6 +1,7 @@
 // Builds registry/*.json in the shadcn registry format. Run: npm run registry
-import { readFileSync as read, writeFileSync as write, mkdirSync } from "node:fs"
+import { mkdirSync, readFileSync as read, writeFileSync as write } from "node:fs"
 import { examples, modules as files, slug } from "./examples.mjs"
+
 const map = JSON.parse(read("scripts/map.json", "utf8"))
 mkdirSync("registry", { recursive: true })
 const file = (n) => ({

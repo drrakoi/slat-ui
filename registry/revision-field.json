@@ -1,0 +1,11 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "revision-field",
+  "type": "registry:component",
+  "title": "Revision Field",
+  "description": "Edit a saved value with a visible checkpoint.",
+  "registryDependencies": [
+    "@slat/review"
+  ],
+  "files": []
+}

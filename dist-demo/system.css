@@ -168,7 +168,7 @@
   accent-color: var(--sl-act);
   cursor: pointer;
 }
-.tuner output {
+.tuner > span {
   color: var(--sl-mute);
   font-variant-numeric: tabular-nums;
 }
@@ -234,4 +234,328 @@ section > .recipes {
   background: var(--sl-body);
   padding: 2px 8px;
   border-radius: 8px;
+}
+
+/* The overview shares the same controls and color scheme as the library. */
+.site > .nav {
+  background: var(--sl-sheet);
+  border-bottom: 1px solid var(--sl-hair);
+  padding-block: 12px;
+}
+.site .logo {
+  color: var(--sl-ink);
+}
+.site .logo b {
+  font-size: 23px;
+  letter-spacing: -0.055em;
+}
+.nav .links a {
+  font-size: 14px;
+  letter-spacing: -0.01em;
+}
+.nav .look > .sl-btn {
+  background: transparent;
+  color: var(--sl-mute);
+}
+.nav .look > .sl-btn:hover {
+  background: var(--sl-fill);
+}
+.nav .swatch {
+  width: 16px;
+  height: 16px;
+}
+.site[data-view="home"] main {
+  background: var(--sl-sheet);
+}
+.hero-copy {
+  display: grid;
+  grid-template-columns: 1.16fr 1fr;
+  align-items: center;
+  gap: 28px;
+  padding-block: clamp(48px, 6vw, 90px) clamp(36px, 5vw, 72px);
+}
+.introduction h1 {
+  font-size: clamp(54px, 5.8vw, 79px);
+  line-height: 1.01;
+  letter-spacing: -0.047em;
+  font-weight: 750;
+  max-width: 13ch;
+  text-wrap: balance;
+}
+.hero-copy p {
+  font-size: clamp(17px, 1.55vw, 21px);
+  line-height: 1.45;
+  letter-spacing: -0.018em;
+  margin-top: 22px;
+  max-width: 42ch;
+  color: var(--sl-mute);
+}
+.studio-art {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  justify-self: end;
+}
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 26px;
+  flex-wrap: wrap;
+}
+.hero-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  text-decoration: none;
+  color: var(--sl-ink);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.25;
+  padding: 13px 19px;
+  border-radius: 9px;
+  box-shadow: inset 0 0 0 1px var(--sl-hair);
+}
+.hero-actions a:first-child {
+  background: var(--sl-act);
+  color: var(--sl-on-act);
+}
+.hero-actions a span {
+  font-size: 20px;
+  line-height: 1;
+}
+.hero-actions a:hover {
+  background-color: var(--sl-fill);
+}
+.hero-actions a:first-child:hover {
+  background-color: color-mix(in oklab, var(--sl-act), black 10%);
+}
+.demo-picker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.demo-picker a,
+.orders-link {
+  font-size: 14px;
+  font-weight: 550;
+  text-decoration: none;
+  color: var(--sl-mute);
+}
+.demo-picker a:hover,
+.orders-link:hover {
+  color: var(--sl-act-ink);
+  text-decoration: underline;
+}
+.demo-picker .sl-strip-set {
+  font-size: 14px;
+}
+.stagecard .order .sl-sentence {
+  font-size: clamp(22px, 2.58vw, 34px);
+}
+.stagecard {
+  padding: clamp(22px, 4.2vw, 52px);
+  border: 1px solid var(--sl-hair);
+  border-radius: var(--sl-r-card);
+  box-shadow:
+    0 12px 34px rgb(0 0 0/0.055),
+    0 3px 7px rgb(0 0 0/0.03);
+  background: var(--sl-sheet);
+}
+.stagecard > div:not(:first-child) {
+  max-width: 540px;
+  margin: auto;
+}
+.stagecard .order-end {
+  font-size: 14px;
+}
+.home .rules article,
+.home .card,
+.home .tablecard,
+.recipes article,
+.bench,
+.tile {
+  border: 1px solid var(--sl-hair);
+  border-radius: var(--sl-r-card);
+}
+.home .tintband {
+  background: var(--sl-ground);
+  border-block: 1px solid var(--sl-hair);
+}
+.home h2 {
+  letter-spacing: -0.043em;
+}
+.orders-link {
+  display: inline-block;
+  margin-top: 12px;
+}
+.site .sections {
+  padding-block: 10px;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+.site .sections a {
+  padding: 9px 2px;
+  border-radius: 0;
+}
+.site .sections a:hover {
+  background: transparent;
+  color: var(--sl-ink);
+}
+.site .sections [aria-current] {
+  color: var(--sl-ink);
+  background: transparent;
+  box-shadow: inset 0 -2px var(--sl-ink);
+}
+.railset button {
+  height: 36px;
+  font-size: 14px;
+}
+.rail {
+  max-height: calc(100dvh - 106px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding: 4px;
+}
+.railset button,
+.railset button:hover {
+  border-radius: 8px;
+}
+.tile header h3 a,
+.recipes h3 a {
+  letter-spacing: -0.025em;
+}
+.tile header h3 a:hover,
+.recipes h3 a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.tile header h3 a span {
+  color: var(--sl-mute);
+  font-weight: 450;
+  font-size: 14px;
+}
+.tile header p {
+  line-height: 1.5;
+}
+.tile > header .sl-btn {
+  border-radius: 6px;
+}
+.site .demo {
+  background: var(--sl-ground);
+  border-radius: calc(var(--sl-r-card) - 7px);
+}
+.site .demo.dissect {
+  background-image: radial-gradient(var(--sl-hair) 0.8px, transparent 1px);
+  background-size: 12px 12px;
+}
+.site .suggestions button,
+.site .chip {
+  border-radius: 7px;
+  box-shadow: inset 0 0 0 1px var(--sl-hair);
+  font-size: 13px;
+  padding: 8px 12px;
+}
+.handbook h1,
+.shelf h1 {
+  letter-spacing: -0.037em;
+}
+.handbook .sl-surface {
+  box-shadow: inset 0 0 0 1px var(--sl-hair);
+}
+.handbook .specimen .sl-surface:not([data-raised="true"]) {
+  box-shadow: none;
+}
+.knobs {
+  padding: 10px 18px 18px;
+  gap: 15px;
+}
+.knobs > .sl-inline {
+  border-bottom: 1px solid var(--sl-hair);
+  padding-bottom: 8px;
+}
+.knobs > .sl-switch {
+  font-size: 14px;
+}
+.stage-preview > .demo {
+  min-height: 280px;
+}
+@media (max-width: 960px) {
+  .rail {
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+  }
+  .hero-copy {
+    grid-template-columns: 1.24fr 1fr;
+    gap: 6px;
+  }
+  .hero-actions a {
+    font-size: 14px;
+    padding: 12px;
+  }
+  .demo-picker .sl-peb {
+    padding-inline: 12px;
+  }
+}
+@media (max-width: 760px) {
+  .hero-copy {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding-block: 38px 26px;
+  }
+  .studio-art {
+    width: 68%;
+    max-width: 300px;
+    justify-self: center;
+  }
+  .introduction h1 {
+    font-size: clamp(40px, 10.8vw, 64px);
+  }
+  .hero-copy p {
+    margin-top: 15px;
+    font-size: 17px;
+  }
+  .hero-actions {
+    margin-top: 20px;
+    gap: 10px;
+  }
+  .hero-actions a {
+    font-size: 14px;
+    gap: 5px;
+  }
+  .site .sections {
+    margin-bottom: 6px;
+    gap: 16px;
+  }
+  .demo-picker .sl-strip-set {
+    width: 100%;
+    gap: 6px;
+  }
+  .demo-picker .sl-peb {
+    flex: 1 1 45%;
+    padding-inline: 6px;
+    font-size: 13px;
+  }
+  .demo-picker a {
+    margin-inline-start: auto;
+  }
+  .order-end {
+    flex-wrap: wrap;
+  }
+  .stagecard .order .sl-sentence {
+    font-size: clamp(22px, 2.58vw, 34px);
+  }
+  .stagecard {
+    padding: 18px;
+  }
+  .site > .nav {
+    padding-block: 8px;
+  }
+  .nav .links a {
+    font-size: 13px;
+  }
 }

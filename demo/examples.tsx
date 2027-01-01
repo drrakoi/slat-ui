@@ -1,5 +1,5 @@
+import { useId, useRef, useState } from "react"
 import * as S from "../src"
-import { useState, useRef, useId } from "react"
 
 export function AccordionControlled({ multiple = false } = {}) {
   const [value, setValue] = useState(["a"])
@@ -1039,6 +1039,103 @@ export function Glide({ text = "Reverse" } = {}) {
         ))}
       </div>
       <S.Button onClick={() => setReverse(!reverse)}>{text}</S.Button>
+    </S.Stack>
+  )
+}
+
+export function ProofCompare({ disabled = false, position = 50 } = {}) {
+  const art = (color: string, ink: string) => (
+    <div
+      style={{
+        background: color,
+        color: ink,
+        padding: "8%",
+        fontSize: 32,
+        fontWeight: 800,
+        letterSpacing: "-.06em",
+        lineHeight: 1.1,
+      }}
+    >
+      Studio
+      <br />
+      Edition 03
+      <span style={{ display: "block", height: 28, background: ink, borderRadius: 50, marginTop: 16 }} />
+    </div>
+  )
+  return (
+    <S.ProofCompare
+      key={position}
+      label="Compare poster inks"
+      defaultValue={position}
+      beforeLabel="Graphite"
+      afterLabel="Cobalt"
+      before={art("#eeeae2", "#24231e")}
+      after={art("#244bea", "#fff")}
+      disabled={disabled}
+    />
+  )
+}
+export function RevisionField({ disabled = false, title = "Midnight in June" } = {}) {
+  return <S.RevisionField label="Edition title" key={title} initialValue={title} disabled={disabled} />
+}
+export function Allocation({ disabled = false, lockBooks = false } = {}) {
+  return (
+    <S.Allocation
+      key={String(lockBooks)}
+      label="Print run"
+      defaultValue={[
+        { id: "a", label: "Posters", amount: 50 },
+        { id: "b", label: "Cards", amount: 30 },
+        { id: "c", label: "Books", amount: 20, locked: lockBooks },
+      ]}
+      disabled={disabled}
+    />
+  )
+}
+export function Wipe({ position = 40 } = {}) {
+  return (
+    <S.Wipe
+      left={<div style={{ height: 96, background: "var(--sl-act)" }} />}
+      right={<div style={{ height: 96, background: "var(--sl-body)" }} />}
+      position={position}
+    />
+  )
+}
+export function Checkpoint({ label = "Title" } = {}) {
+  const draft = S.useCheckpoint("Untitled")
+  return (
+    <S.Stack>
+      <S.Input aria-label={label} value={draft.draft} onChange={(e) => draft.edit(e.target.value)} />
+      <S.Inline>
+        <S.Button disabled={!draft.dirty} onClick={draft.commit}>
+          Apply
+        </S.Button>
+        <S.Button disabled={!draft.dirty} onClick={draft.discard}>
+          Discard
+        </S.Button>
+        <S.Button disabled={!draft.canUndo} onClick={draft.undo}>
+          Undo
+        </S.Button>
+      </S.Inline>
+      <output>Saved · {draft.saved}</output>
+    </S.Stack>
+  )
+}
+export function Rebalance({ amount = 40 } = {}) {
+  const shares = S.rebalance(
+    [
+      { id: "a", label: "A", amount: 50 },
+      { id: "b", label: "B", amount: 30 },
+      { id: "c", label: "C", amount: 20 },
+    ],
+    "a",
+    amount,
+  )
+  return (
+    <S.Stack>
+      {shares.map((item) => (
+        <S.Progress key={item.id} label={item.label} value={item.amount} />
+      ))}
     </S.Stack>
   )
 }

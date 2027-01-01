@@ -1,0 +1,11 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "allocation",
+  "type": "registry:component",
+  "title": "Allocation",
+  "description": "Lock a share and redistribute the rest.",
+  "registryDependencies": [
+    "@slat/review"
+  ],
+  "files": []
+}

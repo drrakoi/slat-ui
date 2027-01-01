@@ -107,3 +107,147 @@
     }
   }
 }
+@layer slat {
+  .sl-proof,
+  .sl-wipe,
+  .sl-revision,
+  .sl-allocation {
+    width: 100%;
+    min-width: 0;
+  }
+  .sl-wipe {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    isolation: isolate;
+  }
+  .sl-wipe > div {
+    grid-area: 1/1;
+    min-width: 0;
+  }
+  .sl-wipe > div > :only-child {
+    height: 100%;
+  }
+  .sl-wipe img {
+    width: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .sl-proof-frame {
+    position: relative;
+    border-radius: var(--sl-r-field);
+    overflow: hidden;
+  }
+  .sl-proof-frame:has(:focus-visible) {
+    outline: 3px solid var(--sl-act);
+    outline-offset: 3px;
+  }
+  .sl-proof-frame input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: ew-resize;
+    touch-action: pan-y;
+  }
+  .sl-divider {
+    position: absolute;
+    inset-block: 0;
+    width: 2px;
+    background: #fff;
+    box-shadow: 0 0 4px #0004;
+    display: grid;
+    place-items: center;
+    transform: translateX(-50%);
+  }
+  .sl-divider b {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    white-space: nowrap;
+    border-radius: 50%;
+    width: 34px;
+    height: 34px;
+    background: white;
+    color: #222;
+    direction: ltr;
+    box-shadow: 0 1px 5px #0003;
+    font-size: 18px;
+  }
+  .sl-proof figcaption,
+  .sl-revision-foot {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--sl-mute);
+    font-size: var(--sl-small);
+    margin-top: 8px;
+    justify-content: space-between;
+    font-variant-numeric: tabular-nums;
+  }
+  .sl-proof figcaption bdi {
+    overflow-wrap: anywhere;
+  }
+  .sl-revision > label,
+  .sl-allocation legend {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .sl-revision-foot {
+    flex-wrap: wrap;
+    min-height: var(--sl-h);
+  }
+  .sl-revision-foot span {
+    margin-inline-end: auto;
+    overflow-wrap: anywhere;
+  }
+  .sl-allocation {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-inline-size: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  .sl-allocation-bar {
+    display: flex;
+    overflow: hidden;
+    border-radius: 6px;
+    height: 14px;
+    background: var(--sl-fill);
+    margin: 6px 0 14px;
+  }
+  .sl-allocation-bar span {
+    background: var(--sl-act);
+  }
+  .sl-allocation > div:not(.sl-allocation-bar),
+  .sl-allocation label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .sl-allocation label {
+    flex: 1;
+  }
+  .sl-allocation label span {
+    flex: 0 1 6em;
+    overflow-wrap: anywhere;
+  }
+  .sl-allocation input {
+    flex: 1;
+    min-width: 40px;
+    width: 100%;
+    accent-color: var(--sl-act);
+    min-height: 32px;
+    cursor: pointer;
+  }
+  .sl-allocation .sl-btn {
+    width: 5.5em;
+    padding: 0;
+    font-size: var(--sl-small);
+  }
+  .sl-allocation .sl-btn[aria-pressed="true"] {
+    background: var(--sl-body);
+  }
+}

@@ -1,10 +1,13 @@
-import { useState, useLayoutEffect, useRef, type ComponentType, type ReactNode } from "react"
+import { useLayoutEffect, useRef, useState, type ComponentType, type ReactNode } from "react"
 import * as S from "../src"
-import * as examples from "./examples"
-import { docs, defaults, snippet, type Values } from "./code"
 import { link, map, names, slug, symbol, type ComponentName } from "./catalog"
+import { defaults, docs, snippet, type Values } from "./code"
+import * as examples from "./examples"
 
 export const primitives = {
+  Wipe: "Reveal a percentage of one visual over another without changing their size.",
+  rebalance: "Move whole units between shares while preserving the total and locked values.",
+  useCheckpoint: "Stage a change, discard it or undo the last commit.",
   Surface: "Group content on a padded sheet with optional elevation.",
   Stack: "Arrange children vertically with a spacing token.",
   Inline: "Align children horizontally and wrap on narrow screens.",
@@ -21,6 +24,33 @@ export const primitives = {
 export type Primitive = keyof typeof primitives
 const primitiveLink = (p: string) => "#primitives/" + slug(p)
 const keys: Record<string, string> = {
+  "Proof Compare":
+    "Use arrow keys for fine changes and Home or End for a full version. Give each layer a descriptive label. The visual layers are inert.",
+  Allocation:
+    "Adjust shares with arrow keys. Use Space on a lock button to exclude that share. At least two unlocked shares are needed.",
+  "Revision Field":
+    "Press Enter to apply or Escape to discard. Undo restores the previous value. The status line reports changes.",
+  Wipe: "Only place decorative content in the inert layers. Provide equivalent text outside the overlay.",
+
+  "Table|Chart":
+    "Provide a short name for the data. Use table headers or a text summary so comparison does not depend on color or pointer position.",
+  "Sidebar|Breadcrumb|Pagination":
+    "Use descriptive destination names. Mark the current page and keep navigation in a predictable Tab order.",
+  "Native Select": "Preserve native keyboard and mobile picker behavior. Give the control a visible label.",
+  "Carousel|Scroll Area|Message Scroller":
+    "Name the scrollable region. Make sure keyboard users can reach content outside the initial viewport.",
+  "Sentence|Questionnaire":
+    "Give each choice a name that makes sense on its own. Use Tab to reach previous answers and Enter or Space to revise them.",
+  "Code Block|Attachment":
+    "Give actions a specific name, such as Copy or Remove, and announce the result without moving focus.",
+  "Message|Bubble|Marker|Trace":
+    "Keep the reading order chronological. Include a sender or step name in text. Tab to a disclosure and press Enter to expand it.",
+  "Badge|Item|Avatar|Card|Empty":
+    "Keep the name or state in text. Avoid repeating an avatar label when the person's name is already visible beside it.",
+  Tooltip:
+    "Keep the trigger reachable with Tab and the information available on focus. Escape should dismiss the note.",
+  "Aspect Ratio|Direction|Separator|Typography|Kbd":
+    "Use semantic child elements. Preserve the reading direction and check that content still fits at twice the text size.",
   "Select|Radio Group|Collection":
     "Tab into the radio group, then use arrow keys to move the selection. Give the group a name.",
   "Multi Select|Toggle Group|Checkbox|Switch|Cluster":
@@ -172,14 +202,21 @@ function Anatomy({ children, active }: { children: ReactNode; active: boolean })
     </>
   )
 }
+function sampleName(name: Primitive) {
+  if (name === "useMorph") return "Morph"
+  if (name === "useGlide") return "Glide"
+  if (name === "useCheckpoint") return "Checkpoint"
+  if (name === "rebalance") return "Rebalance"
+  return name
+}
 export function PrimitiveSample({ name }: { name: Primitive }) {
-  const Sample = examples[name === "useMorph" ? "Morph" : name === "useGlide" ? "Glide" : name]
+  const Sample = examples[sampleName(name)]
   return <Sample />
 }
 export function Inspector({ name }: { name: ComponentName | Primitive }) {
   const isComponent = Object.hasOwn(map, name)
   const entry = isComponent ? map[name as ComponentName] : undefined
-  const id = name === "useMorph" ? "Morph" : name === "useGlide" ? "Glide" : symbol(name)
+  const id = entry ? symbol(name) : sampleName(name as Primitive)
   const [controlled, setControlled] = useState(false)
   const key = id + (controlled ? "Controlled" : "")
   const Preview = examples[key as keyof typeof examples] as ComponentType<Values>

@@ -1,4 +1,5 @@
 "use client"
+
 import {
   createContext,
   use,
@@ -14,9 +15,9 @@ import {
   type ReactNode,
 } from "react"
 import { createPortal } from "react-dom"
+import { clamp, cx, useControlled, useIsoLayoutEffect, useSpring } from "./core"
 import { BackIcon, CloseIcon, SidebarIcon } from "./icons"
 import { Fuse } from "./motion"
-import { clamp, cx, useControlled, useIsoLayoutEffect, useSpring } from "./core"
 
 type Kind = "dialog" | "sheet" | "drawer"
 type Entry = { id: string; kind: Kind; title: string; close: () => void }
@@ -163,13 +164,13 @@ function Body({
     const sign = getComputedStyle(el).direction === "rtl" ? -1 : 1,
       away = `calc(${x * 100}% + ${x * 56}px)`,
       back = `calc(${x * -100}% - ${x * 56}px)`
-    if(kind==="dialog"){
- const p=clamp(1-x,0,1)
- veil.current?.style.setProperty("--p",String(p))
- el.style.opacity=String(p)
- el.style.transform=`translateX(${x*sign*18}%) scale(${1-.055*x})`
- return
- }
+    if (kind === "dialog") {
+      const p = clamp(1 - x, 0, 1)
+      veil.current?.style.setProperty("--p", String(p))
+      el.style.opacity = String(p)
+      el.style.transform = `translateX(${x * sign * 18}%) scale(${1 - 0.055 * x})`
+      return
+    }
     el.style.transform =
       Math.abs(x) < 0.0005
         ? "none"
@@ -222,69 +223,80 @@ function Body({
     if (x > 0.35 || v > 650) close()
     else s.to(0)
   }
-  return (<>
- {kind==="dialog"&&<div ref={veil} className="sl-veil" aria-hidden style={{zIndex:19+at.current*2}} onClick={open&&!covered?close:undefined}/>}
-    <section
-      ref={ref}
-      role="dialog"
-      aria-labelledby={id}
-      tabIndex={-1}
-      inert={covered || !open}
-      className="sl-panel"
-      data-kind={kind}
-      data-depth={kind === "dialog" ? at.current : undefined}
-      onKeyDown={key}
-      style={
-        {
-          "--at": kind === "dialog" ? at.current + 1 : 0,
-          zIndex: kind === "dialog" ? 20 + at.current * 2 : 10,
-          outline: 0,
-        } as React.CSSProperties
-      }
-    >
-      <header
-        onPointerDown={(e) => {
-          if (e.button !== 0 || !e.isPrimary || (e.target as HTMLElement).closest("button, a, input")) return
-          e.currentTarget.setPointerCapture(e.pointerId)
-          drag.current = { from: pos(e), t: e.timeStamp, last: pos(e), v: 0, on: false }
-        }}
-        onPointerMove={(e) => {
-          const d = drag.current
-          if (!d) return
-          const p = pos(e),
-            dt = Math.max(e.timeStamp - d.t, 1)
-          d.v = d.v * 0.5 + ((p - d.last) / dt) * 1000 * 0.5
-          d.last = p
-          d.t = e.timeStamp
-          if (!d.on && Math.abs(p - d.from) < 5) return
-          d.on = true
-          const m = (p - d.from) / size()
-          s.jump(m < 0 ? m * 0.12 : m)
-        }}
-        onPointerUp={end}
-        onPointerCancel={() => {
-          drag.current = null
-          s.to(0)
-        }}
+  return (
+    <>
+      {kind === "dialog" && (
+        <div
+          ref={veil}
+          className="sl-veil"
+          aria-hidden
+          style={{ zIndex: 19 + at.current * 2 }}
+          onClick={open && !covered ? close : undefined}
+        />
+      )}
+      <section
+        ref={ref}
+        role="dialog"
+        aria-labelledby={id}
+        tabIndex={-1}
+        inert={covered || !open}
+        className="sl-panel"
+        data-kind={kind}
+        data-depth={kind === "dialog" ? at.current : undefined}
+        onKeyDown={key}
+        style={
+          {
+            "--at": kind === "dialog" ? at.current + 1 : 0,
+            zIndex: kind === "dialog" ? 20 + at.current * 2 : 10,
+            outline: 0,
+          } as React.CSSProperties
+        }
       >
-        {kind!=="dialog"&&<i className="sl-grab" aria-hidden />}
-        <button
-          type="button"
-          className="sl-btn sl-icon sl-back"
-          data-tone="quiet"
-          aria-label="Back"
-          onClick={close}
+        <header
+          onPointerDown={(e) => {
+            if (e.button !== 0 || !e.isPrimary || (e.target as HTMLElement).closest("button, a, input"))
+              return
+            e.currentTarget.setPointerCapture(e.pointerId)
+            drag.current = { from: pos(e), t: e.timeStamp, last: pos(e), v: 0, on: false }
+          }}
+          onPointerMove={(e) => {
+            const d = drag.current
+            if (!d) return
+            const p = pos(e),
+              dt = Math.max(e.timeStamp - d.t, 1)
+            d.v = d.v * 0.5 + ((p - d.last) / dt) * 1000 * 0.5
+            d.last = p
+            d.t = e.timeStamp
+            if (!d.on && Math.abs(p - d.from) < 5) return
+            d.on = true
+            const m = (p - d.from) / size()
+            s.jump(m < 0 ? m * 0.12 : m)
+          }}
+          onPointerUp={end}
+          onPointerCancel={() => {
+            drag.current = null
+            s.to(0)
+          }}
         >
-          <BackIcon />
-        </button>
-        <h2 id={id}>{title}</h2>
-        {actions}
-        <button type="button" className="sl-btn sl-icon sl-close" aria-label="Close" onClick={close}>
-          <CloseIcon size={16} />
-        </button>
-      </header>
-      <div className="sl-panel-body">{children}</div>
-    </section></>
+          {kind !== "dialog" && <i className="sl-grab" aria-hidden />}
+          <button
+            type="button"
+            className="sl-btn sl-icon sl-back"
+            data-tone="quiet"
+            aria-label="Back"
+            onClick={close}
+          >
+            <BackIcon />
+          </button>
+          <h2 id={id}>{title}</h2>
+          {actions}
+          <button type="button" className="sl-btn sl-icon sl-close" aria-label="Close" onClick={close}>
+            <CloseIcon size={16} />
+          </button>
+        </header>
+        <div className="sl-panel-body">{children}</div>
+      </section>
+    </>
   )
 }
 export const Dialog = (p: PanelProps) => <Panel {...p} kind="dialog" />

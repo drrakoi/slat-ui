@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync } from "node:fs"
-const css = ["foundation", "controls", "navigation", "content", "primitives"]
+
+const css = ["foundation", "controls", "navigation", "content", "primitives", "paper"]
   .map((name) => readFileSync(`src/styles/${name}.css`, "utf8"))
   .join("\n")
 if (process.argv.includes("--check")) {

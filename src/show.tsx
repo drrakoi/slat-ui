@@ -1,7 +1,8 @@
 "use client"
+
 import { createContext, use, useEffect, useRef, useState, type ComponentProps, type ReactNode } from "react"
-import { CheckIcon, CopyIcon, WarnIcon, InfoIcon } from "./icons"
 import { cx, useIsoLayoutEffect, useSpring } from "./core"
+import { CheckIcon, CopyIcon, InfoIcon, WarnIcon } from "./icons"
 
 type Tone = "plain" | "act" | "good" | "note" | "warn"
 export const Alert = ({

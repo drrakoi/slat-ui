@@ -1,9 +1,9 @@
 import { useEffect, useState, type ReactNode } from "react"
 import * as S from "../src"
-import { names, slug, link, symbol } from "./catalog"
-import { Inspector, PrimitiveSample, primitives, type Primitive } from "./inspector"
-import * as patterns from "./patterns"
+import { link, names, slug, symbol } from "./catalog"
 import { docs } from "./code"
+import { Inspector, primitives, PrimitiveSample, type Primitive } from "./inspector"
+import * as patterns from "./patterns"
 import { Playground } from "./studio"
 
 export const Sections = {

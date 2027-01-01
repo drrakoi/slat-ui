@@ -1,4 +1,5 @@
 import map from "../scripts/map.json"
+
 export { map }
 export type ComponentName = keyof typeof map
 export const names = Object.keys(map) as ComponentName[]

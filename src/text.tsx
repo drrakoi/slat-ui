@@ -1,6 +1,8 @@
 "use client"
+
 import {
   createContext,
+  isValidElement,
   use,
   useId,
   useRef,
@@ -27,17 +29,19 @@ export function Field({
   children: ReactNode
   className?: string
 }) {
-  const id = useId()
+  const fallback = useId()
+  const note = fallback + "n"
+  const id = isValidElement<{ id?: string }>(children) ? (children.props.id ?? fallback) : fallback
   return (
     <div className={cx("sl-field", className)}>
       <label className="sl-label" htmlFor={id}>
         {label}
       </label>
-      <FieldCtx value={{ id, note: error || hint ? id + "n" : undefined, bad: !!error }}>{children}</FieldCtx>
+      <FieldCtx value={{ id, note: error || hint ? note : undefined, bad: !!error }}>{children}</FieldCtx>
       {(error || hint) && (
         <div
           key={error ? "e" : "h"}
-          id={id + "n"}
+          id={note}
           role={error ? "alert" : undefined}
           className={error ? "sl-err" : "sl-hint"}
         >
@@ -54,7 +58,7 @@ export function useField<P extends { id?: string; "aria-describedby"?: string; "
   return {
     ...p,
     id: p.id ?? f?.id,
-    "aria-describedby": p["aria-describedby"] ?? f?.note,
+    "aria-describedby": [p["aria-describedby"], f?.note].filter(Boolean).join(" ") || undefined,
     "aria-invalid": (p["aria-invalid"] ?? (f?.bad || undefined)) as boolean | undefined,
   }
 }

@@ -9,8 +9,9 @@ import {
   type ReactNode,
 } from "react"
 import * as S from "../src"
-import { map, names, link, sets, normalize, search, type ComponentName } from "./catalog"
+import { link, map, names, normalize, search, sets, type ComponentName } from "./catalog"
 import { Usage } from "./inspector"
+
 const { Button } = S
 const full = new Set(["Form", "Sentence"]),
   hug = new Set([

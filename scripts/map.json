@@ -4,9 +4,7 @@
     "description": "One of a few, all in view. Slide across it.",
     "category": "Choose",
     "keywords": "segmented control choose one of three options single choice switch between visible choices",
-    "primitives": [
-      "Fuse"
-    ],
+    "primitives": ["Fuse"],
     "usage": "Use two to six short, visible choices. Switch to Picker when labels take too much space."
   },
   "Picker": {
@@ -14,9 +12,7 @@
     "description": "The classic select. The list stays joined to its field.",
     "category": "Choose",
     "keywords": "dropdown list choose one option collapsed select",
-    "primitives": [
-      "Joined"
-    ],
+    "primitives": ["Joined"],
     "usage": "Keep a single selection compact. Use Combobox when people need to filter the list."
   },
   "Multi Select": {
@@ -24,9 +20,7 @@
     "description": "Any of a few. Press and sweep for several.",
     "category": "Choose",
     "keywords": "choose several options checkbox pills",
-    "primitives": [
-      "Fuse"
-    ],
+    "primitives": ["Fuse"],
     "usage": "Show a few independent choices together. Use Multi Combobox for long lists."
   },
   "Combobox": {
@@ -34,9 +28,7 @@
     "description": "Type to narrow 10,000 names.",
     "category": "Choose",
     "keywords": "autocomplete typeahead search thousands of customers searchable dropdown",
-    "primitives": [
-      "Joined"
-    ],
+    "primitives": ["Joined"],
     "usage": "Let someone find one item by typing a name or identifier."
   },
   "Multi Combobox": {
@@ -44,10 +36,7 @@
     "description": "Pick many from thousands, kept as tags.",
     "category": "Choose",
     "keywords": "autocomplete multiselect tags chips search many customers",
-    "primitives": [
-      "Joined",
-      "useGlide"
-    ],
+    "primitives": ["Joined", "useGlide"],
     "usage": "Use a searchable list when people need to collect several items and review their tags."
   },
   "Checkbox": {
@@ -63,9 +52,7 @@
     "description": "One of several, with explanations.",
     "category": "Choose",
     "keywords": "choose one of three options radio buttons single choice with explanations",
-    "primitives": [
-      "Fuse"
-    ],
+    "primitives": ["Fuse"],
     "usage": "Show mutually exclusive choices with a hint explaining each trade-off."
   },
   "Switch": {
@@ -89,9 +76,7 @@
     "description": "Several can be on.",
     "category": "Choose",
     "keywords": "segmented buttons multiple",
-    "primitives": [
-      "Fuse"
-    ],
+    "primitives": ["Fuse"],
     "usage": "Group independent toolbar states, such as bold and italic."
   },
   "Native Select": {
@@ -107,10 +92,7 @@
     "description": "Answers take color and join. Mistakes stand apart.",
     "category": "Fill in",
     "keywords": "validation submit errors",
-    "primitives": [
-      "Fuse",
-      "Reveal"
-    ],
+    "primitives": ["Fuse", "Reveal"],
     "usage": "Guide people through several validated answers with a shared submit action."
   },
   "Sentence": {
@@ -118,10 +100,7 @@
     "description": "A form you read. Color runs through the words as you answer.",
     "category": "Fill in",
     "keywords": "collect information conversationally inline natural language form",
-    "primitives": [
-      "Fuse",
-      "Joined"
-    ],
+    "primitives": ["Fuse", "Joined"],
     "usage": "Collect a few values in the context of a readable request."
   },
   "Field": {
@@ -193,10 +172,7 @@
     "description": "Type a date, or open the calendar.",
     "category": "Fill in",
     "keywords": "calendar date input",
-    "primitives": [
-      "Fuse",
-      "Joined"
-    ],
+    "primitives": ["Fuse", "Joined"],
     "usage": "Offer typed date entry alongside a calendar."
   },
   "Time Input": {
@@ -204,9 +180,7 @@
     "description": "Type a time or choose hours and minutes.",
     "category": "Fill in",
     "keywords": "clock hours minutes",
-    "primitives": [
-      "Joined"
-    ],
+    "primitives": ["Joined"],
     "usage": "Capture a local time with optional business-hour limits."
   },
   "Date Range": {
@@ -214,10 +188,7 @@
     "description": "Two presses, and the days join.",
     "category": "Fill in",
     "keywords": "period interval days",
-    "primitives": [
-      "Fuse",
-      "Joined"
-    ],
+    "primitives": ["Fuse", "Joined"],
     "usage": "Choose two endpoints for a trip, project or reporting period."
   },
   "Calendar": {
@@ -225,9 +196,7 @@
     "description": "Jump by month or year, then choose a day.",
     "category": "Fill in",
     "keywords": "",
-    "primitives": [
-      "Fuse"
-    ],
+    "primitives": ["Fuse"],
     "usage": "Keep dates visible while planning around nearby days."
   },
   "Button": {
@@ -235,9 +204,7 @@
     "description": "Runs async work and says how it went.",
     "category": "Act",
     "keywords": "",
-    "primitives": [
-      "useMorph"
-    ],
+    "primitives": ["useMorph"],
     "usage": "Run a direct action and report progress or failure on the trigger."
   },
   "Button Group": {
@@ -253,9 +220,7 @@
     "description": "A menu that grows out of its button.",
     "category": "Act",
     "keywords": "actions menu dropdown",
-    "primitives": [
-      "Joined"
-    ],
+    "primitives": ["Joined"],
     "usage": "Hide secondary actions behind a single named trigger."
   },
   "Menubar": {
@@ -263,9 +228,7 @@
     "description": "A row of menus.",
     "category": "Act",
     "keywords": "",
-    "primitives": [
-      "Joined"
-    ],
+    "primitives": ["Joined"],
     "usage": "Organize several groups of desktop commands in a horizontal bar."
   },
   "Context Menu": {
@@ -281,9 +244,7 @@
     "description": "Confirm a decision with a safe default and optional undo.",
     "category": "Act",
     "keywords": "confirm a dangerous action remove delete warning modal",
-    "primitives": [
-      "useMorph"
-    ],
+    "primitives": ["useMorph"],
     "usage": "Ask before a destructive action and provide undo when possible."
   },
   "Command": {
@@ -299,9 +260,7 @@
     "description": "More about something, joined to its words.",
     "category": "Open",
     "keywords": "edit without leaving the page contextual popup",
-    "primitives": [
-      "Joined"
-    ],
+    "primitives": ["Joined"],
     "usage": "Show a short contextual explanation or small editor next to its trigger."
   },
   "Tooltip": {
@@ -309,9 +268,7 @@
     "description": "A short note on hover, focus or touch.",
     "category": "Open",
     "keywords": "hint help hover",
-    "primitives": [
-      "Joined"
-    ],
+    "primitives": ["Joined"],
     "usage": "Explain a compact control without hiding essential instructions."
   },
   "Hover Card": {
@@ -319,9 +276,7 @@
     "description": "A card about a person or thing. Press to open.",
     "category": "Open",
     "keywords": "",
-    "primitives": [
-      "Joined"
-    ],
+    "primitives": ["Joined"],
     "usage": "Reveal a short profile or preview without navigating away."
   },
   "Accordion": {
@@ -329,9 +284,7 @@
     "description": "Sections that open in place.",
     "category": "Open",
     "keywords": "faq expand collapse sections",
-    "primitives": [
-      "Reveal"
-    ],
+    "primitives": ["Reveal"],
     "usage": "Group several expandable answers under scannable headings."
   },
   "Collapsible": {
@@ -339,9 +292,7 @@
     "description": "One section that opens in place.",
     "category": "Open",
     "keywords": "",
-    "primitives": [
-      "Reveal"
-    ],
+    "primitives": ["Reveal"],
     "usage": "Keep optional details out of the initial reading path."
   },
   "Dialog": {
@@ -381,10 +332,7 @@
     "description": "Links for a site, with groups.",
     "category": "Move around",
     "keywords": "",
-    "primitives": [
-      "Fuse",
-      "Joined"
-    ],
+    "primitives": ["Fuse", "Joined"],
     "usage": "Group destinations in a site header."
   },
   "Breadcrumb": {
@@ -408,9 +356,7 @@
     "description": "Folds to icons.",
     "category": "Move around",
     "keywords": "navigation rail",
-    "primitives": [
-      "Fuse"
-    ],
+    "primitives": ["Fuse"],
     "usage": "Keep application destinations available beside the current workspace."
   },
   "Carousel": {
@@ -466,9 +412,7 @@
     "description": "What ran, when and for how long.",
     "category": "See data",
     "keywords": "ai tool calls timeline",
-    "primitives": [
-      "Reveal"
-    ],
+    "primitives": ["Reveal"],
     "usage": "Explain the duration and order of steps in a job or tool call."
   },
   "Progress": {
@@ -646,5 +590,29 @@
     "keywords": "rtl language",
     "primitives": [],
     "usage": "Set text flow for localized content in a subtree."
+  },
+  "Proof Compare": {
+    "module": "review",
+    "description": "Slide across two versions of the same work.",
+    "category": "Review",
+    "keywords": "wipe image overlay compare before after designs revisions proof",
+    "primitives": ["Wipe"],
+    "usage": "Compare two aligned visual layers. Drag the divider or use the arrow keys. Describe both versions in their captions."
+  },
+  "Revision Field": {
+    "module": "review",
+    "description": "Edit a saved value with a visible checkpoint.",
+    "category": "Review",
+    "keywords": "draft edit undo revert apply discard inline revision",
+    "primitives": ["useCheckpoint"],
+    "usage": "Review a proposed change alongside its previous value. Apply to establish a checkpoint or discard the draft."
+  },
+  "Allocation": {
+    "module": "review",
+    "description": "Lock a share and redistribute the rest.",
+    "category": "Review",
+    "keywords": "budget split rebalance fixed total distribute resources quantities",
+    "primitives": ["rebalance"],
+    "usage": "Divide a fixed number of units among several recipients. Lock the quantities that must stay unchanged."
   }
 }

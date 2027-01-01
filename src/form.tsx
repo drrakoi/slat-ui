@@ -1,4 +1,5 @@
 "use client"
+
 import {
   createContext,
   use,
@@ -11,8 +12,8 @@ import {
   type FormEvent,
   type ReactNode,
 } from "react"
-import { cx, reducedMotion, useIsoLayoutEffect } from "./core"
 import { Button } from "./action"
+import { cx, reducedMotion, useIsoLayoutEffect } from "./core"
 import { Fold } from "./fold"
 import { CloseIcon, PlusIcon } from "./icons"
 import { Fuse } from "./motion"

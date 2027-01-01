@@ -1,6 +1,7 @@
-import { reference } from "./reference.mjs"
+import { copyFileSync, cpSync, mkdirSync, readFileSync } from "node:fs"
 import { build } from "esbuild"
-import { cpSync, copyFileSync, mkdirSync, readFileSync } from "node:fs"
+import { reference } from "./reference.mjs"
+
 mkdirSync("dist-demo", { recursive: true })
 await build({
   entryPoints: ["demo/app.tsx"],

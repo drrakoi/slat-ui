@@ -1,8 +1,9 @@
 "use client"
+
 import { useId, type ComponentProps, type ReactNode } from "react"
 import { cx, useControlled } from "./core"
-import { Fuse } from "./motion"
 import { Fold } from "./fold"
+import { Fuse } from "./motion"
 
 type Space = "none" | "xs" | "sm" | "md" | "lg" | "xl"
 type BoxProps = ComponentProps<"div">

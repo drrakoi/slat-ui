@@ -1,19 +1,14 @@
-import {
-  useCallback,
-  useEffect,
-  useLayoutEffect,
-  useMemo,
-  useRef,
-  useState,
-  type ReactNode,
-} from "react"
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react"
 import { createRoot } from "react-dom/client"
 import * as S from "../src"
-import {Gallery} from "./gallery"
-import {names,type ComponentName} from "./catalog"
-import {System, Sections} from "./system"
+import { type ComponentName } from "./catalog"
+import { snippet } from "./code"
 import { customers, orders as seed, week, type Order } from "./data"
-import {snippet} from "./code"
+import { Allocation, ProofCompare, RevisionField } from "./examples"
+import { Gallery } from "./gallery"
+import { Overview } from "./overview"
+import { Sections, System } from "./system"
+
 declare const WASM: string
 const { Button, Select, report } = S
 const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms))
@@ -654,26 +649,65 @@ function Orders({ go, density }: { density: string; go: (v: string) => void }) {
   )
 }
 
-const Hold = ({kind}:{kind:"Dialog"|"Sheet"|"Drawer"})=>{
-const [open,setOpen]=useState(false)
-const [paper,setPaper]=useState("Cotton")
-const [time,setTime]=useState("14:30")
-const [approved,approve]=useState(false)
-const P=S[kind]
-const title=kind==="Sheet"?"Paper stock":kind==="Drawer"?"Pickup time":"Review proof"
-return <div className="mini proof-stage">
-<S.Stage title="Proof">
- <div className="minipage">
- <div className="proof-art" aria-hidden><i/><i/><i/></div>
- <div className="proof-row"><div><strong>Studio poster</strong><small>{kind==="Sheet"?paper:kind==="Drawer"?time:approved?"Approved":"Proof 03"}</small></div>
- <Button onClick={()=>setOpen(true)}>Open {kind.toLowerCase()}</Button></div>
- </div>
- <P open={open} onOpenChange={setOpen} title={title}>
- {kind==="Sheet"?<S.RadioGroup label="Paper stock" options={[{label:"Cotton",hint:"300 gsm",value:"Cotton"},{label:"Tracing",hint:"90 gsm",value:"Tracing"},{label:"Card",hint:"250 gsm",value:"Card"}]} value={paper} onValueChange={setPaper}/>:kind==="Drawer"?
- <S.TimeInput label="Pickup time" value={time} onValueChange={setTime}/>:<div className="stack"><p className="soft">Studio poster · 100 copies on cotton rag</p><Button tone="act" icon={<S.CheckIcon/>} onClick={()=>{approve(!approved);setOpen(false)}}>{approved?"Reopen proof":"Approve proof"}</Button></div>}
- </P>
-</S.Stage>
-</div>
+const Hold = ({ kind }: { kind: "Dialog" | "Sheet" | "Drawer" }) => {
+  const [open, setOpen] = useState(false)
+  const [paper, setPaper] = useState("Cotton")
+  const [time, setTime] = useState("14:30")
+  const [approved, approve] = useState(false)
+  const P = S[kind]
+  const title = kind === "Sheet" ? "Paper stock" : kind === "Drawer" ? "Pickup time" : "Review proof"
+  return (
+    <div className="mini proof-stage">
+      <S.Stage title="Proof">
+        <div className="minipage">
+          <div className="proof-art" aria-hidden>
+            <i />
+            <i />
+            <i />
+          </div>
+          <div className="proof-row">
+            <div>
+              <strong>Studio poster</strong>
+              <small>
+                {kind === "Sheet" ? paper : kind === "Drawer" ? time : approved ? "Approved" : "Proof 03"}
+              </small>
+            </div>
+            <Button onClick={() => setOpen(true)}>Open {kind.toLowerCase()}</Button>
+          </div>
+        </div>
+        <P open={open} onOpenChange={setOpen} title={title}>
+          {kind === "Sheet" ? (
+            <S.RadioGroup
+              label="Paper stock"
+              options={[
+                { label: "Cotton", hint: "300 gsm", value: "Cotton" },
+                { label: "Tracing", hint: "90 gsm", value: "Tracing" },
+                { label: "Card", hint: "250 gsm", value: "Card" },
+              ]}
+              value={paper}
+              onValueChange={setPaper}
+            />
+          ) : kind === "Drawer" ? (
+            <S.TimeInput label="Pickup time" value={time} onValueChange={setTime} />
+          ) : (
+            <div className="stack">
+              <p className="soft">Studio poster · 100 copies on cotton rag</p>
+              <Button
+                tone="act"
+                icon={<S.CheckIcon />}
+                onClick={() => {
+                  approve(!approved)
+                  setOpen(false)
+                }}
+              >
+                {approved ? "Reopen proof" : "Approve proof"}
+              </Button>
+            </div>
+          )}
+        </P>
+      </S.Stage>
+    </div>
+  )
 }
 const Chat = () => {
   const [m, set] = useState(["Proof is ready.", "The red looks heavy.", "I can cut it by a tenth."])
@@ -711,6 +745,9 @@ const acts: S.Action[] = [
   },
 ]
 const G: Record<ComponentName, () => ReactNode> = {
+  "Proof Compare": () => <ProofCompare />,
+  "Revision Field": () => <RevisionField />,
+  Allocation: () => <Allocation />,
   Accordion: () => (
     <S.Accordion
       defaultValue={["a"]}
@@ -745,7 +782,7 @@ const G: Record<ComponentName, () => ReactNode> = {
       icon={<S.TrashIcon />}
       label="Delete 3 proofs"
       question="Delete 3 proofs?"
- description="These files will leave your review queue. You can undo this action."
+      description="These files will leave your review queue. You can undo this action."
       confirm="Delete"
       done="3 proofs deleted"
       onConfirm={() => wait(500)}
@@ -918,7 +955,7 @@ const G: Record<ComponentName, () => ReactNode> = {
       detailHeight={48}
     />
   ),
-  "Time Input": () => <S.TimeInput label="Pickup time" defaultValue="14:30"/>,
+  "Time Input": () => <S.TimeInput label="Pickup time" defaultValue="14:30" />,
   "Date Picker": () => <S.DatePicker label="Due" defaultValue="2027-01-14" />,
   Dialog: () => <Hold kind="Dialog" />,
   Sheet: () => <Hold kind="Sheet" />,
@@ -1162,22 +1199,6 @@ const G: Record<ComponentName, () => ReactNode> = {
     </S.Typography>
   ),
 }
-const pattern = (
-  <svg className="print" viewBox="0 0 360 240" aria-hidden="true">
-    {[0, 1, 2, 3].map((i) => (
-      <path
-        key={i}
-        fill="currentColor"
-        opacity={0.12 + i * 0.13}
-        transform={`translate(${i * 54} ${i * 24})`}
-        d={S.outline([
-          { x: 0, y: 0, w: 132, h: 76, r: 38, k: 50 },
-          { x: 60, y: 82, w: 132, h: 76, r: 38, k: 50 },
-        ])}
-      />
-    ))}
-  </svg>
-)
 const Mark = ({ size = 28 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 28 28" aria-hidden="true">
     <path
@@ -1259,25 +1280,9 @@ function Order({ big }: { big?: boolean }) {
 function Home({ go }: { go: (v: string) => void }) {
   return (
     <div className="home">
-      <section className="hero">
-        <div className="in">
-          {pattern}
-          <h1>Choices that fit together</h1>
-          <p>
-            Slat is a React component library. Pick a paper or a quantity below and watch your choices join
-            into a single shape.
-          </p>
-          <div className="stagecard">
-            <Order big />
-          </div>
-          <div className="sl-group">
-            <Button onClick={() => go("components")}>Explore {names.length} components</Button>
-            <Button tone="quiet" onClick={() => go("orders")}>
-              Open the example app
-            </Button>
-          </div>
-        </div>
-      </section>
+      <Overview>
+        <Order big />
+      </Overview>
       <section className="band">
         <div className="in rules">
           <article className="r1">
@@ -1354,6 +1359,9 @@ function Home({ go }: { go: (v: string) => void }) {
       <section className="band">
         <div className="in">
           <h2>Explore 10,000 orders</h2>
+          <a className="orders-link" href="#orders">
+            Open the example app ↗
+          </a>
           <p className="lead">Sort a column, select a batch, or open a row for details.</p>
           <div className="work">
             <div className="tablecard">
@@ -1479,7 +1487,7 @@ const Install = () => (
       />
       <S.CodeBlock
         title="Your root layout"
-        code={`import "@/components/slat/slat.css"\n\n<body className="sl" data-density="default" data-finish="matte">`}
+        code={`import "@/components/slat/slat.css"\n\n<html data-style="paper">\n<body className="sl" data-density="default" data-finish="matte">`}
       />
       <S.CodeBlock
         title="Make it yours"
@@ -1502,6 +1510,7 @@ const views = ["home", "components", "orders", "install"],
     install: "Install",
   }
 type Saved = {
+  style?: string
   dark?: boolean
   tight?: boolean
   accent?: string
@@ -1544,12 +1553,13 @@ function App({ saved }: { saved: Saved }) {
         ? document.documentElement.dataset.theme === "dark"
         : matchMedia("(prefers-color-scheme: dark)").matches),
   )
+  const [style, setStyle] = useState(saved.style ?? "paper")
   const [density, setDensity] = useState(saved.density ?? (saved.tight ? "compact" : "default")),
     [finish, setFinish] = useState(saved.finish ?? "matte"),
     [position, setPosition] = useState<S.ToastPosition>(saved.position ?? "bottom-right"),
     [styling, showStyle] = useState(false),
     styleButton = useRef<HTMLButtonElement>(null),
-    [accent, setAccent] = useState(accents.some((a) => a[0] === saved.accent) ? saved.accent! : "Violet")
+    [accent, setAccent] = useState(accents.some((a) => a[0] === saved.accent) ? saved.accent! : "Cobalt")
   useEffect(() => {
     const f = () => setView(read())
     addEventListener("hashchange", f)
@@ -1569,6 +1579,7 @@ function App({ saved }: { saved: Saved }) {
   useLayoutEffect(() => {
     const h = document.documentElement,
       [, hue, c] = accents.find((a) => a[0] === accent)!
+    h.dataset.style = style
     h.dataset.theme = dark ? "dark" : "light"
     h.dataset.density = density
     h.dataset.finish = finish
@@ -1581,8 +1592,8 @@ function App({ saved }: { saved: Saved }) {
       h.style.setProperty("--sl-hue", String(hue))
       h.style.setProperty("--sl-chroma", String(c))
     }
-    ;(window as any).claude?.hot?.snapshot?.(() => ({ dark, density, finish, position, accent }))
-  }, [dark, density, finish, position, accent])
+    ;(window as any).claude?.hot?.snapshot?.(() => ({ dark, density, finish, position, accent, style }))
+  }, [dark, density, finish, position, accent, style])
   // the viewer around this page has its own light and dark: follow it when it changes
   useEffect(() => {
     const o = new MutationObserver(() => {
@@ -1638,6 +1649,19 @@ function App({ saved }: { saved: Saved }) {
             focus
           >
             <div className="appearance">
+              <strong>Style</strong>
+              <Select
+                label="Style"
+                value={style}
+                onValueChange={(v) => {
+                  setStyle(v)
+                  mine({ style: v })
+                }}
+                options={[
+                  { value: "paper", label: "Paper" },
+                  { value: "classic", label: "Classic" },
+                ]}
+              />
               <strong>Density</strong>
               <Select
                 label="Density"

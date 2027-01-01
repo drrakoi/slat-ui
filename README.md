@@ -40,12 +40,49 @@ import "@/components/slat/slat.css"
 
 Type is Onest (`npm i @fontsource-variable/onest`, then `import "@fontsource-variable/onest"`). Set your own with `--sl-font`.
 
+## Paper and Classic
+
+The demo starts with the Paper style and a cobalt accent. Switch to Classic under Appearance to see the original surfaces. Existing apps retain their original styling unless the document root opts into Paper.
+
+```html
+<html data-style="paper" data-density="default">
+  <body class="sl"></body>
+</html>
+```
+
+The demo also sets `--sl-hue: 264` and `--sl-chroma: 1` for cobalt. Density, finish and theme remain independent of the style.
+
+## Review controls
+
+Install the family with `npx shadcn add @slat/review`. You can also request `@slat/proof-compare`, `@slat/revision-field` or `@slat/allocation` individually.
+
+- **ProofCompare** uses `Wipe` to align two inert visual layers. Use descriptive captions and provide equivalent text for important visual information. Move the divider with the pointer, arrow keys, Home or End.
+- **RevisionField** uses `useCheckpoint` for a local draft with one level of undo. Enter applies and Escape discards. Both Apply and Undo call `onCommit`. Pass a new React key to start a different record. The hook uses reference equality, so edit objects immutably.
+- **Allocation** uses `rebalance` to redistribute whole units in proportion to unlocked shares. IDs must be unique and amounts must be non-negative integers with a safe integer total. If all other eligible shares are zero, the remainder splits evenly. Ties follow the original order.
+
+```tsx
+import { Allocation } from "@/components/slat/review"
+
+export function PrintRun() {
+  return (
+    <Allocation
+      label="Copies"
+      defaultValue={[
+        { id: "a", label: "Posters", amount: 50 },
+        { id: "b", label: "Cards", amount: 30 },
+        { id: "c", label: "Books", amount: 20, locked: true },
+      ]}
+    />
+  )
+}
+```
+
 ## Compose primitives
 
 Install `@slat/primitives` for Surface, Stack, Inline, Pressable, Collection, Cluster, Reveal and VisuallyHidden. For example, install a complete pattern with `npx shadcn add @slat/pattern-bulk-actions`.
 
 ```tsx
-import { Surface, Stack, Cluster } from "@/components/slat/primitives"
+import { Cluster, Stack, Surface } from "@/components/slat/primitives"
 
 export function InkOptions() {
   return (
@@ -57,7 +94,7 @@ export function InkOptions() {
           selection="multiple"
           name="inks"
           defaultValue={["Cyan", "Gold"]}
-          options={["Cyan", "Gold", "Black"].map(label => ({ label, value: label }))}
+          options={["Cyan", "Gold", "Black"].map((label) => ({ label, value: label }))}
         />
       </Stack>
     </Surface>
@@ -89,7 +126,7 @@ Spacing uses `none`, `xs`, `sm`, `md`, `lg` and `xl`. Customize the scale with `
 ```tsx
 <Form label="New order" submit="Place order" onSubmit={save}>
   <FormField name="mail" label="Email" value={mail} check={(v) => (v.includes("@") ? undefined : "Add an @")}>
-    <Input value={mail} onChange={e => setMail(e.target.value)} />
+    <Input value={mail} onChange={(e) => setMail(e.target.value)} />
   </FormField>
   <FormField group name="extras" label="Finishing" optional value={extras}>
     <MultiSelect label="Finishing" options={options} value={extras} onValueChange={setExtras} />
@@ -103,7 +140,11 @@ For short requests, a form can be a sentence:
 
 ```tsx
 <Sentence label="Print order">
-  Print <Blank label="Copies" placeholder="how many" value={n ? String(n) : undefined}><Slider label="Copies" value={n} onValueChange={setN} /></Blank> posters.
+  Print{" "}
+  <Blank label="Copies" placeholder="how many" value={n ? String(n) : undefined}>
+    <Slider label="Copies" value={n} onValueChange={setN} />
+  </Blank>{" "}
+  posters.
 </Sentence>
 ```
 
@@ -112,9 +153,12 @@ For short requests, a form can be a sentence:
 ```tsx
 <div className="app">
   <Sidebar label="Main" groups={groups} />
-  <Stage title="Orders">      {/* one per main area */}
+  {/* one Stage per main area */}
+  <Stage title="Orders">
     <OrdersPage />
-    <Dialog open={open} onOpenChange={setOpen} title="New order"><OrderForm /></Dialog>
+    <Dialog open={open} onOpenChange={setOpen} title="New order">
+      <OrderForm />
+    </Dialog>
   </Stage>
   <Toaster position="bottom-right" duration={4500} />
 </div>
@@ -145,82 +189,85 @@ rustc --target wasm32-unknown-unknown -C opt-level=3 -C panic=abort -C target-fe
 
 APIs are shorter than shadcn's and are not drop-in replacements.
 
-| Name | File | How it behaves |
-|---|---|---|
-| Accordion | `fold` | Sections that open in place. |
-| Alert | `show` | A plain statement on a soft tint. |
-| Alert Dialog | `action` | Confirm a decision with a safe default and optional undo. |
-| Aspect Ratio | `show` | Keeps a shape while the width changes. |
-| Attachment | `chat` | A file, its progress, and Remove. |
-| Avatar | `show` | A photo, or initials. |
-| Badge | `show` | A short state, in words. |
-| Breadcrumb | `panels` | Where you are and the way back. |
-| Bubble | `chat` | One message body. |
-| Button | `action` | Runs async work and says how it went. |
-| Button Group | `action` | Related buttons, joined. |
-| Calendar | `date` | Jump by month or year, then choose a day. |
-| Card | `show` | A surface with a title. |
-| Carousel | `panels` | Native scrolling with Previous and Next. |
-| Chart | `show` | The caption reads the bar you point at. |
-| Checkbox | `choice` | The tick draws itself. Mixed state too. |
-| Code Block | `show` | Code with Copy. |
-| Collapsible | `fold` | One section that opens in place. |
-| Combobox | `choice` | Type to narrow 10,000 names. |
-| Command | `choice` | Filter actions, move with the arrow keys and run with Enter. |
-| Context Menu | `action` | Right-click: the menu grows from that point. |
-| Data Table | `table` | Rows open in place. Neighbours join when picked. |
-| Date Picker | `date` | Type a date, or open the calendar. |
-| Date Range | `date` | Two presses, and the days join. |
-| Dialog | `stage` | Focus on a task. Drag the header to return. |
-| Direction | `show` | Right-to-left layouts. |
-| Drawer | `stage` | Shares the room from below. |
-| Dropdown Menu | `action` | A menu that grows out of its button. |
-| Empty | `show` | What to do when there is nothing. |
-| Field | `text` | Name, field and note, wired up for screen readers. |
-| Form | `form` | Answers take color and join. Mistakes stand apart. |
-| Hover Card | `fold` | A card about a person or thing. Press to open. |
-| Input | `text` | Clears itself and shows a hidden password. |
-| Input Group | `text` | An icon, unit or button inside the field. |
-| Input OTP | `text` | One-time codes, one real field. |
-| Item | `show` | A row with something on each side. |
-| Kbd | `show` | A key. |
-| Label | `text` | A name for a control. |
-| Marker | `chat` | A quiet line in a conversation. |
-| Menubar | `action` | A row of menus. |
-| Message | `chat` | Who, what and when. |
-| Message Scroller | `chat` | Stays at the newest unless you scroll up. |
-| Multi Combobox | `choice` | Pick many from thousands, kept as tags. |
-| Multi Select | `choice` | Any of a few. Press and sweep for several. |
-| Native Select | `choice` | The system picker in a matching field. |
-| Navigation Menu | `panels` | Links for a site, with groups. |
-| Pagination | `panels` | The current page says how many there are. |
-| Picker | `choice` | The classic select. The list stays joined to its field. |
-| Popover | `fold` | More about something, joined to its words. |
-| Progress | `number` | How far, or just that it is moving. |
-| Questionnaire | `chat` | Answers fold into lines you can change. |
-| Radio Group | `choice` | One of several, with explanations. |
-| Resizable | `stage` | Drag the bar, or use arrow keys. |
-| Scroll Area | `show` | Native scrolling, thin bar. |
-| Select | `choice` | One of a few, all in view. Slide across it. |
-| Sentence | `sentence` | A form you read. Color runs through the words as you answer. |
-| Separator | `show` | A line. |
-| Sheet | `stage` | Shares the room, so both sides stay usable. |
-| Sidebar | `stage` | Folds to icons. |
-| Skeleton | `show` | Holds the space while loading. |
-| Slider | `number` | The value rises out of the thumb while you drag. |
-| Spinner | `show` | Three slats pulse in sequence while work continues. |
-| Switch | `choice` | The thumb slides over and draws a tick. |
-| Table | `table` | For small, plain tables. |
-| Tabs | `panels` | The open tab and its panel are one shape. |
-| Tape | `number` | A dial you flick, for long ranges on touch screens. |
-| Textarea | `text` | Grows with the text. |
-| Time Input | `date` | Type a time or choose hours and minutes. |
-| Toast | `report` | A temporary message in one of six screen positions. |
-| Toggle | `action` | A button that stays down. |
-| Toggle Group | `choice` | Several can be on. |
-| Tooltip | `fold` | A short note on hover, focus or touch. |
-| Trace | `chat` | What ran, when and for how long. |
-| Typography | `show` | Headings and text that belong together. |
+| Name             | File       | How it behaves                                               |
+| ---------------- | ---------- | ------------------------------------------------------------ |
+| Accordion        | `fold`     | Sections that open in place.                                 |
+| Alert            | `show`     | A plain statement on a soft tint.                            |
+| Alert Dialog     | `action`   | Confirm a decision with a safe default and optional undo.    |
+| Allocation       | `review`   | Redistribute whole units while keeping the total fixed.      |
+| Aspect Ratio     | `show`     | Keeps a shape while the width changes.                       |
+| Attachment       | `chat`     | A file, its progress, and Remove.                            |
+| Avatar           | `show`     | A photo, or initials.                                        |
+| Badge            | `show`     | A short state, in words.                                     |
+| Breadcrumb       | `panels`   | Where you are and the way back.                              |
+| Bubble           | `chat`     | One message body.                                            |
+| Button           | `action`   | Runs async work and says how it went.                        |
+| Button Group     | `action`   | Related buttons, joined.                                     |
+| Calendar         | `date`     | Jump by month or year, then choose a day.                    |
+| Card             | `show`     | A surface with a title.                                      |
+| Carousel         | `panels`   | Native scrolling with Previous and Next.                     |
+| Chart            | `show`     | The caption reads the bar you point at.                      |
+| Checkbox         | `choice`   | The tick draws itself. Mixed state too.                      |
+| Code Block       | `show`     | Code with Copy.                                              |
+| Collapsible      | `fold`     | One section that opens in place.                             |
+| Combobox         | `choice`   | Type to narrow 10,000 names.                                 |
+| Command          | `choice`   | Filter actions, move with the arrow keys and run with Enter. |
+| Context Menu     | `action`   | Right-click: the menu grows from that point.                 |
+| Data Table       | `table`    | Rows open in place. Neighbours join when picked.             |
+| Date Picker      | `date`     | Type a date, or open the calendar.                           |
+| Date Range       | `date`     | Two presses, and the days join.                              |
+| Dialog           | `stage`    | Focus on a task. Drag the header to return.                  |
+| Direction        | `show`     | Right-to-left layouts.                                       |
+| Drawer           | `stage`    | Shares the room from below.                                  |
+| Dropdown Menu    | `action`   | A menu that grows out of its button.                         |
+| Empty            | `show`     | What to do when there is nothing.                            |
+| Field            | `text`     | Name, field and note, wired up for screen readers.           |
+| Form             | `form`     | Answers take color and join. Mistakes stand apart.           |
+| Hover Card       | `fold`     | A card about a person or thing. Press to open.               |
+| Input            | `text`     | Clears itself and shows a hidden password.                   |
+| Input Group      | `text`     | An icon, unit or button inside the field.                    |
+| Input OTP        | `text`     | One-time codes, one real field.                              |
+| Item             | `show`     | A row with something on each side.                           |
+| Kbd              | `show`     | A key.                                                       |
+| Label            | `text`     | A name for a control.                                        |
+| Marker           | `chat`     | A quiet line in a conversation.                              |
+| Menubar          | `action`   | A row of menus.                                              |
+| Message          | `chat`     | Who, what and when.                                          |
+| Message Scroller | `chat`     | Stays at the newest unless you scroll up.                    |
+| Multi Combobox   | `choice`   | Pick many from thousands, kept as tags.                      |
+| Multi Select     | `choice`   | Any of a few. Press and sweep for several.                   |
+| Native Select    | `choice`   | The system picker in a matching field.                       |
+| Navigation Menu  | `panels`   | Links for a site, with groups.                               |
+| Pagination       | `panels`   | The current page says how many there are.                    |
+| Picker           | `choice`   | The classic select. The list stays joined to its field.      |
+| Popover          | `fold`     | More about something, joined to its words.                   |
+| Progress         | `number`   | How far, or just that it is moving.                          |
+| Proof Compare    | `review`   | Reveal two versions of a visual with a divider.              |
+| Questionnaire    | `chat`     | Answers fold into lines you can change.                      |
+| Radio Group      | `choice`   | One of several, with explanations.                           |
+| Resizable        | `stage`    | Drag the bar, or use arrow keys.                             |
+| Revision Field   | `review`   | Apply, discard or undo a text change.                        |
+| Scroll Area      | `show`     | Native scrolling, thin bar.                                  |
+| Select           | `choice`   | One of a few, all in view. Slide across it.                  |
+| Sentence         | `sentence` | A form you read. Color runs through the words as you answer. |
+| Separator        | `show`     | A line.                                                      |
+| Sheet            | `stage`    | Shares the room, so both sides stay usable.                  |
+| Sidebar          | `stage`    | Folds to icons.                                              |
+| Skeleton         | `show`     | Holds the space while loading.                               |
+| Slider           | `number`   | The value rises out of the thumb while you drag.             |
+| Spinner          | `show`     | Three slats pulse in sequence while work continues.          |
+| Switch           | `choice`   | The thumb slides over and draws a tick.                      |
+| Table            | `table`    | For small, plain tables.                                     |
+| Tabs             | `panels`   | The open tab and its panel are one shape.                    |
+| Tape             | `number`   | A dial you flick, for long ranges on touch screens.          |
+| Textarea         | `text`     | Grows with the text.                                         |
+| Time Input       | `date`     | Type a time or choose hours and minutes.                     |
+| Toast            | `report`   | A temporary message in one of six screen positions.          |
+| Toggle           | `action`   | A button that stays down.                                    |
+| Toggle Group     | `choice`   | Several can be on.                                           |
+| Tooltip          | `fold`     | A short note on hover, focus or touch.                       |
+| Trace            | `chat`     | What ran, when and for how long.                             |
+| Typography       | `show`     | Headings and text that belong together.                      |
 
 ## Work on it
 

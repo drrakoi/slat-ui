@@ -1,5 +1,5 @@
+import { useEffect, useState } from "react"
 import * as S from "../src"
-import { useState, useEffect } from "react"
 
 export function CreateAccount() {
   const [email, setEmail] = useState("")

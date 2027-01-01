@@ -1,9 +1,10 @@
 "use client"
+
 import { useEffect, useRef, useState, type ReactNode } from "react"
+import { Select, type Option } from "./choice"
 import { useControlled } from "./core"
 import { Fold } from "./fold"
 import { ArrowDownIcon, ChevronIcon, CloseIcon, FileIcon } from "./icons"
-import { Select, type Option } from "./choice"
 import { Avatar } from "./show"
 
 export const Bubble = ({ children }: { children: ReactNode }) => <div className="sl-bubble">{children}</div>

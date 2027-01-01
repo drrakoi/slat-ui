@@ -83,8 +83,8 @@
       "dependencies": [],
       "registryDependencies": [
         "@slat/core",
-        "@slat/join",
         "@slat/icons",
+        "@slat/join",
         "@slat/motion",
         "@slat/text"
       ],
@@ -119,9 +119,9 @@
       "title": "Slat stage",
       "dependencies": [],
       "registryDependencies": [
+        "@slat/core",
         "@slat/icons",
-        "@slat/motion",
-        "@slat/core"
+        "@slat/motion"
       ],
       "files": [
         {
@@ -138,10 +138,10 @@
       "dependencies": [],
       "registryDependencies": [
         "@slat/core",
-        "@slat/shape",
-        "@slat/join",
         "@slat/icons",
-        "@slat/motion"
+        "@slat/join",
+        "@slat/motion",
+        "@slat/shape"
       ],
       "files": [
         {
@@ -157,8 +157,8 @@
       "title": "Slat table",
       "dependencies": [],
       "registryDependencies": [
-        "@slat/core",
         "@slat/choice",
+        "@slat/core",
         "@slat/icons"
       ],
       "files": [
@@ -176,8 +176,8 @@
       "dependencies": [],
       "registryDependencies": [
         "@slat/core",
-        "@slat/join",
         "@slat/icons",
+        "@slat/join",
         "@slat/motion",
         "@slat/text"
       ],
@@ -195,8 +195,8 @@
       "title": "Slat show",
       "dependencies": [],
       "registryDependencies": [
-        "@slat/icons",
-        "@slat/core"
+        "@slat/core",
+        "@slat/icons"
       ],
       "files": [
         {
@@ -212,10 +212,10 @@
       "title": "Slat chat",
       "dependencies": [],
       "registryDependencies": [
+        "@slat/choice",
         "@slat/core",
         "@slat/fold",
         "@slat/icons",
-        "@slat/choice",
         "@slat/show"
       ],
       "files": [
@@ -232,8 +232,8 @@
       "title": "Slat report",
       "dependencies": [],
       "registryDependencies": [
-        "@slat/icons",
-        "@slat/fold"
+        "@slat/fold",
+        "@slat/icons"
       ],
       "files": [
         {
@@ -296,8 +296,8 @@
       "title": "Slat form",
       "dependencies": [],
       "registryDependencies": [
-        "@slat/core",
         "@slat/action",
+        "@slat/core",
         "@slat/fold",
         "@slat/icons",
         "@slat/motion",
@@ -353,14 +353,32 @@
       "dependencies": [],
       "registryDependencies": [
         "@slat/core",
-        "@slat/motion",
-        "@slat/fold"
+        "@slat/fold",
+        "@slat/motion"
       ],
       "files": [
         {
           "path": "src/primitives.tsx",
           "type": "registry:component",
           "target": "components/slat/primitives.tsx"
+        }
+      ]
+    },
+    {
+      "name": "review",
+      "type": "registry:component",
+      "title": "Slat review",
+      "dependencies": [],
+      "registryDependencies": [
+        "@slat/action",
+        "@slat/core",
+        "@slat/text"
+      ],
+      "files": [
+        {
+          "path": "src/review.tsx",
+          "type": "registry:component",
+          "target": "components/slat/review.tsx"
         }
       ]
     },
@@ -1075,6 +1093,36 @@
       "files": []
     },
     {
+      "name": "proof-compare",
+      "type": "registry:component",
+      "title": "Proof Compare",
+      "description": "Slide across two versions of the same work.",
+      "registryDependencies": [
+        "@slat/review"
+      ],
+      "files": []
+    },
+    {
+      "name": "revision-field",
+      "type": "registry:component",
+      "title": "Revision Field",
+      "description": "Edit a saved value with a visible checkpoint.",
+      "registryDependencies": [
+        "@slat/review"
+      ],
+      "files": []
+    },
+    {
+      "name": "allocation",
+      "type": "registry:component",
+      "title": "Allocation",
+      "description": "Lock a share and redistribute the rest.",
+      "registryDependencies": [
+        "@slat/review"
+      ],
+      "files": []
+    },
+    {
       "name": "all",
       "type": "registry:component",
       "title": "All of Slat",
@@ -1098,7 +1146,8 @@
         "@slat/form",
         "@slat/join",
         "@slat/sentence",
-        "@slat/primitives"
+        "@slat/primitives",
+        "@slat/review"
       ],
       "files": [
         {

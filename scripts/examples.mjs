@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs"
+
 export const slug = (name) =>
   name
     .replace(/([a-z])([A-Z])/g, "$1-$2")
