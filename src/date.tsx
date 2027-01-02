@@ -77,7 +77,11 @@ function Grid({
     }
   }, []) // after mount, so server and client agree
   useEffect(() => {
-    setCursor((c) => limit(focus || c))
+    const next = limit(focus || cursor)
+    if (next === cursor) return
+    // A month change replaces the grid, including the focused day.
+    if (grid.current?.contains(document.activeElement)) want.current = true
+    setCursor(next)
   }, [focus, min, max])
   useIsoLayoutEffect(() => {
     if (want.current) {
@@ -115,8 +119,11 @@ function Grid({
   const title = monthTitle(first)
   const key = (e: KeyboardEvent) => {
     const t = parse(cursor),
+      column = (c.getUTCDay() - weekStart + 7) % 7,
       dir = getComputedStyle(e.currentTarget).direction === "rtl" ? -1 : 1,
       to = {
+        Home: iso(t - column * DAY),
+        End: iso(t + (6 - column) * DAY),
         ArrowLeft: iso(t - dir * DAY),
         ArrowRight: iso(t + dir * DAY),
         ArrowUp: iso(t - 7 * DAY),
@@ -289,7 +296,7 @@ function Grid({
                       disabled={t < utc(1, 0, 1) || t > utc(9999, 11, 31) || s < min || s > max}
                       aria-current={s === today ? "date" : undefined}
                       aria-label={fullDate(t)}
-                      onPointerEnter={() => onHover?.(limit(s))}
+                      onPointerEnter={(e) => !e.currentTarget.disabled && onHover?.(s)}
                       onClick={() => onPick(s)}
                     >
                       {new Date(t).getUTCDate()}

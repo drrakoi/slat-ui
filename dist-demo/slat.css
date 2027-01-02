@@ -3260,7 +3260,7 @@
       color var(--sl-quick),
       scale var(--sl-mid) var(--sl-bouncy);
   }
-  .sl-week button:active {
+  .sl-week button:active:enabled {
     scale: 1.04 0.92;
   }
   .sl-week button:disabled {
