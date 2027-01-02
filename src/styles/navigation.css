@@ -566,10 +566,10 @@
   .sl-tabs > [role="tabpanel"] {
     position: relative;
     overflow-wrap: anywhere;
-    padding: 20px;
-    border-radius: 24px;
+    padding: var(--sl-pad);
+    border-radius: var(--sl-r-card);
     outline-offset: -3px;
-    min-height: calc(1.45em + 40px);
+    min-height: calc(1.45em + 2 * var(--sl-pad));
   }
 
   .sl-rail {
@@ -619,7 +619,7 @@
     z-index: 1;
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    gap: var(--sl-space-2);
     height: var(--sl-h);
     padding: 0 var(--sl-pad);
     border-radius: var(--sl-button-radius, var(--sl-r-pill));

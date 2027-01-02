@@ -1434,8 +1434,8 @@ function Home({ go }: { go: (v: string) => void }) {
                 rowKey={rowKey}
                 selectable
                 defaultSelected={new Set(["P-10002", "P-10003", "P-10004"])}
-                height="100%"
-                minWidth={574}
+                height="calc(var(--sl-head-height) + var(--preview-rows) * var(--rh))"
+                minWidth={560}
                 compact={slimRow}
                 detailHeight={64}
                 detail={(o) => (
@@ -1529,39 +1529,74 @@ const fewCols: S.Column<Order>[] = [
   },
   { key: "t", header: "Total", num: true, sort: (r) => r.total, cell: (r) => euro(r.total) },
 ]
-const Install = () => (
-  <div className="page">
-    <S.Typography>
-      <h1>Install</h1>
-      <p>
-        Install the Slat CLI from your local checkout. Run these commands in your React 19 project, replacing{" "}
-        <code>../slat-ui</code> with the path to Slat. The CLI copies editable TypeScript and CSS into{" "}
-        <code>components/slat</code>.
-      </p>
-    </S.Typography>
-    <div className="steps">
-      <S.CodeBlock title="Install the local CLI" code="npm install --save-dev ../slat-ui" />
-      <S.CodeBlock title="Discover" code={"npx slat-ui list\nnpx slat-ui search select"} />
-      <S.CodeBlock
-        title="Add components"
-        code={"npx slat-ui add select\nnpx slat-ui add data-table\nnpx slat-ui add --all"}
-      />
-      <S.CodeBlock
-        title="Your root layout"
-        code={`import "@/components/slat/slat.css"\n\n<html data-style="paper">\n<body className="sl" data-density="default" data-finish="matte">`}
-      />
-      <S.CodeBlock
-        title="Make it yours"
-        code={`:root {\n  --sl-hue: 155;\n  --sl-chroma: .72;\n  --sl-r-card: 22px;\n}`}
-      />
-      <S.CodeBlock title="A form · npx slat-ui add form" code={snippet("Form")} />
-      <S.CodeBlock
-        title="Rust engine, optional"
-        code={`import { loadRustEngine } from "@/components/slat/core"\n\nloadRustEngine(fetch("/engine.wasm"))`}
-      />
+function Install({ style, density, corners, finish, contrast, accent, dark }: Appearance) {
+  const [bundle, setBundle] = useState("select data-table")
+  const example = bundle === "select data-table" ? "Select" : "Form"
+  const [, hue, chroma] = accents.find(([label]) => label === accent)!
+  return (
+    <div className="page">
+      <S.Typography>
+        <h1>Install</h1>
+        <p>
+          Install the Slat CLI from your local checkout. Run these commands in your React 19 project,
+          replacing <code>../slat-ui</code> with the path to Slat. The CLI copies editable TypeScript and CSS
+          into <code>components/slat</code>.
+        </p>
+      </S.Typography>
+      <div className="steps">
+        <section>
+          <h2>1. Install the CLI</h2>
+          <S.CodeBlock title="From your project directory" code="npm install --save-dev ../slat-ui" />
+          <S.CodeBlock title="Find components" code={"npx slat-ui list\nnpx slat-ui search select"} />
+        </section>
+        <section>
+          <h2>2. Choose components</h2>
+          <S.Select
+            label="Components to install"
+            value={bundle}
+            onValueChange={setBundle}
+            options={[
+              { value: "select data-table", label: "Select and Data Table" },
+              { value: "form", label: "Form" },
+              { value: "--all", label: "All components" },
+            ]}
+          />
+          <S.CodeBlock title="Add to your project" code={"npx slat-ui add " + bundle} />
+        </section>
+        <section>
+          <h2>3. Apply your theme</h2>
+          <p className="soft">Change the toolbar settings to update this example.</p>
+          <S.CodeBlock
+            title="Root layout"
+            code={`import "@/components/slat/slat.css"\n\n<html
+  data-style="${style}"
+  data-theme="${dark ? "dark" : "light"}"
+  data-corners="${corners}"
+  data-density="${density}"
+  data-finish="${finish}"${contrast ? '\n  data-contrast="more"' : ""}${accent === "Ink" ? '\n  data-accent="ink"' : ""}
+>
+  <body className="sl">{children}</body>
+</html>`}
+          />
+          {accent !== "Ink" && (
+            <S.CodeBlock
+              title={accent + " accent"}
+              code={`:root {\n  --sl-hue: ${hue};\n  --sl-chroma: ${chroma};\n}`}
+            />
+          )}
+        </section>
+        <section>
+          <h2>4. Try a component</h2>
+          <S.CodeBlock title={example} code={snippet(example)} />
+          <S.CodeBlock
+            title="Rust engine, optional"
+            code={`import { loadRustEngine } from "@/components/slat/core"\n\nloadRustEngine(fetch("/engine.wasm"))`}
+          />
+        </section>
+      </div>
     </div>
-  </div>
-)
+  )
+}
 
 const views = ["home", "components", "orders", "install"],
   titles: Record<string, string> = {
@@ -1570,14 +1605,17 @@ const views = ["home", "components", "orders", "install"],
     orders: "Example app",
     install: "Install",
   }
-type Saved = {
-  style?: string
-  dark?: boolean
+type Appearance = {
+  style: string
+  dark: boolean
+  contrast: boolean
+  accent: string
+  corners: string
+  density: string
+  finish: string
+}
+type Saved = Partial<Appearance> & {
   tight?: boolean
-  accent?: string
-  corners?: string
-  density?: string
-  finish?: string
   position?: S.ToastPosition
 }
 const accents: [string, number, number][] = [
@@ -1615,8 +1653,9 @@ function App({ saved }: { saved: Saved }) {
         ? document.documentElement.dataset.theme === "dark"
         : matchMedia("(prefers-color-scheme: dark)").matches),
   )
+  const [contrast, setContrast] = useState(saved.contrast ?? false)
   const [style, setStyle] = useState(saved.style ?? "paper")
-  const [corners, setCorners] = useState(saved.corners ?? "round")
+  const [corners, setCorners] = useState(saved.corners ?? "soft")
   const [density, setDensity] = useState(saved.density ?? (saved.tight ? "compact" : "default")),
     [finish, setFinish] = useState(saved.finish ?? "matte"),
     [position, setPosition] = useState<S.ToastPosition>(saved.position ?? "bottom-right"),
@@ -1642,6 +1681,8 @@ function App({ saved }: { saved: Saved }) {
   useLayoutEffect(() => {
     const h = document.documentElement,
       [, hue, c] = accents.find((a) => a[0] === accent)!
+    if (contrast) h.dataset.contrast = "more"
+    else delete h.dataset.contrast
     h.dataset.style = style
     h.dataset.corners = corners
     h.dataset.theme = dark ? "dark" : "light"
@@ -1658,6 +1699,7 @@ function App({ saved }: { saved: Saved }) {
     }
     ;(window as any).claude?.hot?.snapshot?.(() => ({
       dark,
+      contrast,
       density,
       finish,
       position,
@@ -1665,7 +1707,7 @@ function App({ saved }: { saved: Saved }) {
       style,
       corners,
     }))
-  }, [dark, density, finish, position, accent, style, corners])
+  }, [dark, contrast, density, finish, position, accent, style, corners])
   // the viewer around this page has its own light and dark: follow it when it changes
   useEffect(() => {
     const o = new MutationObserver(() => {
@@ -1723,6 +1765,8 @@ function App({ saved }: { saved: Saved }) {
             <div className="appearance">
               <strong>Style</strong>
               <Select
+                fill
+                soft
                 label="Style"
                 value={style}
                 onValueChange={(v) => {
@@ -1736,6 +1780,8 @@ function App({ saved }: { saved: Saved }) {
               />
               <strong>Corners</strong>
               <Select
+                fill
+                soft
                 label="Corners"
                 value={corners}
                 onValueChange={(v) => {
@@ -1747,8 +1793,10 @@ function App({ saved }: { saved: Saved }) {
                   { value: "soft", label: "Soft" },
                 ]}
               />
-              <strong>Density</strong>
+              <strong className="density-label">Density</strong>
               <Select
+                fill
+                soft
                 label="Density"
                 value={density}
                 onValueChange={(v) => {
@@ -1762,6 +1810,8 @@ function App({ saved }: { saved: Saved }) {
               />
               <strong>Finish</strong>
               <Select
+                fill
+                soft
                 label="Finish"
                 value={finish}
                 onValueChange={(v) => {
@@ -1773,8 +1823,18 @@ function App({ saved }: { saved: Saved }) {
                   { value: "glossy", label: "Glossy" },
                 ]}
               />
+              <S.Switch
+                label="Increase contrast"
+                checked={contrast}
+                onCheckedChange={(v) => {
+                  setContrast(v)
+                  mine({ contrast: v })
+                }}
+                on="Increase contrast"
+                off="Increase contrast"
+              />
               <strong>Notifications</strong>
-              <div className="positions">
+              <div className="positions" role="group" aria-label="Notification position">
                 {(
                   [
                     "top-left",
@@ -1843,7 +1903,7 @@ function App({ saved }: { saved: Saved }) {
         ) : view === "orders" ? (
           <Orders density={density} go={go} />
         ) : (
-          <Install />
+          <Install {...{ style, density, corners, finish, contrast, accent, dark }} />
         )}
       </main>
       <S.Toaster position={position} />

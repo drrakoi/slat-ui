@@ -35,31 +35,33 @@
     --sl-hue: 288;
     --sl-chroma: 1;
     /* surfaces, back to front: neutral, so the accent is the only colour */
-    --sl-ground: light-dark(oklch(0.968 0.003 265), oklch(0.15 0.005 265));
-    --sl-sheet: light-dark(#fff, oklch(0.212 0.007 265));
-    --sl-raised: light-dark(#fff, oklch(0.32 0.007 265));
+    --sl-ground: light-dark(#f3f5f8, #111318);
+    --sl-sheet: light-dark(#fff, #1b1e24);
+    --sl-raised: light-dark(#fff, #2c3039);
     /* fills sit on any surface */
-    --sl-fill: light-dark(oklch(0.45 0.015 265 / 0.085), oklch(0.92 0.015 265 / 0.1));
-    --sl-fill-2: light-dark(oklch(0.45 0.012 265 / 0.13), oklch(0.92 0.015 265 / 0.17));
-    --sl-hair: light-dark(oklch(0.4 0.01 265 / 0.19), oklch(0.95 0.01 265 / 0.18));
+    --sl-fill: light-dark(rgb(36 55 90 / 0.08), rgb(220 232 255 / 0.095));
+    --sl-fill-2: light-dark(rgb(36 55 90 / 0.14), rgb(220 232 255 / 0.16));
+    --sl-hair: light-dark(rgb(20 35 60 / 0.13), rgb(224 232 255 / 0.13));
+    --sl-scrollbar: color-mix(in srgb, var(--sl-mute) 56%, transparent) transparent;
+    --sl-track: light-dark(#787d88, #757b87);
     --sl-well: var(--sl-fill);
     --sl-edge: var(--sl-hair);
     /* text */
-    --sl-ink: light-dark(oklch(0.25 0.008 265), oklch(0.955 0.003 265));
-    --sl-mute: light-dark(oklch(0.415 0.012 265), oklch(0.85 0.012 265));
+    --sl-ink: light-dark(#171b24, #f1f3f7);
+    --sl-mute: light-dark(#50596a, #b8c0cb);
     /* accent */
     --sl-act: light-dark(
-      oklch(0.51 calc(0.205 * var(--sl-chroma)) var(--sl-hue)),
-      oklch(0.52 calc(0.19 * var(--sl-chroma)) var(--sl-hue))
+      oklch(0.505 calc(0.179 * var(--sl-chroma)) var(--sl-hue)),
+      oklch(0.515 calc(0.172 * var(--sl-chroma)) var(--sl-hue))
     );
     --sl-on-act: #fff;
     /* Small marks need more contrast against dark tracks than a solid button does. */
     --sl-indicator: light-dark(var(--sl-act), color-mix(in oklab, var(--sl-act-ink) 68%, var(--sl-act)));
     --sl-focus: light-dark(var(--sl-act), var(--sl-act-ink));
-    --sl-disabled-opacity: 0.45;
+    --sl-disabled-opacity: 0.55;
     --sl-act-ink: light-dark(
-      oklch(0.38 calc(0.18 * var(--sl-chroma)) var(--sl-hue)),
-      oklch(0.92 calc(0.055 * var(--sl-chroma)) var(--sl-hue))
+      oklch(0.39 calc(0.14 * var(--sl-chroma)) var(--sl-hue)),
+      oklch(0.895 calc(0.067 * var(--sl-chroma)) var(--sl-hue))
     );
     --sl-tint: light-dark(
       oklch(0.55 calc(0.2 * var(--sl-chroma)) var(--sl-hue) / 0.09),
@@ -67,19 +69,19 @@
     );
     /* the body behind larger things: a row, a range, where you are */
     --sl-body: light-dark(
-      oklch(0.9 calc(0.055 * var(--sl-chroma)) var(--sl-hue)),
-      oklch(0.37 calc(0.1 * var(--sl-chroma)) var(--sl-hue))
+      oklch(0.908 calc(0.047 * var(--sl-chroma)) var(--sl-hue)),
+      oklch(0.365 calc(0.073 * var(--sl-chroma)) var(--sl-hue))
     );
-    --sl-pop: light-dark(#fff, oklch(0.255 0.006 265));
+    --sl-pop: light-dark(#fff, #23272f);
     /* the ghost: where the body could go next */
     --sl-ghost: var(--sl-fill);
     /* states */
-    --sl-bad: light-dark(oklch(0.52 0.19 25), oklch(0.8 0.125 22));
+    --sl-bad: light-dark(oklch(0.475 0.175 25), oklch(0.8 0.125 22));
     --sl-bad-fill: oklch(0.51 0.2 25);
     --sl-bad-tint: light-dark(oklch(0.6 0.2 25 / 0.1), oklch(0.68 0.18 25 / 0.18));
-    --sl-good: light-dark(oklch(0.47 0.115 152), oklch(0.82 0.13 152));
+    --sl-good: light-dark(oklch(0.425 0.1 152), oklch(0.82 0.13 152));
     --sl-good-tint: light-dark(oklch(0.65 0.16 152 / 0.15), oklch(0.75 0.15 152 / 0.16));
-    --sl-note: light-dark(oklch(0.5 0.11 65), oklch(0.84 0.115 80));
+    --sl-note: light-dark(oklch(0.435 0.1 65), oklch(0.84 0.115 80));
     --sl-note-tint: light-dark(oklch(0.78 0.15 75 / 0.2), oklch(0.8 0.14 78 / 0.16));
 
     --sl-shadow-1:
@@ -96,7 +98,7 @@
 
     --sl-font: "Onest Variable", Onest, system-ui, sans-serif;
     --sl-size: 15px;
-    --sl-small: 13px;
+    --sl-small: 13.5px;
     --sl-h: 40px;
     --sl-row: 52px;
     --sl-space-1: 4px;
@@ -271,7 +273,7 @@
     --sl-row: 40px;
     --sl-pad: var(--sl-space-3);
     --sl-size: 14px;
-    --sl-small: 12.5px;
+    --sl-small: 13px;
     --sl-r-field: 13px;
     --sl-r-card: 23px;
     --sl-r-panel: 30px;
@@ -299,8 +301,16 @@
   @media (prefers-contrast: more) {
     :root {
       --sl-hair: light-dark(#6b6b74, #a6a6b2);
+      --sl-control-line: inset 0 0 0 1px var(--sl-hair);
       --sl-mute: var(--sl-ink);
     }
+  }
+
+  :root[data-contrast="more"] {
+    --sl-mute: var(--sl-ink);
+    --sl-hair: light-dark(#58585f, #c6c6cf);
+    --sl-edge: var(--sl-hair);
+    --sl-control-line: inset 0 0 0 1px var(--sl-hair);
   }
 
   .sl {
@@ -314,6 +324,10 @@
   }
   .sl :where(*, *::before, *::after) {
     box-sizing: border-box;
+  }
+  .sl :where(a[href]) {
+    color: var(--sl-act-ink);
+    text-underline-offset: 0.18em;
   }
   .sl :where(button, input, textarea, select) {
     font: inherit;
@@ -367,6 +381,7 @@
     list-style: none;
   }
   .sl :where(:focus-visible) {
+    scroll-margin-block: var(--sl-space-3);
     outline: 2px solid var(--sl-focus);
     outline-offset: 2px;
   }
@@ -982,7 +997,7 @@
     gap: var(--sl-space-2);
     min-height: var(--sl-h);
     padding: 0 10px;
-    border-radius: calc(var(--sl-r-field) - 6px);
+    border-radius: max(var(--sl-r-item), var(--sl-r-field) - 6px);
     text-align: start;
     font-weight: 500;
     white-space: nowrap;
@@ -1244,7 +1259,7 @@
     color: var(--sl-act-ink);
     font-weight: 600;
     padding: 7px 10px;
-    border-radius: calc(var(--sl-r-field) - 6px);
+    border-radius: max(var(--sl-r-item), var(--sl-r-field) - 6px);
     min-width: 0;
   }
   .sl-command-end button span {
@@ -1376,7 +1391,7 @@
     max-width: 100%;
     height: calc(var(--sl-h) - 12px);
     padding: 0 8px 0 10px;
-    border-radius: calc(var(--sl-r-field) - 6px);
+    border-radius: max(var(--sl-r-item), var(--sl-r-field) - 6px);
     font-size: calc(var(--sl-size) - 1px);
     font-weight: 550;
     background: var(--sl-body);
@@ -1530,7 +1545,7 @@
     width: 48px;
     height: 28px;
     border-radius: 14px;
-    background: light-dark(oklch(0.6 0.015 var(--sl-hue)), oklch(0.57 0.015 var(--sl-hue)));
+    background: var(--sl-track);
     transition: background-color 220ms;
   }
   .sl-switch > i > b {
@@ -1656,6 +1671,8 @@
   /* ---- text ---- */
   .sl-field {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    overflow-wrap: anywhere;
     gap: var(--sl-space-2);
     align-content: start;
     min-width: 0;
@@ -1663,7 +1680,7 @@
   .sl-label {
     font-weight: 550;
     font-size: var(--sl-small);
-    line-height: 18px;
+    line-height: 1.45;
     color: var(--sl-ink);
   }
   .sl-label > i {
@@ -1675,7 +1692,7 @@
   .sl-hint,
   .sl-err {
     font-size: var(--sl-small);
-    line-height: 18px;
+    line-height: 1.45;
     color: var(--sl-mute);
   }
   .sl-err {
@@ -1693,6 +1710,7 @@
     gap: var(--sl-space-2);
     border-radius: var(--sl-r-field);
     background: var(--sl-fill);
+    box-shadow: var(--sl-control-line, none);
     transition:
       background-color 200ms,
       box-shadow 220ms;
@@ -1717,8 +1735,8 @@
     appearance: none;
   }
   .sl-box > select option {
-    color: #1d1d22;
-    background: #fff;
+    color: var(--sl-ink);
+    background: var(--sl-pop);
   }
   .sl-box > :is(input, textarea)::placeholder {
     color: var(--sl-mute);
@@ -2793,10 +2811,10 @@
   .sl-tabs > [role="tabpanel"] {
     position: relative;
     overflow-wrap: anywhere;
-    padding: 20px;
-    border-radius: 24px;
+    padding: var(--sl-pad);
+    border-radius: var(--sl-r-card);
     outline-offset: -3px;
-    min-height: calc(1.45em + 40px);
+    min-height: calc(1.45em + 2 * var(--sl-pad));
   }
 
   .sl-rail {
@@ -2846,7 +2864,7 @@
     z-index: 1;
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    gap: var(--sl-space-2);
     height: var(--sl-h);
     padding: 0 var(--sl-pad);
     border-radius: var(--sl-button-radius, var(--sl-r-pill));
@@ -3035,13 +3053,8 @@
     background: var(--sl-sheet);
     border-radius: var(--sl-r-card);
     contain: strict;
-    overscroll-behavior: contain;
-  }
-  .sl-grid[data-whole-rows] {
-    scroll-snap-type: y proximity;
-  }
-  .sl-grid[data-whole-rows] .sl-grid-row {
-    scroll-snap-align: start;
+    overflow-anchor: none;
+    box-shadow: 0 0 0 1px var(--sl-hair);
   }
   .sl-row {
     display: grid;
@@ -3114,7 +3127,7 @@
     top: 0;
     z-index: var(--sl-z-sticky);
     height: var(--sl-head-height);
-    background: inherit;
+    background: var(--sl-sheet);
     font-size: var(--sl-small);
     font-weight: 550;
     color: var(--sl-mute);
@@ -3996,7 +4009,7 @@
     align-items: center;
     height: 1.6em;
     transform: skewX(-10deg);
-    color: var(--sl-act);
+    color: var(--sl-indicator);
   }
   .sl-spin i {
     height: 100%;
@@ -4027,7 +4040,7 @@
     overflow: auto;
   }
 
-  /* Let the browser handle scrolling and dragging. Keep the rail clear of the corner arcs. */
+  /* Use native overlay scrollbars where available. */
 
   :where(
     .sl-grid,
@@ -4044,50 +4057,11 @@
     .sl-code pre,
     .sl-split > div
   ) {
-    --sl-track-start: 10px;
-    --sl-track-end: 10px;
     scrollbar-width: thin;
-    scrollbar-color: color-mix(in srgb, var(--sl-mute) 46%, transparent) transparent;
-    @supports selector(::-webkit-scrollbar) {
-      scrollbar-width: auto;
-      scrollbar-color: auto;
-      &::-webkit-scrollbar {
-        width: 12px;
-        height: 12px;
-      }
-      &::-webkit-scrollbar-track:vertical {
-        margin-top: var(--sl-track-start);
-        margin-bottom: var(--sl-track-end);
-      }
-      &::-webkit-scrollbar-track:horizontal {
-        margin-inline: 18px;
-      }
-      &::-webkit-scrollbar-thumb {
-        border-radius: 10px;
-        border: 4px solid transparent;
-        background: color-mix(in srgb, var(--sl-mute) 42%, transparent) padding-box;
-        min-height: 28px;
-        min-width: 28px;
-      }
-      &::-webkit-scrollbar-thumb:hover {
-        background-color: var(--sl-mute);
-      }
-      &::-webkit-scrollbar-corner {
-        background: transparent;
-      }
-    }
-  }
-  .sl-grid {
-    --sl-track-start: calc(var(--sl-head-height) + 8px);
-    --sl-track-end: 18px;
+    scrollbar-color: var(--sl-scrollbar);
   }
   .sl-scroll {
-    --sl-track-start: 16px;
-    --sl-track-end: 16px;
     outline-offset: -3px;
-  }
-  .sl-panel-body {
-    --sl-track-end: 22px;
   }
   .sl-prose {
     max-width: 64ch;
@@ -5293,7 +5267,7 @@
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scrollbar-width: thin;
-    scrollbar-color: var(--sl-fill-2) transparent;
+    scrollbar-color: var(--sl-scrollbar);
     padding: 2px;
   }
   .sl-board > section {
@@ -5938,45 +5912,45 @@
   }
 }
 
-/* Paper. Warm neutrals, hairlines and quiet controls; the solid accent is kept for the one thing to do next.
+/* Paper. Neutral surfaces, hairlines and quiet controls; the solid accent is kept for the one thing to do next.
    Fully rounded: a corner is half the control height, so one line is a pill and anything taller stays soft.
    What holds controls is rounder by the gap around them. data-corners="soft" on the root gives a tight 6 to 14px scale. */
 @layer slat {
   :root[data-style="paper"] {
     /* surfaces: the page is the lowest, what floats is the lightest */
-    --sl-ground: light-dark(#f9f8f7, #191918);
-    --sl-sheet: light-dark(#fff, #202020);
-    --sl-raised: light-dark(#fff, #2f2f2e);
-    --sl-pop: light-dark(#fff, #272726);
-    --sl-ink: light-dark(#1f1e1c, #eeedea);
-    --sl-mute: light-dark(#65625d, #bcbab4);
-    --sl-hair: light-dark(rgb(40 34 20 / 0.11), rgb(255 252 244 / 0.11));
-    --sl-edge: light-dark(rgb(40 34 20 / 0.2), rgb(255 252 244 / 0.2));
-    --sl-fill: light-dark(rgb(52 44 24 / 0.055), rgb(255 252 244 / 0.065));
-    --sl-fill-2: light-dark(rgb(52 44 24 / 0.1), rgb(255 252 244 / 0.12));
-    --sl-well: light-dark(#fff, rgb(255 252 244 / 0.045));
+    --sl-ground: light-dark(#f7f7f8, #141517);
+    --sl-sheet: light-dark(#fff, #1c1d20);
+    --sl-raised: light-dark(#fff, #303136);
+    --sl-pop: light-dark(#fff, #242529);
+    --sl-ink: light-dark(#1b1c20, #f5f5f6);
+    --sl-mute: light-dark(#565962, #b3b5bc);
+    --sl-hair: light-dark(rgb(25 28 36 / 0.12), rgb(242 244 255 / 0.115));
+    --sl-edge: light-dark(rgb(25 28 36 / 0.24), rgb(242 244 255 / 0.24));
+    --sl-fill: light-dark(rgb(25 28 36 / 0.055), rgb(242 244 255 / 0.075));
+    --sl-fill-2: light-dark(rgb(25 28 36 / 0.1), rgb(242 244 255 / 0.13));
+    --sl-well: light-dark(#fff, rgb(242 244 255 / 0.035));
 
     /* depth: a hairline ring for the edge, a tight shadow for contact, a wide one for height */
-    --sl-ring-1: 0 0 0 1px light-dark(rgb(40 34 20 / 0.08), rgb(255 252 244 / 0.1));
-    --sl-shadow-1: var(--sl-ring-1), 0 1px 2px light-dark(rgb(25 20 10 / 0.05), rgb(0 0 0 / 0.3));
+    --sl-ring-1: 0 0 0 1px var(--sl-hair);
+    --sl-shadow-1: var(--sl-ring-1), 0 1px 2px light-dark(rgb(15 17 22 / 0.05), rgb(0 0 0 / 0.3));
     --sl-shadow-2:
-      var(--sl-ring-1), 0 2px 4px light-dark(rgb(25 20 10 / 0.05), rgb(0 0 0 / 0.28)),
-      0 6px 16px light-dark(rgb(25 20 10 / 0.08), rgb(0 0 0 / 0.32));
+      var(--sl-ring-1), 0 2px 4px light-dark(rgb(15 17 22 / 0.05), rgb(0 0 0 / 0.28)),
+      0 6px 16px light-dark(rgb(15 17 22 / 0.08), rgb(0 0 0 / 0.32));
     --sl-shadow-3:
-      var(--sl-ring-1), 0 4px 8px light-dark(rgb(25 20 10 / 0.05), rgb(0 0 0 / 0.3)),
-      0 16px 36px light-dark(rgb(25 20 10 / 0.13), rgb(0 0 0 / 0.42));
+      var(--sl-ring-1), 0 4px 8px light-dark(rgb(15 17 22 / 0.05), rgb(0 0 0 / 0.3)),
+      0 16px 36px light-dark(rgb(15 17 22 / 0.13), rgb(0 0 0 / 0.42));
     --sl-shadow-modal:
-      var(--sl-ring-1), 0 8px 16px light-dark(rgb(25 20 10 / 0.06), rgb(0 0 0 / 0.3)),
-      0 32px 64px light-dark(rgb(25 20 10 / 0.2), rgb(0 0 0 / 0.55));
-    --sl-scrim: light-dark(rgb(25 22 16 / 0.36), rgb(0 0 0 / 0.58));
+      var(--sl-ring-1), 0 8px 16px light-dark(rgb(15 17 22 / 0.06), rgb(0 0 0 / 0.3)),
+      0 32px 64px light-dark(rgb(15 17 22 / 0.2), rgb(0 0 0 / 0.55));
+    --sl-scrim: light-dark(rgb(15 17 22 / 0.36), rgb(0 0 0 / 0.58));
 
     /* a message is dark in both themes, so it never looks like one more card */
-    --sl-toast: light-dark(#2a2926, #3a3a38);
-    --sl-on-toast: #fbfaf8;
-    --sl-on-toast-mute: #c4c1ba;
+    --sl-toast: light-dark(#26272c, #38393f);
+    --sl-on-toast: #fafafa;
+    --sl-on-toast-mute: #c6c8ce;
     --sl-toast-good: oklch(0.82 0.13 155);
     --sl-toast-bad: oklch(0.79 0.12 25);
-    --sl-toast-act: oklch(0.86 calc(0.075 * var(--sl-chroma)) var(--sl-hue));
+    --sl-toast-act: oklch(0.895 calc(0.065 * var(--sl-chroma)) var(--sl-hue));
 
     --sl-press-depth: 0.975;
     --sl-quick: 90ms;
@@ -5985,20 +5959,20 @@
   }
   @media (pointer: fine) {
     :root[data-style="paper"]:not([data-density="compact"], [data-density="spacious"]) {
-      --sl-h: 36px;
+      --sl-h: 40px;
       --sl-pad: var(--sl-space-3);
-      --sl-row: 44px;
-      --sl-table-row: 44px;
+      --sl-row: 48px;
+      --sl-table-row: 48px;
     }
   }
   :root[data-style="paper"]:not([data-accent="ink"]) {
     --sl-body: light-dark(
-      oklch(0.937 calc(0.032 * var(--sl-chroma)) var(--sl-hue)),
-      oklch(0.345 calc(0.072 * var(--sl-chroma)) var(--sl-hue))
+      oklch(0.925 calc(0.036 * var(--sl-chroma)) var(--sl-hue)),
+      oklch(0.354 calc(0.062 * var(--sl-chroma)) var(--sl-hue))
     );
     --sl-act-ink: light-dark(
-      oklch(0.43 calc(0.17 * var(--sl-chroma)) var(--sl-hue)),
-      oklch(0.86 calc(0.075 * var(--sl-chroma)) var(--sl-hue))
+      oklch(0.395 calc(0.135 * var(--sl-chroma)) var(--sl-hue)),
+      oklch(0.895 calc(0.065 * var(--sl-chroma)) var(--sl-hue))
     );
   }
 
@@ -6021,7 +5995,7 @@
     .sl-btn[data-tone="plain"]:not(.sl-icon, .sl-toggle, [data-state], [aria-expanded="true"], :disabled) {
     box-shadow:
       inset 0 0 0 1px var(--sl-edge),
-      0 1px 1px light-dark(rgb(25 20 10 / 0.04), transparent);
+      0 1px 1px light-dark(rgb(15 17 22 / 0.04), transparent);
     background-color: var(--sl-well);
   }
   [data-style="paper"] .sl-btn.sl-icon:not([data-tone="act"], [aria-pressed="true"]) {
@@ -6084,7 +6058,7 @@
     [data-style="paper"]
       .sl-box:hover:not([data-join], :focus-within, [data-bad], :disabled, :has(:disabled)) {
       background-color: var(--sl-well);
-      box-shadow: inset 0 0 0 1px light-dark(rgb(40 34 20 / 0.34), rgb(255 252 244 / 0.34));
+      box-shadow: inset 0 0 0 1px var(--sl-mute);
     }
   }
   [data-style="paper"] .sl-box[data-bad]:not([data-join]) {
@@ -6173,7 +6147,6 @@
     width: 36px;
     height: 20px;
     border-radius: var(--sl-r-pill);
-    background: light-dark(#8d8a84, #6f6d69);
   }
   [data-style="paper"] .sl-switch > i > b {
     top: 2px;
@@ -6246,11 +6219,11 @@
 
   /* ---- what opens ---- */
   [data-style="paper"] .sl-join > svg {
-    filter: drop-shadow(0 1px 1px light-dark(rgb(25 20 10 / 0.06), rgb(0 0 0 / 0.3)))
-      drop-shadow(0 8px 16px light-dark(rgb(25 20 10 / 0.12), rgb(0 0 0 / 0.4)));
+    filter: drop-shadow(0 1px 1px light-dark(rgb(15 17 22 / 0.06), rgb(0 0 0 / 0.3)))
+      drop-shadow(0 8px 16px light-dark(rgb(15 17 22 / 0.12), rgb(0 0 0 / 0.4)));
   }
   [data-style="paper"] .sl-join > svg path {
-    stroke: light-dark(rgb(40 34 20 / 0.14), rgb(255 252 244 / 0.15));
+    stroke: var(--sl-hair);
   }
   [data-style="paper"] .sl-join[data-tone="ink"] > svg path {
     fill: var(--sl-toast);
@@ -6375,7 +6348,7 @@
     }
   }
   /* ---- surfaces ---- */
-  [data-style="paper"] :is(.sl-grid, .sl-side, .sl-ledger) {
+  [data-style="paper"] :is(.sl-side, .sl-ledger) {
     border-radius: var(--sl-r-card);
     box-shadow: inset 0 0 0 1px var(--sl-hair);
   }
@@ -6401,7 +6374,7 @@
   }
   [data-style="paper"] .sl-prose code {
     border-radius: 4px;
-    color: light-dark(#a8352c, #f0958b);
+    color: var(--sl-act-ink);
   }
   [data-style="paper"] .sl-badge {
     height: 22px;
@@ -6423,9 +6396,7 @@
   [data-style="paper"] .sl-kbd {
     border-radius: var(--sl-r-tick);
     background-color: var(--sl-well);
-    box-shadow:
-      inset 0 0 0 1px var(--sl-hair),
-      inset 0 -1px var(--sl-hair);
+    box-shadow: inset 0 0 0 1px var(--sl-hair);
   }
   [data-style="paper"] .sl-attach {
     border-radius: var(--sl-r-pop);
@@ -6473,18 +6444,11 @@
     overflow: clip;
   }
   [data-style="paper"] .sl-table th {
-    background: none;
-    font-weight: 500;
-  }
-  [data-style="paper"] .sl-table :is(th, td):not(:last-child) {
-    border-inline-end: 1px solid var(--sl-hair);
+    background: var(--sl-fill);
+    font-weight: 600;
   }
   [data-style="paper"] .sl-table tbody tr:hover {
     background: var(--sl-fill);
-  }
-  [data-style="paper"] .sl-grid-head {
-    font-weight: 500;
-    box-shadow: inset 0 -1px var(--sl-hair);
   }
   [data-style="paper"] .sl-grid-head button {
     border-radius: var(--sl-r-item);
@@ -6651,12 +6615,19 @@
 
   /* Finish changes the light on controls, never their fill, focus ring or shadow. */
   [data-finish="glossy"] {
-    --sl-sheen: linear-gradient(180deg, rgb(255 255 255 / 0.09), transparent 55%, rgb(0 0 0 / 0.04));
+    --sl-sheen: linear-gradient(
+      180deg,
+      rgb(255 255 255 / 0.09),
+      rgb(255 255 255 / 0.025) 36%,
+      transparent 55%,
+      rgb(0 0 0 / 0.045)
+    );
   }
   [data-finish="glossy"]
     :is(
       .sl-btn:not([data-tone="quiet"], :disabled, .sl-icon:not([data-tone="act"])),
       .sl-box:not([data-join], .sl-command > *, :disabled, :has(:disabled)),
+      .sl-switch > i,
       .sl-num > input:enabled,
       .sl-otp > b,
       .sl-tape,
@@ -6669,6 +6640,16 @@
     background-image: var(--sl-sheen);
   }
 
+  @media (pointer: coarse) {
+    [data-style="paper"] :is(.sl-item-btn, .sl-context .sl-item-btn, .sl-side a, .sl-side-fold) {
+      min-height: var(--sl-h);
+    }
+  }
+  :root[data-style="paper"][data-contrast="more"] {
+    --sl-mute: var(--sl-ink);
+    --sl-hair: light-dark(#676768, #bdbdbd);
+    --sl-edge: light-dark(#4d4d4c, #d5d5d3);
+  }
   @media (prefers-contrast: more) {
     :root[data-style="paper"] {
       --sl-mute: var(--sl-ink);

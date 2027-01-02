@@ -53,7 +53,7 @@ Type is Onest (`npm i @fontsource-variable/onest`, then `import "@fontsource-var
 
 ## Paper and Classic
 
-The demo starts with the Paper style and a cobalt accent. Paper uses warm neutrals and outlined controls. Classic uses cooler neutrals and filled controls. Choose either style in Appearance.
+The demo starts with the Paper style, soft corners and a cobalt accent. Paper uses neutral surfaces and outlined controls. Classic uses cooler neutrals and filled controls. Choose either style in Appearance.
 
 ```html
 <html data-style="paper" data-density="default">
@@ -64,6 +64,8 @@ The demo starts with the Paper style and a cobalt accent. Paper uses warm neutra
 The demo also sets `--sl-hue: 264` and `--sl-chroma: 1` for cobalt. Density, finish and theme remain independent of the style.
 
 Both styles support `data-corners="round"` for pill controls and larger, proportional panel corners, or `data-corners="soft"` for a tighter 6–14px scale. Paper defaults to round. Classic keeps its original continuous curves when you omit the attribute. Use `data-finish="glossy"` for a subtle highlight on controls. The matte finish is the default.
+
+Use `data-contrast="more"` on the root for stronger outlines and secondary text. Slat also honors `prefers-contrast: more`. The Install page reflects the current appearance settings.
 
 ## Review controls
 

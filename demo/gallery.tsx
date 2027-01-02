@@ -100,6 +100,64 @@ const Tile = memo(function Tile({
   )
 })
 type Examples = Record<ComponentName, () => ReactNode>
+function ComponentSearch({
+  q,
+  setQ,
+  first,
+}: {
+  q: string
+  setQ: (q: string) => void
+  first: ComponentName | undefined
+}) {
+  S.useHotkey("k", () => {
+    if (!document.querySelector(".sl-panel:not([inert]),.sl-join")) {
+      const input = document.querySelector<HTMLInputElement>("#find")
+      input?.focus()
+      input?.select()
+    }
+  })
+  return (
+    <S.Input
+      id="find"
+      aria-label="Find a component"
+      placeholder="Search components…"
+      before={<S.SearchIcon size={16} />}
+      value={q}
+      onKeyDown={(e) => {
+        if (e.key === "Escape") setQ("")
+        if (e.key === "Enter" && normalize(q) && !e.nativeEvent.isComposing && first)
+          location.hash = link(first)
+      }}
+      onChange={(e) => setQ(e.target.value)}
+    />
+  )
+}
+
+export function InspectorNav({ name }: { name: ComponentName }) {
+  const [q, setQ] = useState("")
+  const rail = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    const current = rail.current?.querySelector<HTMLElement>("[aria-current]")
+    if (current && !q) current.scrollIntoView({ block: "nearest", inline: "center" })
+  }, [name, q])
+  const category = map[name].category
+  const list = normalize(q) ? (search(q)[0]?.[1] ?? []) : names.filter((n) => map[n].category === category)
+  return (
+    <nav className="rail inspector-nav" aria-label="Browse components">
+      <ComponentSearch q={q} setQ={setQ} first={list[0]} />
+      <strong>{normalize(q) ? "Search results" : category}</strong>
+      <div className="railset" ref={rail}>
+        {list.map((n) => (
+          <a key={n} href={link(n)} aria-current={n === name ? "page" : undefined}>
+            {n}
+          </a>
+        ))}
+        {!list.length && <span role="status">No matching components</span>}
+      </div>
+    </nav>
+  )
+}
+
 export function Gallery({ examples, Mark }: { examples: Examples; Mark: ComponentType<{ size?: number }> }) {
   const [q, setQ] = useState<string>(() => history.state?.slatQuery ?? ""),
     [here, setHere] = useState(sets[0]![0])
@@ -127,13 +185,6 @@ export function Gallery({ examples, Mark }: { examples: Examples; Mark: Componen
   const query = normalize(q)
   const shown = search(q, onlySaved ? saved : names)
   const count = shown.reduce((n, [, list]) => n + list.length, 0)
-  S.useHotkey("k", () => {
-    if (!document.querySelector(".sl-panel:not([inert]),.sl-join")) {
-      const input = document.querySelector<HTMLInputElement>("#find")
-      input?.focus()
-      input?.select()
-    }
-  })
   const shelf = useRef<HTMLDivElement>(null)
   const active = shown.some(([k]) => k === here) ? here : shown[0]?.[0]
   useEffect(() => {
@@ -168,19 +219,7 @@ export function Gallery({ examples, Mark }: { examples: Examples; Mark: Componen
   return (
     <div className="lib">
       <nav className="rail" aria-label="Kinds of component">
-        <S.Input
-          id="find"
-          aria-label="Find a component"
-          placeholder="Name or task…"
-          before={<S.SearchIcon size={16} />}
-          value={q}
-          onKeyDown={(e) => {
-            if (e.key === "Escape") setQ("")
-            if (e.key === "Enter" && query && !e.nativeEvent.isComposing && shown[0]?.[1][0])
-              location.hash = link(shown[0][1][0])
-          }}
-          onChange={(e) => setQ(e.target.value)}
-        />
+        <ComponentSearch q={q} setQ={setQ} first={shown[0]?.[1][0]} />
         <div className="railset">
           <S.Fuse one at={active + String(shown.length)} />
           {shown.map(([k, l]) => (
@@ -211,10 +250,10 @@ export function Gallery({ examples, Mark }: { examples: Examples; Mark: Componen
             ]}
           />
         </div>
-        <p className="lead" role="status">
+        <p className={S.cx("lead", !query && !onlySaved && "catalog-help")} role="status">
           {query || onlySaved
             ? `${count} ${count === 1 ? "component" : "components"}`
-            : "Open a component name for props, anatomy and usage."}
+            : "Try an example or select its name for props and usage."}
         </p>
         {!query && !onlySaved && (
           <div className="suggestions">

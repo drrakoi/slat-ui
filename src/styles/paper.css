@@ -1,42 +1,42 @@
-/* Paper. Warm neutrals, hairlines and quiet controls; the solid accent is kept for the one thing to do next.
+/* Paper. Neutral surfaces, hairlines and quiet controls; the solid accent is kept for the one thing to do next.
    Fully rounded: a corner is half the control height, so one line is a pill and anything taller stays soft.
    What holds controls is rounder by the gap around them. data-corners="soft" on the root gives a tight 6 to 14px scale. */
 @layer slat {
   :root[data-style="paper"] {
     /* surfaces: the page is the lowest, what floats is the lightest */
-    --sl-ground: light-dark(#f9f8f7, #191918);
-    --sl-sheet: light-dark(#fff, #202020);
-    --sl-raised: light-dark(#fff, #2f2f2e);
-    --sl-pop: light-dark(#fff, #272726);
-    --sl-ink: light-dark(#1f1e1c, #eeedea);
-    --sl-mute: light-dark(#65625d, #bcbab4);
-    --sl-hair: light-dark(rgb(40 34 20 / 0.11), rgb(255 252 244 / 0.11));
-    --sl-edge: light-dark(rgb(40 34 20 / 0.2), rgb(255 252 244 / 0.2));
-    --sl-fill: light-dark(rgb(52 44 24 / 0.055), rgb(255 252 244 / 0.065));
-    --sl-fill-2: light-dark(rgb(52 44 24 / 0.1), rgb(255 252 244 / 0.12));
-    --sl-well: light-dark(#fff, rgb(255 252 244 / 0.045));
+    --sl-ground: light-dark(#f7f7f8, #141517);
+    --sl-sheet: light-dark(#fff, #1c1d20);
+    --sl-raised: light-dark(#fff, #303136);
+    --sl-pop: light-dark(#fff, #242529);
+    --sl-ink: light-dark(#1b1c20, #f5f5f6);
+    --sl-mute: light-dark(#565962, #b3b5bc);
+    --sl-hair: light-dark(rgb(25 28 36 / 0.12), rgb(242 244 255 / 0.115));
+    --sl-edge: light-dark(rgb(25 28 36 / 0.24), rgb(242 244 255 / 0.24));
+    --sl-fill: light-dark(rgb(25 28 36 / 0.055), rgb(242 244 255 / 0.075));
+    --sl-fill-2: light-dark(rgb(25 28 36 / 0.1), rgb(242 244 255 / 0.13));
+    --sl-well: light-dark(#fff, rgb(242 244 255 / 0.035));
 
     /* depth: a hairline ring for the edge, a tight shadow for contact, a wide one for height */
-    --sl-ring-1: 0 0 0 1px light-dark(rgb(40 34 20 / 0.08), rgb(255 252 244 / 0.1));
-    --sl-shadow-1: var(--sl-ring-1), 0 1px 2px light-dark(rgb(25 20 10 / 0.05), rgb(0 0 0 / 0.3));
+    --sl-ring-1: 0 0 0 1px var(--sl-hair);
+    --sl-shadow-1: var(--sl-ring-1), 0 1px 2px light-dark(rgb(15 17 22 / 0.05), rgb(0 0 0 / 0.3));
     --sl-shadow-2:
-      var(--sl-ring-1), 0 2px 4px light-dark(rgb(25 20 10 / 0.05), rgb(0 0 0 / 0.28)),
-      0 6px 16px light-dark(rgb(25 20 10 / 0.08), rgb(0 0 0 / 0.32));
+      var(--sl-ring-1), 0 2px 4px light-dark(rgb(15 17 22 / 0.05), rgb(0 0 0 / 0.28)),
+      0 6px 16px light-dark(rgb(15 17 22 / 0.08), rgb(0 0 0 / 0.32));
     --sl-shadow-3:
-      var(--sl-ring-1), 0 4px 8px light-dark(rgb(25 20 10 / 0.05), rgb(0 0 0 / 0.3)),
-      0 16px 36px light-dark(rgb(25 20 10 / 0.13), rgb(0 0 0 / 0.42));
+      var(--sl-ring-1), 0 4px 8px light-dark(rgb(15 17 22 / 0.05), rgb(0 0 0 / 0.3)),
+      0 16px 36px light-dark(rgb(15 17 22 / 0.13), rgb(0 0 0 / 0.42));
     --sl-shadow-modal:
-      var(--sl-ring-1), 0 8px 16px light-dark(rgb(25 20 10 / 0.06), rgb(0 0 0 / 0.3)),
-      0 32px 64px light-dark(rgb(25 20 10 / 0.2), rgb(0 0 0 / 0.55));
-    --sl-scrim: light-dark(rgb(25 22 16 / 0.36), rgb(0 0 0 / 0.58));
+      var(--sl-ring-1), 0 8px 16px light-dark(rgb(15 17 22 / 0.06), rgb(0 0 0 / 0.3)),
+      0 32px 64px light-dark(rgb(15 17 22 / 0.2), rgb(0 0 0 / 0.55));
+    --sl-scrim: light-dark(rgb(15 17 22 / 0.36), rgb(0 0 0 / 0.58));
 
     /* a message is dark in both themes, so it never looks like one more card */
-    --sl-toast: light-dark(#2a2926, #3a3a38);
-    --sl-on-toast: #fbfaf8;
-    --sl-on-toast-mute: #c4c1ba;
+    --sl-toast: light-dark(#26272c, #38393f);
+    --sl-on-toast: #fafafa;
+    --sl-on-toast-mute: #c6c8ce;
     --sl-toast-good: oklch(0.82 0.13 155);
     --sl-toast-bad: oklch(0.79 0.12 25);
-    --sl-toast-act: oklch(0.86 calc(0.075 * var(--sl-chroma)) var(--sl-hue));
+    --sl-toast-act: oklch(0.895 calc(0.065 * var(--sl-chroma)) var(--sl-hue));
 
     --sl-press-depth: 0.975;
     --sl-quick: 90ms;
@@ -45,20 +45,20 @@
   }
   @media (pointer: fine) {
     :root[data-style="paper"]:not([data-density="compact"], [data-density="spacious"]) {
-      --sl-h: 36px;
+      --sl-h: 40px;
       --sl-pad: var(--sl-space-3);
-      --sl-row: 44px;
-      --sl-table-row: 44px;
+      --sl-row: 48px;
+      --sl-table-row: 48px;
     }
   }
   :root[data-style="paper"]:not([data-accent="ink"]) {
     --sl-body: light-dark(
-      oklch(0.937 calc(0.032 * var(--sl-chroma)) var(--sl-hue)),
-      oklch(0.345 calc(0.072 * var(--sl-chroma)) var(--sl-hue))
+      oklch(0.925 calc(0.036 * var(--sl-chroma)) var(--sl-hue)),
+      oklch(0.354 calc(0.062 * var(--sl-chroma)) var(--sl-hue))
     );
     --sl-act-ink: light-dark(
-      oklch(0.43 calc(0.17 * var(--sl-chroma)) var(--sl-hue)),
-      oklch(0.86 calc(0.075 * var(--sl-chroma)) var(--sl-hue))
+      oklch(0.395 calc(0.135 * var(--sl-chroma)) var(--sl-hue)),
+      oklch(0.895 calc(0.065 * var(--sl-chroma)) var(--sl-hue))
     );
   }
 
@@ -81,7 +81,7 @@
     .sl-btn[data-tone="plain"]:not(.sl-icon, .sl-toggle, [data-state], [aria-expanded="true"], :disabled) {
     box-shadow:
       inset 0 0 0 1px var(--sl-edge),
-      0 1px 1px light-dark(rgb(25 20 10 / 0.04), transparent);
+      0 1px 1px light-dark(rgb(15 17 22 / 0.04), transparent);
     background-color: var(--sl-well);
   }
   [data-style="paper"] .sl-btn.sl-icon:not([data-tone="act"], [aria-pressed="true"]) {
@@ -144,7 +144,7 @@
     [data-style="paper"]
       .sl-box:hover:not([data-join], :focus-within, [data-bad], :disabled, :has(:disabled)) {
       background-color: var(--sl-well);
-      box-shadow: inset 0 0 0 1px light-dark(rgb(40 34 20 / 0.34), rgb(255 252 244 / 0.34));
+      box-shadow: inset 0 0 0 1px var(--sl-mute);
     }
   }
   [data-style="paper"] .sl-box[data-bad]:not([data-join]) {
@@ -233,7 +233,6 @@
     width: 36px;
     height: 20px;
     border-radius: var(--sl-r-pill);
-    background: light-dark(#8d8a84, #6f6d69);
   }
   [data-style="paper"] .sl-switch > i > b {
     top: 2px;
@@ -306,11 +305,11 @@
 
   /* ---- what opens ---- */
   [data-style="paper"] .sl-join > svg {
-    filter: drop-shadow(0 1px 1px light-dark(rgb(25 20 10 / 0.06), rgb(0 0 0 / 0.3)))
-      drop-shadow(0 8px 16px light-dark(rgb(25 20 10 / 0.12), rgb(0 0 0 / 0.4)));
+    filter: drop-shadow(0 1px 1px light-dark(rgb(15 17 22 / 0.06), rgb(0 0 0 / 0.3)))
+      drop-shadow(0 8px 16px light-dark(rgb(15 17 22 / 0.12), rgb(0 0 0 / 0.4)));
   }
   [data-style="paper"] .sl-join > svg path {
-    stroke: light-dark(rgb(40 34 20 / 0.14), rgb(255 252 244 / 0.15));
+    stroke: var(--sl-hair);
   }
   [data-style="paper"] .sl-join[data-tone="ink"] > svg path {
     fill: var(--sl-toast);
@@ -435,7 +434,7 @@
     }
   }
   /* ---- surfaces ---- */
-  [data-style="paper"] :is(.sl-grid, .sl-side, .sl-ledger) {
+  [data-style="paper"] :is(.sl-side, .sl-ledger) {
     border-radius: var(--sl-r-card);
     box-shadow: inset 0 0 0 1px var(--sl-hair);
   }
@@ -461,7 +460,7 @@
   }
   [data-style="paper"] .sl-prose code {
     border-radius: 4px;
-    color: light-dark(#a8352c, #f0958b);
+    color: var(--sl-act-ink);
   }
   [data-style="paper"] .sl-badge {
     height: 22px;
@@ -483,9 +482,7 @@
   [data-style="paper"] .sl-kbd {
     border-radius: var(--sl-r-tick);
     background-color: var(--sl-well);
-    box-shadow:
-      inset 0 0 0 1px var(--sl-hair),
-      inset 0 -1px var(--sl-hair);
+    box-shadow: inset 0 0 0 1px var(--sl-hair);
   }
   [data-style="paper"] .sl-attach {
     border-radius: var(--sl-r-pop);
@@ -533,18 +530,11 @@
     overflow: clip;
   }
   [data-style="paper"] .sl-table th {
-    background: none;
-    font-weight: 500;
-  }
-  [data-style="paper"] .sl-table :is(th, td):not(:last-child) {
-    border-inline-end: 1px solid var(--sl-hair);
+    background: var(--sl-fill);
+    font-weight: 600;
   }
   [data-style="paper"] .sl-table tbody tr:hover {
     background: var(--sl-fill);
-  }
-  [data-style="paper"] .sl-grid-head {
-    font-weight: 500;
-    box-shadow: inset 0 -1px var(--sl-hair);
   }
   [data-style="paper"] .sl-grid-head button {
     border-radius: var(--sl-r-item);
@@ -711,12 +701,19 @@
 
   /* Finish changes the light on controls, never their fill, focus ring or shadow. */
   [data-finish="glossy"] {
-    --sl-sheen: linear-gradient(180deg, rgb(255 255 255 / 0.09), transparent 55%, rgb(0 0 0 / 0.04));
+    --sl-sheen: linear-gradient(
+      180deg,
+      rgb(255 255 255 / 0.09),
+      rgb(255 255 255 / 0.025) 36%,
+      transparent 55%,
+      rgb(0 0 0 / 0.045)
+    );
   }
   [data-finish="glossy"]
     :is(
       .sl-btn:not([data-tone="quiet"], :disabled, .sl-icon:not([data-tone="act"])),
       .sl-box:not([data-join], .sl-command > *, :disabled, :has(:disabled)),
+      .sl-switch > i,
       .sl-num > input:enabled,
       .sl-otp > b,
       .sl-tape,
@@ -729,6 +726,16 @@
     background-image: var(--sl-sheen);
   }
 
+  @media (pointer: coarse) {
+    [data-style="paper"] :is(.sl-item-btn, .sl-context .sl-item-btn, .sl-side a, .sl-side-fold) {
+      min-height: var(--sl-h);
+    }
+  }
+  :root[data-style="paper"][data-contrast="more"] {
+    --sl-mute: var(--sl-ink);
+    --sl-hair: light-dark(#676768, #bdbdbd);
+    --sl-edge: light-dark(#4d4d4c, #d5d5d3);
+  }
   @media (prefers-contrast: more) {
     :root[data-style="paper"] {
       --sl-mute: var(--sl-ink);

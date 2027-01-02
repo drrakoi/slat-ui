@@ -397,7 +397,7 @@
     gap: var(--sl-space-2);
     min-height: var(--sl-h);
     padding: 0 10px;
-    border-radius: calc(var(--sl-r-field) - 6px);
+    border-radius: max(var(--sl-r-item), var(--sl-r-field) - 6px);
     text-align: start;
     font-weight: 500;
     white-space: nowrap;
@@ -659,7 +659,7 @@
     color: var(--sl-act-ink);
     font-weight: 600;
     padding: 7px 10px;
-    border-radius: calc(var(--sl-r-field) - 6px);
+    border-radius: max(var(--sl-r-item), var(--sl-r-field) - 6px);
     min-width: 0;
   }
   .sl-command-end button span {
@@ -791,7 +791,7 @@
     max-width: 100%;
     height: calc(var(--sl-h) - 12px);
     padding: 0 8px 0 10px;
-    border-radius: calc(var(--sl-r-field) - 6px);
+    border-radius: max(var(--sl-r-item), var(--sl-r-field) - 6px);
     font-size: calc(var(--sl-size) - 1px);
     font-weight: 550;
     background: var(--sl-body);
@@ -945,7 +945,7 @@
     width: 48px;
     height: 28px;
     border-radius: 14px;
-    background: light-dark(oklch(0.6 0.015 var(--sl-hue)), oklch(0.57 0.015 var(--sl-hue)));
+    background: var(--sl-track);
     transition: background-color 220ms;
   }
   .sl-switch > i > b {
@@ -1071,6 +1071,8 @@
   /* ---- text ---- */
   .sl-field {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    overflow-wrap: anywhere;
     gap: var(--sl-space-2);
     align-content: start;
     min-width: 0;
@@ -1078,7 +1080,7 @@
   .sl-label {
     font-weight: 550;
     font-size: var(--sl-small);
-    line-height: 18px;
+    line-height: 1.45;
     color: var(--sl-ink);
   }
   .sl-label > i {
@@ -1090,7 +1092,7 @@
   .sl-hint,
   .sl-err {
     font-size: var(--sl-small);
-    line-height: 18px;
+    line-height: 1.45;
     color: var(--sl-mute);
   }
   .sl-err {
@@ -1108,6 +1110,7 @@
     gap: var(--sl-space-2);
     border-radius: var(--sl-r-field);
     background: var(--sl-fill);
+    box-shadow: var(--sl-control-line, none);
     transition:
       background-color 200ms,
       box-shadow 220ms;
@@ -1132,8 +1135,8 @@
     appearance: none;
   }
   .sl-box > select option {
-    color: #1d1d22;
-    background: #fff;
+    color: var(--sl-ink);
+    background: var(--sl-pop);
   }
   .sl-box > :is(input, textarea)::placeholder {
     color: var(--sl-mute);

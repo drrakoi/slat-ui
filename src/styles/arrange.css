@@ -150,7 +150,7 @@
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scrollbar-width: thin;
-    scrollbar-color: var(--sl-fill-2) transparent;
+    scrollbar-color: var(--sl-scrollbar);
     padding: 2px;
   }
   .sl-board > section {

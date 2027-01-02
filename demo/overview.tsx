@@ -82,50 +82,51 @@ const demos = [
 export function Overview({ children }: { children: ReactNode }) {
   const [current, set] = useState("Sentence")
   return (
-    <section className="in introduction">
-      <div className="hero-copy">
-        <div>
-          <h1>Components that fit together.</h1>
-          <p>
-            A React library where selections join, menus stay attached, and every component comes with its
-            source.
-          </p>
-          <div className="hero-actions">
-            <a href="#components">
-              Explore {names.length} components <span aria-hidden>→</span>
+    <section className="introduction">
+      <div className="in">
+        <div className="hero-copy">
+          <div>
+            <h1>
+              Components <span>that fit together.</span>
+            </h1>
+            <p>A React library with joined selections, attached menus, and source code you can edit.</p>
+            <div className="hero-actions">
+              <a href="#components">
+                Browse {names.length} components <span aria-hidden>→</span>
+              </a>
+              <a href="#install">Get started</a>
+            </div>
+          </div>
+          <StudioArt />
+        </div>
+        <div className="workbench">
+          <div className="demo-picker">
+            <S.Select
+              soft
+              label="Try a component"
+              value={current}
+              onValueChange={set}
+              options={demos.map(({ label, name, icon: Icon }) => ({
+                label,
+                value: name,
+                icon: <Icon size={17} />,
+              }))}
+            />
+            <a href={link(current)}>
+              View docs <span aria-hidden>↗</span>
             </a>
-            <a href="#install">Get started</a>
           </div>
-        </div>
-        <StudioArt />
-      </div>
-      <div className="workbench">
-        <div className="demo-picker">
-          <S.Select
-            soft
-            label="Try a component"
-            value={current}
-            onValueChange={set}
-            options={demos.map(({ label, name, icon: Icon }) => ({
-              label,
-              value: name,
-              icon: <Icon size={17} />,
-            }))}
-          />
-          <a href={link(current)}>
-            View docs <span aria-hidden>↗</span>
-          </a>
-        </div>
-        <div className="stagecard">
-          <div hidden={current !== "Sentence"}>{children}</div>
-          <div hidden={current !== "Proof Compare"}>
-            <ProofCompare />
-          </div>
-          <div hidden={current !== "Allocation"}>
-            <Allocation />
-          </div>
-          <div hidden={current !== "Revision Field"}>
-            <RevisionField />
+          <div className="stagecard">
+            <div hidden={current !== "Sentence"}>{children}</div>
+            <div hidden={current !== "Proof Compare"}>
+              <ProofCompare />
+            </div>
+            <div hidden={current !== "Allocation"}>
+              <Allocation />
+            </div>
+            <div hidden={current !== "Revision Field"}>
+              <RevisionField />
+            </div>
           </div>
         </div>
       </div>

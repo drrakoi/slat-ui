@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from "react"
 import * as S from "../src"
 import { link, names, slug, symbol } from "./catalog"
 import { docs } from "./code"
+import { InspectorNav } from "./gallery"
 import { Inspector, primitives, PrimitiveSample, type Primitive } from "./inspector"
 import * as patterns from "./patterns"
 import { Playground } from "./studio"
@@ -280,7 +281,10 @@ export function System({ section, item, children }: { section: string; item: str
           </div>
         )
       ) : component ? (
-        <Inspector name={component} />
+        <div className="lib">
+          <InspectorNav name={component} />
+          <Inspector name={component} />
+        </div>
       ) : (
         children
       )}

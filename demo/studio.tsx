@@ -64,7 +64,7 @@ export function Playground({ motion }: { motion: boolean }) {
     "--sl-font": fontFamily,
     "--sl-r-card": v.radius + "px",
     "--sl-press-depth": String(1 - v.depth / 100),
-    "--sl-act": `light-dark(oklch(0.51 ${(v.chroma * 0.00205).toFixed(4)} ${v.hue}), oklch(0.52 ${(v.chroma * 0.0019).toFixed(4)} ${v.hue}))`,
+    "--sl-act": `light-dark(oklch(0.505 ${(v.chroma * 0.00179).toFixed(4)} ${v.hue}), oklch(0.515 ${(v.chroma * 0.00172).toFixed(4)} ${v.hue}))`,
     "--sl-surface-default": `color-mix(in oklab, var(--sl-act) ${v.contrast}%, var(--sl-sheet))`,
     ...Object.fromEntries([1, 2, 3, 4, 6].map((n) => ["--sl-space-" + n, n * v.space + "px"])),
   }

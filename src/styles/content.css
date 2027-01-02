@@ -30,13 +30,8 @@
     background: var(--sl-sheet);
     border-radius: var(--sl-r-card);
     contain: strict;
-    overscroll-behavior: contain;
-  }
-  .sl-grid[data-whole-rows] {
-    scroll-snap-type: y proximity;
-  }
-  .sl-grid[data-whole-rows] .sl-grid-row {
-    scroll-snap-align: start;
+    overflow-anchor: none;
+    box-shadow: 0 0 0 1px var(--sl-hair);
   }
   .sl-row {
     display: grid;
@@ -109,7 +104,7 @@
     top: 0;
     z-index: var(--sl-z-sticky);
     height: var(--sl-head-height);
-    background: inherit;
+    background: var(--sl-sheet);
     font-size: var(--sl-small);
     font-weight: 550;
     color: var(--sl-mute);
@@ -991,7 +986,7 @@
     align-items: center;
     height: 1.6em;
     transform: skewX(-10deg);
-    color: var(--sl-act);
+    color: var(--sl-indicator);
   }
   .sl-spin i {
     height: 100%;
@@ -1022,7 +1017,7 @@
     overflow: auto;
   }
 
-  /* Let the browser handle scrolling and dragging. Keep the rail clear of the corner arcs. */
+  /* Use native overlay scrollbars where available. */
 
   :where(
     .sl-grid,
@@ -1039,50 +1034,11 @@
     .sl-code pre,
     .sl-split > div
   ) {
-    --sl-track-start: 10px;
-    --sl-track-end: 10px;
     scrollbar-width: thin;
-    scrollbar-color: color-mix(in srgb, var(--sl-mute) 46%, transparent) transparent;
-    @supports selector(::-webkit-scrollbar) {
-      scrollbar-width: auto;
-      scrollbar-color: auto;
-      &::-webkit-scrollbar {
-        width: 12px;
-        height: 12px;
-      }
-      &::-webkit-scrollbar-track:vertical {
-        margin-top: var(--sl-track-start);
-        margin-bottom: var(--sl-track-end);
-      }
-      &::-webkit-scrollbar-track:horizontal {
-        margin-inline: 18px;
-      }
-      &::-webkit-scrollbar-thumb {
-        border-radius: 10px;
-        border: 4px solid transparent;
-        background: color-mix(in srgb, var(--sl-mute) 42%, transparent) padding-box;
-        min-height: 28px;
-        min-width: 28px;
-      }
-      &::-webkit-scrollbar-thumb:hover {
-        background-color: var(--sl-mute);
-      }
-      &::-webkit-scrollbar-corner {
-        background: transparent;
-      }
-    }
-  }
-  .sl-grid {
-    --sl-track-start: calc(var(--sl-head-height) + 8px);
-    --sl-track-end: 18px;
+    scrollbar-color: var(--sl-scrollbar);
   }
   .sl-scroll {
-    --sl-track-start: 16px;
-    --sl-track-end: 16px;
     outline-offset: -3px;
-  }
-  .sl-panel-body {
-    --sl-track-end: 22px;
   }
   .sl-prose {
     max-width: 64ch;

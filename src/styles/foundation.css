@@ -35,31 +35,33 @@
     --sl-hue: 288;
     --sl-chroma: 1;
     /* surfaces, back to front: neutral, so the accent is the only colour */
-    --sl-ground: light-dark(oklch(0.968 0.003 265), oklch(0.15 0.005 265));
-    --sl-sheet: light-dark(#fff, oklch(0.212 0.007 265));
-    --sl-raised: light-dark(#fff, oklch(0.32 0.007 265));
+    --sl-ground: light-dark(#f3f5f8, #111318);
+    --sl-sheet: light-dark(#fff, #1b1e24);
+    --sl-raised: light-dark(#fff, #2c3039);
     /* fills sit on any surface */
-    --sl-fill: light-dark(oklch(0.45 0.015 265 / 0.085), oklch(0.92 0.015 265 / 0.1));
-    --sl-fill-2: light-dark(oklch(0.45 0.012 265 / 0.13), oklch(0.92 0.015 265 / 0.17));
-    --sl-hair: light-dark(oklch(0.4 0.01 265 / 0.19), oklch(0.95 0.01 265 / 0.18));
+    --sl-fill: light-dark(rgb(36 55 90 / 0.08), rgb(220 232 255 / 0.095));
+    --sl-fill-2: light-dark(rgb(36 55 90 / 0.14), rgb(220 232 255 / 0.16));
+    --sl-hair: light-dark(rgb(20 35 60 / 0.13), rgb(224 232 255 / 0.13));
+    --sl-scrollbar: color-mix(in srgb, var(--sl-mute) 56%, transparent) transparent;
+    --sl-track: light-dark(#787d88, #757b87);
     --sl-well: var(--sl-fill);
     --sl-edge: var(--sl-hair);
     /* text */
-    --sl-ink: light-dark(oklch(0.25 0.008 265), oklch(0.955 0.003 265));
-    --sl-mute: light-dark(oklch(0.415 0.012 265), oklch(0.85 0.012 265));
+    --sl-ink: light-dark(#171b24, #f1f3f7);
+    --sl-mute: light-dark(#50596a, #b8c0cb);
     /* accent */
     --sl-act: light-dark(
-      oklch(0.51 calc(0.205 * var(--sl-chroma)) var(--sl-hue)),
-      oklch(0.52 calc(0.19 * var(--sl-chroma)) var(--sl-hue))
+      oklch(0.505 calc(0.179 * var(--sl-chroma)) var(--sl-hue)),
+      oklch(0.515 calc(0.172 * var(--sl-chroma)) var(--sl-hue))
     );
     --sl-on-act: #fff;
     /* Small marks need more contrast against dark tracks than a solid button does. */
     --sl-indicator: light-dark(var(--sl-act), color-mix(in oklab, var(--sl-act-ink) 68%, var(--sl-act)));
     --sl-focus: light-dark(var(--sl-act), var(--sl-act-ink));
-    --sl-disabled-opacity: 0.45;
+    --sl-disabled-opacity: 0.55;
     --sl-act-ink: light-dark(
-      oklch(0.38 calc(0.18 * var(--sl-chroma)) var(--sl-hue)),
-      oklch(0.92 calc(0.055 * var(--sl-chroma)) var(--sl-hue))
+      oklch(0.39 calc(0.14 * var(--sl-chroma)) var(--sl-hue)),
+      oklch(0.895 calc(0.067 * var(--sl-chroma)) var(--sl-hue))
     );
     --sl-tint: light-dark(
       oklch(0.55 calc(0.2 * var(--sl-chroma)) var(--sl-hue) / 0.09),
@@ -67,19 +69,19 @@
     );
     /* the body behind larger things: a row, a range, where you are */
     --sl-body: light-dark(
-      oklch(0.9 calc(0.055 * var(--sl-chroma)) var(--sl-hue)),
-      oklch(0.37 calc(0.1 * var(--sl-chroma)) var(--sl-hue))
+      oklch(0.908 calc(0.047 * var(--sl-chroma)) var(--sl-hue)),
+      oklch(0.365 calc(0.073 * var(--sl-chroma)) var(--sl-hue))
     );
-    --sl-pop: light-dark(#fff, oklch(0.255 0.006 265));
+    --sl-pop: light-dark(#fff, #23272f);
     /* the ghost: where the body could go next */
     --sl-ghost: var(--sl-fill);
     /* states */
-    --sl-bad: light-dark(oklch(0.52 0.19 25), oklch(0.8 0.125 22));
+    --sl-bad: light-dark(oklch(0.475 0.175 25), oklch(0.8 0.125 22));
     --sl-bad-fill: oklch(0.51 0.2 25);
     --sl-bad-tint: light-dark(oklch(0.6 0.2 25 / 0.1), oklch(0.68 0.18 25 / 0.18));
-    --sl-good: light-dark(oklch(0.47 0.115 152), oklch(0.82 0.13 152));
+    --sl-good: light-dark(oklch(0.425 0.1 152), oklch(0.82 0.13 152));
     --sl-good-tint: light-dark(oklch(0.65 0.16 152 / 0.15), oklch(0.75 0.15 152 / 0.16));
-    --sl-note: light-dark(oklch(0.5 0.11 65), oklch(0.84 0.115 80));
+    --sl-note: light-dark(oklch(0.435 0.1 65), oklch(0.84 0.115 80));
     --sl-note-tint: light-dark(oklch(0.78 0.15 75 / 0.2), oklch(0.8 0.14 78 / 0.16));
 
     --sl-shadow-1:
@@ -96,7 +98,7 @@
 
     --sl-font: "Onest Variable", Onest, system-ui, sans-serif;
     --sl-size: 15px;
-    --sl-small: 13px;
+    --sl-small: 13.5px;
     --sl-h: 40px;
     --sl-row: 52px;
     --sl-space-1: 4px;
@@ -271,7 +273,7 @@
     --sl-row: 40px;
     --sl-pad: var(--sl-space-3);
     --sl-size: 14px;
-    --sl-small: 12.5px;
+    --sl-small: 13px;
     --sl-r-field: 13px;
     --sl-r-card: 23px;
     --sl-r-panel: 30px;
@@ -299,8 +301,16 @@
   @media (prefers-contrast: more) {
     :root {
       --sl-hair: light-dark(#6b6b74, #a6a6b2);
+      --sl-control-line: inset 0 0 0 1px var(--sl-hair);
       --sl-mute: var(--sl-ink);
     }
+  }
+
+  :root[data-contrast="more"] {
+    --sl-mute: var(--sl-ink);
+    --sl-hair: light-dark(#58585f, #c6c6cf);
+    --sl-edge: var(--sl-hair);
+    --sl-control-line: inset 0 0 0 1px var(--sl-hair);
   }
 
   .sl {
@@ -314,6 +324,10 @@
   }
   .sl :where(*, *::before, *::after) {
     box-sizing: border-box;
+  }
+  .sl :where(a[href]) {
+    color: var(--sl-act-ink);
+    text-underline-offset: 0.18em;
   }
   .sl :where(button, input, textarea, select) {
     font: inherit;
@@ -367,6 +381,7 @@
     list-style: none;
   }
   .sl :where(:focus-visible) {
+    scroll-margin-block: var(--sl-space-3);
     outline: 2px solid var(--sl-focus);
     outline-offset: 2px;
   }

@@ -10,7 +10,7 @@ import {
   type ReactNode,
 } from "react"
 import { Checkbox } from "./choice"
-import { cx, useControlled } from "./core"
+import { cx, useControlled, useIsoLayoutEffect } from "./core"
 import { ChevronIcon } from "./icons"
 
 export const Table = (p: ComponentProps<"table">) => (
@@ -114,6 +114,19 @@ export function DataTable<R>({
     setActive(0)
     anchor.current = 0
   }, [rows, sort])
+
+  // Keep the same record under the header when density or the compact layout changes.
+  const lastHeight = useRef(rowHeight)
+  useIsoLayoutEffect(() => {
+    const el = box.current!
+    const previous = lastHeight.current
+    lastHeight.current = rowHeight
+    if (previous === rowHeight || !el.scrollTop) return
+    const offset =
+      openAt < 0 ? 0 : Math.min(detailHeight, Math.max(0, el.scrollTop - (openAt + 1) * previous))
+    el.scrollTop = ((el.scrollTop - offset) / previous) * rowHeight + offset
+    setView((v) => ({ ...v, top: el.scrollTop }))
+  }, [rowHeight, openAt, detailHeight])
 
   const reveal = useRef(false)
   useEffect(() => {
@@ -241,9 +254,6 @@ export function DataTable<R>({
       aria-multiselectable={selectable || undefined}
       tabIndex={-1}
       data-slim={slim || undefined}
-      data-whole-rows={
-        (openAt < 0 && view.h > headerHeight && (view.h - headerHeight) % rowHeight === 0) || undefined
-      }
       style={
         {
           height,
@@ -256,8 +266,8 @@ export function DataTable<R>({
         } as React.CSSProperties
       }
       onScroll={(e) => {
-        const top = e.currentTarget.scrollTop
-        setView((v) => (v.top === top ? v : { ...v, top }))
+        const top = Math.max(0, e.currentTarget.scrollTop)
+        setView((v) => (Math.floor(v.top / rowHeight) === Math.floor(top / rowHeight) ? v : { ...v, top }))
       }}
     >
       <i className="sl-grid-measure" aria-hidden />
