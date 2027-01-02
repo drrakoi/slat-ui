@@ -183,8 +183,7 @@
     border-radius: var(--sl-r-card);
     box-shadow: var(--sl-shadow-2);
   }
-  [data-style="paper"] .sl-box-side .sl-btn,
-  [data-style="paper"] .sl-reveal {
+  [data-style="paper"] .sl-box-side .sl-btn {
     border-radius: calc(var(--sl-r-field) - 3px);
   }
   [data-style="paper"] .sl-box-side > .sl-btn {
