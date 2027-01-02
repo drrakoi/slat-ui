@@ -4,6 +4,7 @@ import {
   createContext,
   isValidElement,
   use,
+  useEffect,
   useId,
   useRef,
   useState,
@@ -107,7 +108,7 @@ const type = (el: HTMLInputElement, v: string) => {
   Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(el, v)
   el.dispatchEvent(new Event("input", { bubbles: true }))
 }
-/** Clears itself, shows a hidden password, and counts down when `maxLength` gets close. */
+/** Clears itself, shows a hidden password, and shows the character budget while editing. */
 export function Input({
   className,
   before,
@@ -126,14 +127,24 @@ export function Input({
     box = useRef<HTMLSpanElement>(null)
   const [shown, setShown] = useState(false),
     [length, setLength] = useState(() => String(p.defaultValue ?? "").length)
-  const left =
-    p.maxLength === undefined ? null : p.maxLength - (p.value === undefined ? length : String(p.value).length)
+  const used = p.value === undefined ? length : String(p.value).length
+  const limit = p.maxLength
   const secret = p.type === "password",
     can =
       !p.readOnly &&
       !p.disabled &&
       (clearable ?? (!after && !secret && (!p.type || /^(text|email|search|tel|url)$/.test(p.type))))
   const input = () => box.current!.previousElementSibling as HTMLInputElement
+  useEffect(() => {
+    if (limit === undefined || p.value !== undefined) return
+    const el = input(),
+      form = el.form
+    const sync = () => setLength(el.value.length)
+    const reset = () => queueMicrotask(sync)
+    sync()
+    form?.addEventListener("reset", reset)
+    return () => form?.removeEventListener("reset", reset)
+  }, [limit, p.form, p.value])
   return (
     <Box innerRef={innerRef} bad={!!p["aria-invalid"]} className={className} before={before} after={after}>
       <input
@@ -146,15 +157,21 @@ export function Input({
         }}
       />
       <span ref={box} className="sl-box-help">
-        {left !== null && left <= 20 && (
-          <small role="status" data-low={left < 6 || undefined}>
-            {left}
+        {limit !== undefined && limit >= 0 && !secret && (
+          <small data-low={used >= limit || undefined}>
+            <span aria-hidden="true">
+              {used} / {limit}
+            </span>
+            <span className="sl-vh" role="status">
+              {limit - used <= 5
+                ? `${Math.abs(limit - used)} characters ${used > limit ? "over limit" : "remaining"}`
+                : ""}
+            </span>
           </small>
         )}
         {can && (
           <button
             type="button"
-            tabIndex={-1}
             className="sl-clear"
             aria-label="Clear"
             onPointerDown={(e) => e.preventDefault()}

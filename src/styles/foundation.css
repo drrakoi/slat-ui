@@ -35,22 +35,26 @@
     --sl-hue: 288;
     --sl-chroma: 1;
     /* surfaces, back to front: neutral, so the accent is the only colour */
-    --sl-ground: light-dark(oklch(0.968 0.003 var(--sl-hue)), oklch(0.15 0.005 var(--sl-hue)));
-    --sl-sheet: light-dark(#fff, oklch(0.212 0.007 var(--sl-hue)));
-    --sl-raised: light-dark(#fff, oklch(0.34 0.009 var(--sl-hue)));
+    --sl-ground: light-dark(oklch(0.968 0.003 265), oklch(0.15 0.005 265));
+    --sl-sheet: light-dark(#fff, oklch(0.212 0.007 265));
+    --sl-raised: light-dark(#fff, oklch(0.32 0.007 265));
     /* fills sit on any surface */
-    --sl-fill: light-dark(oklch(0.45 0.015 var(--sl-hue) / 0.085), oklch(0.92 0.015 var(--sl-hue) / 0.1));
-    --sl-fill-2: light-dark(oklch(0.45 0.012 var(--sl-hue) / 0.13), oklch(0.92 0.015 var(--sl-hue) / 0.17));
-    --sl-hair: light-dark(oklch(0.4 0.01 var(--sl-hue) / 0.19), oklch(0.95 0.01 var(--sl-hue) / 0.18));
+    --sl-fill: light-dark(oklch(0.45 0.015 265 / 0.085), oklch(0.92 0.015 265 / 0.1));
+    --sl-fill-2: light-dark(oklch(0.45 0.012 265 / 0.13), oklch(0.92 0.015 265 / 0.17));
+    --sl-hair: light-dark(oklch(0.4 0.01 265 / 0.19), oklch(0.95 0.01 265 / 0.18));
+    --sl-well: var(--sl-fill);
+    --sl-edge: var(--sl-hair);
     /* text */
-    --sl-ink: light-dark(oklch(0.25 0.008 var(--sl-hue)), oklch(0.955 0.003 var(--sl-hue)));
-    --sl-mute: light-dark(oklch(0.415 0.012 var(--sl-hue)), oklch(0.85 0.012 var(--sl-hue)));
+    --sl-ink: light-dark(oklch(0.25 0.008 265), oklch(0.955 0.003 265));
+    --sl-mute: light-dark(oklch(0.415 0.012 265), oklch(0.85 0.012 265));
     /* accent */
     --sl-act: light-dark(
       oklch(0.51 calc(0.205 * var(--sl-chroma)) var(--sl-hue)),
       oklch(0.52 calc(0.19 * var(--sl-chroma)) var(--sl-hue))
     );
     --sl-on-act: #fff;
+    /* Small marks need more contrast against dark tracks than a solid button does. */
+    --sl-indicator: light-dark(var(--sl-act), color-mix(in oklab, var(--sl-act-ink) 68%, var(--sl-act)));
     --sl-focus: light-dark(var(--sl-act), var(--sl-act-ink));
     --sl-disabled-opacity: 0.45;
     --sl-act-ink: light-dark(
@@ -66,9 +70,9 @@
       oklch(0.9 calc(0.055 * var(--sl-chroma)) var(--sl-hue)),
       oklch(0.37 calc(0.1 * var(--sl-chroma)) var(--sl-hue))
     );
-    --sl-pop: light-dark(#fff, oklch(0.27 0.012 var(--sl-hue)));
+    --sl-pop: light-dark(#fff, oklch(0.255 0.006 265));
     /* the ghost: where the body could go next */
-    --sl-ghost: light-dark(oklch(0.45 0.02 var(--sl-hue) / 0.08), oklch(0.92 0.02 var(--sl-hue) / 0.1));
+    --sl-ghost: var(--sl-fill);
     /* states */
     --sl-bad: light-dark(oklch(0.52 0.19 25), oklch(0.8 0.125 22));
     --sl-bad-fill: oklch(0.51 0.2 25);
@@ -102,6 +106,7 @@
     --sl-space-6: 24px;
     --sl-press-depth: 0.945;
     --sl-pad: var(--sl-space-4);
+    --sl-r-tick: 6px;
     --sl-r-item: 8px;
     --sl-r-pop: 22px;
     --sl-r-pill: 999px;
@@ -364,6 +369,29 @@
   .sl :where(:focus-visible) {
     outline: 2px solid var(--sl-focus);
     outline-offset: 2px;
+  }
+  /* Keep CSS controls and drawn selection outlines on the same radius scale. */
+  :root:is([data-style="paper"], [data-corners="round"], [data-corners="soft"]) {
+    /* corners */
+    --sl-corner: round;
+    --sl-soft: 0;
+    --sl-r-tick: 6px;
+    --sl-r-item: calc(var(--sl-h) / 2);
+    --sl-r-field: calc(var(--sl-h) / 2 + 2px);
+    --sl-r-pop: calc(var(--sl-r-item) + 4px);
+    --sl-r-card: calc(var(--sl-r-item) + 6px);
+    --sl-r-panel: calc(var(--sl-r-item) + 10px);
+    --sl-button-radius: var(--sl-r-pill);
+    --sl-fuse-r: var(--sl-r-field);
+  }
+  :root[data-corners="soft"] {
+    --sl-r-tick: 5px;
+    --sl-r-item: 6px;
+    --sl-r-field: 8px;
+    --sl-r-pop: 10px;
+    --sl-r-card: 12px;
+    --sl-r-panel: 14px;
+    --sl-button-radius: var(--sl-r-field);
   }
   /* continuous corners everywhere: curvature eases into the straight side. Browsers without it draw plain round ones. */
   .sl,

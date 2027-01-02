@@ -63,6 +63,8 @@ async function bundle(entry) {
 }
 const { names, map, search, symbol } = await bundle("demo/catalog.ts")
 const {
+  Alert,
+  AlertDialog,
   Collection,
   Cluster,
   Pressable,
@@ -119,6 +121,31 @@ test("task searches, aliases and saved filters", () => {
   }
   assert.deepEqual(search("modal", ["Select"]), [])
   assert.deepEqual(search("modal", ["Dialog"]), [["Results", ["Dialog"]]])
+})
+test("alerts expose their actions and confirmation text to assistive technology", () => {
+  const warning = renderToStaticMarkup(
+    createElement(Alert, { title: "Offline", tone: "warn", action: createElement("button", null, "Retry") }),
+  )
+  assert.match(warning, /role="alert"/)
+  assert.match(warning, /<button>Retry<\/button>/)
+  const dialog = renderToStaticMarkup(
+    createElement(AlertDialog, {
+      label: "Delete",
+      question: "Delete this file?",
+      description: "This is permanent.",
+      review: createElement("span", null, "Review selection"),
+      confirmDisabled: true,
+      confirm: "Delete file",
+      onConfirm() {},
+    }),
+  )
+  const title = dialog.match(/aria-labelledby="([^"]+)"/)?.[1]
+  const note = dialog.match(/aria-describedby="([^"]+)"/)?.[1]
+  assert.ok(title && dialog.includes(`<h2 id="${title}">Delete this file?</h2>`))
+  assert.ok(note && dialog.includes(`id="${note}"`))
+  assert.match(dialog, /class="sl-decision-review">.*Review selection/)
+  assert.match(dialog, /disabled=""[^>]*>Delete file/)
+  assert.match(dialog, /<footer[^>]*>.*Cancel.*Delete file.*<\/footer>/)
 })
 test("selection primitives preserve native controls and accessible names", () => {
   const options = [
@@ -188,6 +215,15 @@ test("comparison layers are inert and allocation locks are named", () => {
   assert.match(allocation, /aria-label="Lock Blue"/)
   assert.match(allocation, /aria-pressed="true"/)
 })
+test("input counters describe the budget and keep password lengths private", () => {
+  const props = { defaultValue: "Linden Press", maxLength: 30 }
+  const render = (extra) => renderToStaticMarkup(createElement(Input, { ...props, ...extra }))
+  assert.match(render({}), /12 \/ 30/)
+  assert.match(render({ maxLength: 15 }), /3 characters remaining/)
+  assert.doesNotMatch(render({ type: "password" }), /12 \/ 30|characters remaining/)
+  assert.doesNotMatch(render({ disabled: true }), /class="sl-clear"/)
+})
+
 test("fields retain explicit control IDs and combine external descriptions with hints", () => {
   const html = renderToStaticMarkup(
     createElement(
@@ -336,6 +372,11 @@ test("the Rust build and JavaScript draw the same outline at every corner softne
       setSoftness(soft)
       return outline(shapes)
     })
+  setSoftness(0)
+  const round = outline([shapes[0]])
+  assert.equal(round.match(/A/g)?.length, 4)
+  assert.ok(round.endsWith("Z"))
+  assert.equal(round, outline([shapes[0]], true))
   const js = draw()
   assert.equal(new Set(js).size, 3)
   await loadRustEngine(readFileSync("rust/engine.wasm"))
@@ -347,4 +388,19 @@ test("the Rust build and JavaScript draw the same outline at every corner softne
     assert.equal(a.length, b.length)
     a.forEach((n, j) => assert.ok(Math.abs(n - b[j]) < 0.1, `${n} ${b[j]}`))
   })
+})
+
+test("Button drops unrelated icons when bundled through the public entry point", async () => {
+  const result = await build({
+    stdin: { contents: 'export { Button } from "./src/index"', resolveDir: process.cwd() },
+    bundle: true,
+    write: false,
+    format: "esm",
+    jsx: "automatic",
+    external: ["react", "react-dom"],
+    minify: true,
+    metafile: true,
+  })
+  const icons = Object.values(result.metafile.outputs)[0].inputs["src/icons.tsx"]
+  assert.ok(icons.bytesInOutput < 1000, `Button retained ${icons.bytesInOutput} bytes of icons`)
 })

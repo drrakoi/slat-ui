@@ -14,7 +14,20 @@ type ButtonProps = Omit<ComponentProps<"button">, "onError"> & {
    *  If it throws, the button shows the error message. This replaces most toasts. */
   onRun?: () => Promise<string | void>
 }
-export function Button({
+export function Button(props: ButtonProps) {
+  if (props.onRun) return <RunButton {...props} onRun={props.onRun} />
+  const { tone = "plain", icon, className, children, onRun, ...rest } = props
+  return (
+    <button type="button" {...rest} className={cx("sl-btn", className)} data-tone={tone}>
+      <span className="sl-face">
+        {icon}
+        {children}
+      </span>
+    </button>
+  )
+}
+
+function RunButton({
   tone = "plain",
   icon,
   onRun,
@@ -23,7 +36,7 @@ export function Button({
   children,
   disabled,
   ...rest
-}: ButtonProps) {
+}: ButtonProps & { onRun: NonNullable<ButtonProps["onRun"]> }) {
   const [state, setState] = useState<{ busy?: boolean; said?: string; bad?: boolean }>({})
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
   const live = useRef(true)
@@ -40,7 +53,7 @@ export function Button({
     <button
       type="button"
       {...rest}
-      ref={onRun ? morph : rest.ref}
+      ref={morph}
       disabled={disabled}
       className={cx("sl-btn", className)}
       data-tone={state.bad ? "danger" : tone}
@@ -52,7 +65,7 @@ export function Button({
           return
         }
         onClick?.(e)
-        if (!onRun || e.defaultPrevented) return
+        if (e.defaultPrevented) return
         clearTimeout(timer.current)
         setState({ busy: true })
         let next: typeof state
@@ -80,11 +93,9 @@ export function Button({
         )}
         {state.busy ? <span className="sl-vh">Working</span> : (state.said ?? children)}
       </span>
-      {onRun && (
-        <span className="sl-vh" role="status">
-          {state.said}
-        </span>
-      )}
+      <span className="sl-vh" role="status">
+        {state.said}
+      </span>
     </button>
   )
 }
@@ -115,9 +126,54 @@ export function IconButton({
     </Button>
   )
 }
-export function ButtonGroup({ label, children }: { label: string; children: ReactNode }) {
+export function ButtonGroup({
+  label,
+  children,
+  onPreview,
+}: {
+  label: string
+  children: ReactNode
+  /** Preview a direct child's button value. Null restores the committed value. */
+  onPreview?: (value: string | null) => void
+}) {
+  const preview = (target: EventTarget, group: HTMLElement) => {
+    const button = (target as Element).closest<HTMLButtonElement>("button[value]:enabled")
+    onPreview?.(button?.parentElement === group ? button.value : null)
+  }
   return (
-    <div className="sl-group" role="group" aria-label={label}>
+    <div
+      className="sl-group"
+      role="group"
+      aria-label={label}
+      data-preview={onPreview ? "" : undefined}
+      onPointerOver={onPreview && ((e) => preview(e.target, e.currentTarget))}
+      onPointerLeave={onPreview && (() => onPreview(null))}
+      onFocus={onPreview && ((e) => preview(e.target, e.currentTarget))}
+      onBlur={
+        onPreview &&
+        ((e) => {
+          if (!e.currentTarget.contains(e.relatedTarget)) onPreview(null)
+        })
+      }
+      onKeyDown={
+        onPreview &&
+        ((e) => {
+          if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key) || e.defaultPrevented) return
+          const buttons = [...e.currentTarget.querySelectorAll<HTMLButtonElement>(":scope > button:enabled")]
+          const at = buttons.indexOf(e.target as HTMLButtonElement)
+          if (at < 0) return
+          e.preventDefault()
+          const forward = (e.key === "ArrowRight") !== e.currentTarget.matches(":dir(rtl)")
+          buttons[
+            e.key === "Home"
+              ? 0
+              : e.key === "End"
+                ? buttons.length - 1
+                : (at + (forward ? 1 : -1) + buttons.length) % buttons.length
+          ]?.focus()
+        })
+      }
+    >
       {children}
     </div>
   )
@@ -267,6 +323,9 @@ export function Confirm({
   )
 }
 export function AlertDialog({
+  review,
+  confirmDisabled,
+  onDismiss,
   description,
   label,
   icon,
@@ -277,17 +336,27 @@ export function AlertDialog({
   disabled,
   onConfirm,
   onUndo,
-}: ComponentProps<typeof Confirm> & { description?: ReactNode }) {
+}: ComponentProps<typeof Confirm> & {
+  description?: ReactNode
+  review?: ReactNode
+  confirmDisabled?: boolean
+  onDismiss?: () => void
+}) {
+  const cancel = useRef<HTMLButtonElement>(null)
   const modal = useRef<HTMLDialogElement>(null),
     title = useId()
   const [state, set] = useState<"ready" | "busy" | "failed" | "done">("ready")
   const result = useRef<HTMLSpanElement>(null)
+  const trigger = useRef<HTMLButtonElement>(null)
+  const previous = useRef(state)
   useEffect(() => {
     if (state === "done") result.current?.focus({ preventScroll: true })
+    if (previous.current === "done" && state === "ready") trigger.current?.focus({ preventScroll: true })
+    previous.current = state
   }, [state])
   const busy = state === "busy"
   const submit = async () => {
-    if (busy || disabled) return
+    if (busy || disabled || confirmDisabled) return
     set("busy")
     try {
       await onConfirm()
@@ -316,6 +385,7 @@ export function AlertDialog({
         </span>
       ) : (
         <Button
+          ref={trigger}
           icon={icon}
           disabled={disabled}
           tone="danger"
@@ -323,6 +393,7 @@ export function AlertDialog({
           onClick={() => {
             set("ready")
             modal.current?.showModal()
+            if (review) cancel.current?.focus({ preventScroll: true })
           }}
         >
           {label}
@@ -337,41 +408,56 @@ export function AlertDialog({
         onCancel={(e) => {
           e.stopPropagation()
           if (busy) e.preventDefault()
+          else onDismiss?.()
         }}
         onKeyDown={(e) => {
           if (e.key === "Escape") e.stopPropagation()
         }}
       >
-        <div className="sl-decision">
-          <span>{icon ?? <WarnIcon />}</span>
-          <div id={title}>{question}</div>
+        <div className="sl-decision" aria-busy={busy}>
+          <span aria-hidden>{icon ?? <WarnIcon />}</span>
+          <h2 id={title}>{question}</h2>
           {description && (
             <div id={title + "-note"} className="sl-decision-note">
               {description}
             </div>
           )}
+          {review && (
+            <div className="sl-decision-review" inert={busy}>
+              {review}
+            </div>
+          )}
+          {state === "failed" && <p role="alert">Couldn’t complete this action. Try again.</p>}
         </div>
-        {state === "failed" && <p role="alert">Couldn’t complete this action. Try again.</p>}
-        <div className="sl-decision-actions">
-          <Button disabled={busy} onClick={() => modal.current?.close()}>
+        <footer className="sl-decision-actions">
+          <Button
+            ref={cancel}
+            disabled={busy}
+            onClick={() => {
+              modal.current?.close()
+              onDismiss?.()
+            }}
+          >
             {keep}
           </Button>
           <button
             type="button"
             className="sl-btn"
             data-tone="stop"
-            disabled={busy || disabled}
+            disabled={busy || disabled || confirmDisabled}
             onClick={submit}
           >
             {busy ? "Working…" : confirm}
           </button>
-        </div>
+        </footer>
       </dialog>
     </>
   )
 }
 
 export type Action = {
+  /** Short description of the result, shown before committing. */
+  hint?: string
   label: string
   icon?: ReactNode
   onSelect: () => void
@@ -387,6 +473,7 @@ const Items = ({ items, after }: { items: Action[]; after: () => void }) =>
       key={i.label}
       className="sl-item-btn"
       data-tone={i.tone}
+      data-hint={i.hint ? "" : undefined}
       disabled={i.disabled}
       onClick={() => {
         after()
@@ -394,7 +481,10 @@ const Items = ({ items, after }: { items: Action[]; after: () => void }) =>
       }}
     >
       {i.icon}
-      <span>{i.label}</span>
+      <span>
+        {i.label}
+        {i.hint && <small className="sl-action-hint">{i.hint}</small>}
+      </span>
       {i.keys && <kbd className="sl-kbd">{i.keys}</kbd>}
     </button>
   ))
@@ -404,6 +494,7 @@ export function DropdownMenu({
   label,
   icon,
   iconOnly,
+  slide,
   items,
   open,
   onOpenChange,
@@ -412,6 +503,8 @@ export function DropdownMenu({
   label: string
   icon?: ReactNode
   iconOnly?: boolean
+  /** Press and slide onto an action. Destructive actions still require a separate click. */
+  slide?: boolean
   items: Action[]
   open?: boolean
   onOpenChange?: (o: boolean) => void
@@ -420,6 +513,17 @@ export function DropdownMenu({
   const [on, set] = useControlled(open, false, onOpenChange),
     trigger = useRef<HTMLButtonElement>(null),
     id = useId()
+  const marked = useRef<HTMLButtonElement | null>(null)
+  const mark = (target: Element | null) => {
+    const hit = target?.closest<HTMLButtonElement>('button[role="menuitem"]:enabled')
+    const next = hit?.closest('[role="menu"]')?.id === id ? hit : null
+    if (next !== marked.current) {
+      marked.current?.removeAttribute("data-slide")
+      next?.setAttribute("data-slide", "")
+      marked.current = next
+    }
+    return next
+  }
   const face = (
     <span className="sl-face">
       {icon}
@@ -436,7 +540,49 @@ export function DropdownMenu({
         aria-expanded={on}
         aria-controls={on ? id : undefined}
         aria-label={iconOnly ? label : undefined}
-        onClick={() => set(!on)}
+        style={slide ? { touchAction: "pinch-zoom" } : undefined}
+        onPointerDown={
+          slide
+            ? (e) => {
+                if (!e.isPrimary || e.button !== 0) return
+                e.preventDefault()
+                e.currentTarget.setPointerCapture(e.pointerId)
+                e.currentTarget.focus({ preventScroll: true })
+                set(!on)
+              }
+            : undefined
+        }
+        onPointerMove={
+          slide
+            ? (e) => {
+                if (on && e.currentTarget.hasPointerCapture(e.pointerId))
+                  mark(document.elementFromPoint(e.clientX, e.clientY))
+              }
+            : undefined
+        }
+        onPointerUp={
+          slide
+            ? (e) => {
+                if (!on || !e.currentTarget.hasPointerCapture(e.pointerId)) return
+                const target = document.elementFromPoint(e.clientX, e.clientY)
+                const item = mark(target)
+                if (item?.dataset.tone === "danger") item.focus()
+                else if (item) item.click()
+                else if (!target?.closest(".sl-join-face") && !e.currentTarget.contains(target)) set(false)
+              }
+            : undefined
+        }
+        onLostPointerCapture={
+          slide
+            ? () => {
+                mark(null)
+              }
+            : undefined
+        }
+        onPointerCancel={slide ? () => set(false) : undefined}
+        onClick={(e) => {
+          if (!slide || !e.detail) set(!on)
+        }}
         onKeyDown={(e) => {
           if (e.key === "ArrowDown") {
             e.preventDefault()

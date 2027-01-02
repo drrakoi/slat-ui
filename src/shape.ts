@@ -2,9 +2,7 @@ import { rustField } from "./core"
 
 /** x, y, w, h in pixels. `r` is the corner, `k` how far a shape reaches out to join its neighbours. */
 export type Blob = { x: number; y: number; w: number; h: number; r: number; k: number }
-const own = new Float32Array(65536),
-  B = new Float32Array(256 * 6),
-  H = new Float32Array(6144)
+let own: Float32Array, B: Float32Array, H: Float32Array
 
 let SOFT = 0.42 // the corner, from 0 (a circle) to 1 (a fourth-power curve)
 /** Match drawn outlines to the corners CSS draws. Components read `--sl-soft` and call this for you. */
@@ -28,6 +26,7 @@ function edge(x: number, y: number, a: Float32Array, p: number) {
 }
 /** Same maths as `field` in rust/engine.rs. */
 function jsField(n: number, hulls: number, w: number, h: number, g: number, ox: number, oy: number) {
+  own ??= new Float32Array(65536)
   for (let j = 0; j < h; j++)
     for (let i = 0; i < w; i++) {
       const x = ox + i * g,
@@ -101,7 +100,16 @@ let ARC = arc()
 function solo(b: Blob): string {
   const r = Math.min(b.r, b.w / 2, b.h / 2),
     f = (v: number) => v.toFixed(2),
-    pts: [number, number][] = []
+    right = b.x + b.w,
+    bottom = b.y + b.h
+  if (SOFT === 0) {
+    const a = `A${f(r)} ${f(r)} 0 0 1 `
+    return (
+      `M${f(b.x + r)} ${f(b.y)}H${f(right - r)}${a}${f(right)} ${f(b.y + r)}V${f(bottom - r)}${a}${f(right - r)} ${f(bottom)}` +
+      `H${f(b.x + r)}${a}${f(b.x)} ${f(bottom - r)}V${f(b.y + r)}${a}${f(b.x + r)} ${f(b.y)}Z`
+    )
+  }
+  const pts: [number, number][] = []
   const corner = (cx: number, cy: number, turn: (c: number, s: number) => [number, number]) => {
     for (const [c, s] of ARC) {
       const [x, y] = turn(c, s)
@@ -129,6 +137,7 @@ function solo(b: Blob): string {
 }
 /** One SVG path around all the blobs, joined where they are close enough. With `rows`, only neighbours in the same row join. */
 export function outline(all: Blob[], rows = false): string {
+  if (all.length === 1) return solo(all[0]!)
   const blobs = settle(all, rows)
   const n = Math.min(blobs.length, 256)
   if (!n) return ""
@@ -157,7 +166,7 @@ export function outline(all: Blob[], rows = false): string {
     ox = x0 - pad,
     oy = y0 - pad
   if (w * h > 65536) return ""
-  const box = rustField?.boxes ?? B
+  const box = rustField?.boxes ?? (B ??= new Float32Array(256 * 6))
   for (let i = 0; i < n; i++) {
     const b = blobs[i]!,
       p = i * 6,
@@ -170,7 +179,7 @@ export function outline(all: Blob[], rows = false): string {
     box[p + 4] = Math.min(b.r, hw, hh)
     box[p + 5] = Math.max(b.k, 0.01)
   }
-  const hull = rustField?.hulls ?? H
+  const hull = rustField?.hulls ?? (H ??= new Float32Array(6144))
   let m = 0
   const room = (a: Blob, b: Blob) => {
     if (m >= 1024) return

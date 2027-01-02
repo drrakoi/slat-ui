@@ -16,18 +16,6 @@
     --sl-fill-2: light-dark(rgb(52 44 24 / 0.1), rgb(255 252 244 / 0.12));
     --sl-well: light-dark(#fff, rgb(255 252 244 / 0.045));
 
-    /* corners */
-    --sl-corner: round;
-    --sl-soft: 0;
-    --sl-r-tick: 6px;
-    --sl-r-item: calc(var(--sl-h) / 2);
-    --sl-r-field: calc(var(--sl-h) / 2 + 2px);
-    --sl-r-pop: calc(var(--sl-r-item) + 4px);
-    --sl-r-card: calc(var(--sl-r-item) + 6px);
-    --sl-r-panel: calc(var(--sl-r-item) + 10px);
-    --sl-button-radius: var(--sl-r-pill);
-    --sl-fuse-r: var(--sl-r-field);
-
     /* depth: a hairline ring for the edge, a tight shadow for contact, a wide one for height */
     --sl-ring-1: 0 0 0 1px light-dark(rgb(40 34 20 / 0.08), rgb(255 252 244 / 0.1));
     --sl-shadow-1: var(--sl-ring-1), 0 1px 2px light-dark(rgb(25 20 10 / 0.05), rgb(0 0 0 / 0.3));
@@ -54,15 +42,6 @@
     --sl-quick: 90ms;
     --sl-mid: 240ms;
     --sl-long: 360ms;
-  }
-  :root[data-style="paper"][data-corners="soft"] {
-    --sl-r-tick: 5px;
-    --sl-r-item: 6px;
-    --sl-r-field: 8px;
-    --sl-r-pop: 10px;
-    --sl-r-card: 12px;
-    --sl-r-panel: 14px;
-    --sl-button-radius: var(--sl-r-field);
   }
   @media (pointer: fine) {
     :root[data-style="paper"]:not([data-density="compact"], [data-density="spacious"]) {
@@ -103,7 +82,7 @@
     box-shadow:
       inset 0 0 0 1px var(--sl-edge),
       0 1px 1px light-dark(rgb(25 20 10 / 0.04), transparent);
-    background: var(--sl-well);
+    background-color: var(--sl-well);
   }
   [data-style="paper"] .sl-btn.sl-icon:not([data-tone="act"], [aria-pressed="true"]) {
     background: transparent;
@@ -128,19 +107,23 @@
   [data-style="paper"] .sl-btn:active:not(:disabled) {
     scale: var(--sl-press-depth);
   }
-  [data-style="paper"] .sl-group[role="group"]:has(> .sl-btn:not(.sl-toggle)) {
+  [data-style="paper"] .sl-group[role="group"]:where(:not([data-preview])):has(> .sl-btn:not(.sl-toggle)) {
     gap: 0;
   }
-  [data-style="paper"] .sl-group[role="group"] > .sl-btn:not(.sl-toggle) {
+  [data-style="paper"] .sl-group[role="group"]:where(:not([data-preview])) > .sl-btn:not(.sl-toggle) {
     border-radius: 0;
     margin-inline-start: -1px;
   }
-  [data-style="paper"] .sl-group[role="group"] > .sl-btn:not(.sl-toggle):first-child {
+  [data-style="paper"]
+    .sl-group[role="group"]:where(:not([data-preview]))
+    > .sl-btn:not(.sl-toggle):first-child {
     border-start-start-radius: var(--sl-button-radius);
     border-end-start-radius: var(--sl-button-radius);
     margin-inline-start: 0;
   }
-  [data-style="paper"] .sl-group[role="group"] > .sl-btn:not(.sl-toggle):last-child {
+  [data-style="paper"]
+    .sl-group[role="group"]:where(:not([data-preview]))
+    > .sl-btn:not(.sl-toggle):last-child {
     border-start-end-radius: var(--sl-button-radius);
     border-end-end-radius: var(--sl-button-radius);
   }
@@ -154,24 +137,24 @@
 
   /* ---- fields: white with an edge, so they never look switched off ---- */
   [data-style="paper"] :is(.sl-box:not([data-join]), .sl-num > input, .sl-otp > b, .sl-tape) {
-    background: var(--sl-well);
+    background-color: var(--sl-well);
     box-shadow: inset 0 0 0 1px var(--sl-edge);
   }
   @media (hover: hover) {
     [data-style="paper"]
       .sl-box:hover:not([data-join], :focus-within, [data-bad], :disabled, :has(:disabled)) {
-      background: var(--sl-well);
+      background-color: var(--sl-well);
       box-shadow: inset 0 0 0 1px light-dark(rgb(40 34 20 / 0.34), rgb(255 252 244 / 0.34));
     }
   }
   [data-style="paper"] .sl-box[data-bad]:not([data-join]) {
-    background: var(--sl-well);
+    background-color: var(--sl-well);
     box-shadow: inset 0 0 0 1px var(--sl-bad);
   }
   [data-style="paper"] .sl-box:focus-within:not([data-join], [data-bad]),
   [data-style="paper"] .sl-num > input:focus,
   [data-style="paper"] .sl-otp:focus-within > b[data-on="true"] {
-    background: var(--sl-well);
+    background-color: var(--sl-well);
     box-shadow:
       inset 0 0 0 1.5px var(--sl-focus),
       0 0 0 3px var(--sl-tint);
@@ -226,7 +209,7 @@
     height: 18px;
     margin-top: calc((1.45em - 18px) / 2);
     border-radius: var(--sl-r-tick);
-    background: var(--sl-well);
+    background-color: var(--sl-well);
     box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--sl-mute) 82%, transparent);
   }
   [data-style="paper"] .sl-check > i svg {
@@ -282,8 +265,7 @@
   [data-style="paper"] .sl-strip-set {
     gap: var(--sl-space-1);
   }
-  [data-style="paper"] .sl-strip-set > .sl-ink,
-  [data-style="paper"] .sl-cell .sl-strip-set[data-many] > .sl-ink {
+  [data-style="paper"] .sl-strip-set > .sl-ink {
     background: var(--sl-body);
     color: var(--sl-act-ink);
   }
@@ -312,7 +294,7 @@
   [data-style="paper"] .sl-list-box {
     padding: 3px;
     border-radius: calc(var(--sl-r-field) + 3px);
-    background: var(--sl-well);
+    background-color: var(--sl-well);
     box-shadow: inset 0 0 0 1px var(--sl-hair);
     --sl-fuse-r: var(--sl-r-field);
   }
@@ -432,23 +414,8 @@
     border-radius: var(--sl-r-card);
     box-shadow: var(--sl-shadow-3);
   }
-  [data-style="paper"] .sl-panel > header {
-    padding-block: 16px 10px;
-  }
-  [data-style="paper"] .sl-panel > header h2 {
-    font-size: 18px;
+  [data-style="paper"] .sl-panel-heading h2 {
     font-weight: 620;
-    letter-spacing: -0.016em;
-  }
-  [data-style="paper"] .sl-panel .sl-close,
-  [data-style="paper"] .sl-panel .sl-back {
-    --sl-h: 30px;
-    border-radius: var(--sl-r-item);
-    color: var(--sl-mute);
-    margin-inline-end: -6px;
-  }
-  [data-style="paper"] .sl-panel .sl-back {
-    margin-inline: -6px 0;
   }
   [data-style="paper"] .sl-grab {
     opacity: 0.35;
@@ -457,10 +424,6 @@
     border-radius: var(--sl-r-card);
     background: var(--sl-pop);
     box-shadow: var(--sl-shadow-2);
-  }
-  [data-style="paper"] .sl-alert-dialog {
-    width: 340px;
-    padding: 20px;
   }
   [data-style="paper"] .sl-alert-dialog::backdrop {
     background: var(--sl-scrim);
@@ -472,37 +435,6 @@
       opacity: 0;
     }
   }
-  [data-style="paper"] .sl-decision {
-    padding: 4px 4px 20px;
-    gap: 6px;
-  }
-  [data-style="paper"] .sl-decision > span {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    margin-bottom: 6px;
-  }
-  [data-style="paper"] .sl-decision > span::before,
-  [data-style="paper"] .sl-decision > span::after {
-    display: none;
-  }
-  [data-style="paper"] .sl-decision > span svg {
-    width: 20px;
-    height: 20px;
-  }
-  [data-style="paper"] .sl-decision > div:first-of-type {
-    font-size: 17px;
-    font-weight: 620;
-    letter-spacing: -0.014em;
-  }
-  [data-style="paper"] .sl-decision-actions {
-    gap: var(--sl-space-2);
-  }
-  [data-style="paper"] .sl-decision-actions button {
-    min-height: var(--sl-h);
-    border-radius: var(--sl-button-radius);
-  }
-
   /* ---- surfaces ---- */
   [data-style="paper"] :is(.sl-grid, .sl-side, .sl-ledger) {
     border-radius: var(--sl-r-card);
@@ -518,7 +450,7 @@
   }
   [data-style="paper"] .sl-code {
     border-radius: var(--sl-r-pop);
-    background: var(--sl-well);
+    background-color: var(--sl-well);
     box-shadow: inset 0 0 0 1px var(--sl-hair);
   }
   [data-style="paper"] .sl-code > header {
@@ -531,17 +463,6 @@
   [data-style="paper"] .sl-prose code {
     border-radius: 4px;
     color: light-dark(#a8352c, #f0958b);
-  }
-  [data-style="paper"] .sl-alert {
-    align-items: flex-start;
-    border-radius: var(--sl-r-pop);
-    padding: 12px 14px;
-    gap: var(--sl-space-2);
-  }
-  [data-style="paper"] .sl-alert .sl-signal {
-    width: 22px;
-    height: 22px;
-    background: none;
   }
   [data-style="paper"] .sl-badge {
     height: 22px;
@@ -562,14 +483,14 @@
   }
   [data-style="paper"] .sl-kbd {
     border-radius: var(--sl-r-tick);
-    background: var(--sl-well);
+    background-color: var(--sl-well);
     box-shadow:
       inset 0 0 0 1px var(--sl-hair),
       inset 0 -1px var(--sl-hair);
   }
   [data-style="paper"] .sl-attach {
     border-radius: var(--sl-r-pop);
-    background: var(--sl-well);
+    background-color: var(--sl-well);
     box-shadow: inset 0 0 0 1px var(--sl-hair);
   }
   [data-style="paper"] .sl-attach > b {
@@ -609,7 +530,7 @@
     border-spacing: 0;
     border-radius: var(--sl-r-pop);
     box-shadow: inset 0 0 0 1px var(--sl-hair);
-    background: var(--sl-well);
+    background-color: var(--sl-well);
     overflow: clip;
   }
   [data-style="paper"] .sl-table th {
@@ -742,61 +663,9 @@
     color: var(--sl-act-ink);
   }
 
-  /* ---- forms: one sheet per part, answers fill in ---- */
-  [data-style="paper"] .sl-form {
-    gap: var(--sl-space-4);
-  }
-  [data-style="paper"] .sl-form-grid {
-    --sl-fuse-r: var(--sl-r-field);
-  }
-  [data-style="paper"] .sl-form-grid:has(> .sl-form-part) {
-    gap: var(--sl-space-3);
-  }
-  [data-style="paper"] :is(.sl-form-part, .sl-form-end) {
-    background: var(--sl-sheet);
-    border-radius: var(--sl-r-card);
-    box-shadow: inset 0 0 0 1px var(--sl-hair);
-  }
-  [data-style="paper"] .sl-form-part {
-    padding: var(--sl-space-1);
-    gap: 6px;
-  }
-  [data-style="paper"] .sl-form-part > header h3 {
-    font-size: 16px;
-    font-weight: 600;
-    letter-spacing: -0.012em;
-  }
-  [data-style="paper"] .sl-cell {
-    border-radius: var(--sl-r-field);
-    background: none;
-    padding: var(--sl-space-3);
-    --sl-ring: var(--sl-sheet);
-    --sl-fill-2: light-dark(rgb(52 44 24 / 0.1), rgb(255 252 244 / 0.14));
-  }
-  @media (hover: hover) {
-    [data-style="paper"] .sl-cell:not([data-fuse="true"], .sl-cell-bad, :focus-within):hover {
-      background: var(--sl-fill);
-    }
-  }
-  [data-style="paper"] .sl-cell[data-fuse="true"] {
-    --sl-ring: var(--sl-body);
-  }
-  [data-style="paper"] .sl-cell .sl-box:not([data-join], .sl-command > *, :disabled, :has(:disabled)) {
-    background: light-dark(#fff, rgb(0 0 0 / 0.22));
-  }
-  [data-style="paper"] .sl-cell .sl-strip-set > .sl-peb:not([data-fuse="true"])::before {
-    background: light-dark(#fff, rgb(0 0 0 / 0.22));
-    box-shadow: inset 0 0 0 1px var(--sl-hair);
-  }
-  /* on a tinted answer the chosen option needs the stronger colour to stand out */
-  [data-style="paper"] .sl-cell .sl-strip-set > .sl-ink,
-  [data-style="paper"] .sl-cell .sl-strip-set[data-many] > .sl-ink {
-    background: var(--sl-act);
-    color: var(--sl-on-act);
-  }
-  [data-style="paper"] .sl-cell-bad {
-    background: var(--sl-bad-tint);
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sl-bad) 45%, transparent);
+  /* Keep the selected choice distinct from its answered field. */
+  [data-style="paper"] .sl-cell[data-fuse="true"] .sl-strip-set > .sl-peb:not([data-fuse="true"])::before {
+    background-color: var(--sl-sheet);
   }
   [data-style="paper"] .sl-form-end[data-whole="true"] {
     background: var(--sl-body);
@@ -828,7 +697,7 @@
   /* ---- numbers ---- */
   [data-style="paper"] .sl-track::before,
   [data-style="paper"] .sl-track > i {
-    top: 20px;
+    top: calc(50% - 2px);
     height: 4px;
     border-radius: 2px;
   }
@@ -839,6 +708,26 @@
   }
   [data-style="paper"] .sl :focus-visible {
     outline-width: 2px;
+  }
+
+  /* Finish changes the light on controls, never their fill, focus ring or shadow. */
+  [data-finish="glossy"] {
+    --sl-sheen: linear-gradient(180deg, rgb(255 255 255 / 0.09), transparent 55%, rgb(0 0 0 / 0.04));
+  }
+  [data-finish="glossy"]
+    :is(
+      .sl-btn:not([data-tone="quiet"], :disabled, .sl-icon:not([data-tone="act"])),
+      .sl-box:not([data-join], .sl-command > *, :disabled, :has(:disabled)),
+      .sl-num > input:enabled,
+      .sl-otp > b,
+      .sl-tape,
+      .sl-token:enabled,
+      .sl-jump,
+      .sl-period,
+      .sl-strip-set > .sl-ink
+    ),
+  [data-finish="glossy"] .sl-strip-set > .sl-peb:not([data-fuse="true"], :has(:disabled))::before {
+    background-image: var(--sl-sheen);
   }
 
   @media (prefers-contrast: more) {

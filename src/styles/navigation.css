@@ -29,8 +29,13 @@
   .sl-stage[data-beside="end"] > .sl-stage-main {
     margin-inline-end: var(--sl-beside);
   }
+  /* The drawer owns only its content height. Give the rest to the workspace. */
+  .sl-stage[data-beside="bottom"] {
+    display: grid;
+    grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
+  }
   .sl-stage[data-beside="bottom"] > .sl-stage-main {
-    height: calc(45cqh - 4px);
+    grid-row: 1;
   }
 
   /* --p runs 0 to 1 with the panel's spring. Fading the veil itself would isolate it and switch its blur off mid-way. */
@@ -58,22 +63,27 @@
     mask-image: linear-gradient(transparent, black);
   }
   .sl-panel {
-    --edge: clamp(14px, 3cqw, 24px);
+    --edge: clamp(16px, 3cqw, 24px);
+    --seam: var(--sl-space-3);
     position: absolute;
     display: flex;
     flex-direction: column;
     min-width: 0;
     background: var(--sl-pop);
     border: 1px solid var(--sl-hair);
-    border-radius: calc(var(--sl-r-field) + 8px);
+    border-radius: var(--sl-r-panel);
     overflow: clip;
+    overflow-wrap: anywhere;
     will-change: transform;
   }
   .sl-panel[data-kind="dialog"] {
     inset-block: var(--sl-in-bottom);
     inset-inline-start: calc(var(--at) * var(--sl-spine-w) + var(--sl-in-start));
     inset-inline-end: var(--sl-in-end);
-    width: min(900px, calc(100% - var(--at) * var(--sl-spine-w) - var(--sl-in-start) - var(--sl-in-end)));
+    width: min(
+      var(--sl-dialog-width, 640px),
+      calc(100% - var(--at) * var(--sl-spine-w) - var(--sl-in-start) - var(--sl-in-end))
+    );
     height: fit-content;
     max-height: calc(100% - 2 * var(--sl-in-bottom));
     margin: auto;
@@ -87,18 +97,35 @@
     border-end-end-radius: var(--sl-r-field);
   }
   .sl-panel[data-kind="drawer"] {
+    --drawer-limit: calc(100cqh - 2 * var(--sl-in-bottom) - var(--sl-space-1));
+    --seam: var(--sl-space-2);
     inset-inline: var(--sl-in-start) var(--sl-in-end);
     inset-block-end: var(--sl-in-bottom);
-    max-height: calc(55% - var(--sl-in-bottom));
+    max-height: min(var(--drawer-limit), max(240px, 55cqh));
     border-end-start-radius: var(--sl-r-field);
     border-end-end-radius: var(--sl-r-field);
+  }
+  .sl-stage[data-beside="bottom"] > :where(div) > .sl-panel[data-kind="drawer"]:not([inert]) {
+    grid-row: 2;
+    margin-block-start: var(--sl-space-1);
+    position: relative;
+    inset: auto;
+    margin-inline: var(--sl-in-start) var(--sl-in-end);
+    margin-block-end: var(--sl-in-bottom);
+  }
+  .sl-stage[data-beside="bottom"]:has(> div > .sl-panel[data-expanded]:not([inert])) > .sl-stage-main {
+    visibility: hidden;
+  }
+  .sl-panel[data-kind="drawer"][data-expanded] {
+    height: var(--drawer-limit);
+    max-height: var(--drawer-limit);
   }
   .sl-panel > header {
     flex: none;
     display: flex;
     align-items: center;
     gap: var(--sl-space-2);
-    padding: var(--edge) var(--edge) 12px;
+    padding: var(--sl-space-4) var(--edge);
     touch-action: none;
     cursor: grab;
     user-select: none;
@@ -107,21 +134,70 @@
   .sl-panel > header:active {
     cursor: grabbing;
   }
-  .sl-panel > header h2 {
+  .sl-panel-heading {
+    max-height: max(48px, 25cqh);
+    overflow: auto;
+    touch-action: pan-y;
     flex: 1;
     min-width: 0;
-    line-height: 1.2;
-    font-size: 1.25em;
+  }
+  .sl-panel-heading h2 {
+    line-height: 1.25;
+    font-size: 1.2em;
     font-weight: 650;
     letter-spacing: -0.022em;
-    overflow-wrap: anywhere;
+    text-wrap: balance;
   }
-  .sl-panel .sl-close,
-  .sl-panel .sl-back {
-    border-radius: 50%;
+  .sl-panel-heading p {
+    margin-top: var(--sl-space-1);
+    font-size: var(--sl-small);
+    color: var(--sl-mute);
+    line-height: 1.4;
+  }
+  .sl-panel[data-kind="dialog"] > header h2 {
+    font-size: 1.4em;
+  }
+  .sl-panel-actions,
+  .sl-panel-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sl-space-2);
+    align-items: center;
+    justify-content: flex-end;
+    min-width: 0;
+  }
+  .sl-panel-actions {
+    max-width: 45%;
+  }
+  .sl-panel-footer {
+    flex: none;
+    max-height: max(72px, 32cqh);
+    overflow: auto;
+    padding: var(--sl-space-3) var(--edge);
+    border-top: 1px solid var(--sl-hair);
+    background: var(--sl-fill);
+  }
+  .sl-panel-footer > small {
+    margin-inline-end: auto;
+    color: var(--sl-mute);
+    font-size: var(--sl-small);
+  }
+  .sl-panel[data-kind="sheet"] .sl-panel-footer > .sl-btn {
+    flex: 1 1 auto;
+  }
+  .sl-panel :is(.sl-close, .sl-back, .sl-expand) {
+    border-radius: var(--sl-button-radius, var(--sl-r-pill));
     --sl-h: 34px;
     background: var(--sl-fill);
     color: var(--sl-ink);
+  }
+  .sl-panel:not([data-expanded]) .sl-expand svg {
+    rotate: 180deg;
+  }
+  @media (pointer: coarse) {
+    .sl-panel :is(.sl-close, .sl-back, .sl-expand) {
+      --sl-h: 44px;
+    }
   }
   .sl-panel .sl-back {
     display: none;
@@ -139,7 +215,7 @@
   .sl-panel[data-kind="sheet"] .sl-grab {
     width: 4px;
     height: 24px;
-    margin-inline-end: 3px;
+    margin-inline-end: var(--sl-space-1);
   }
   .sl-panel[data-kind="drawer"] .sl-grab {
     position: absolute;
@@ -150,7 +226,7 @@
     width: 42px;
   }
   .sl-panel[data-kind="drawer"] > header {
-    padding-block-start: 21px;
+    padding-block: 20px var(--sl-space-3);
   }
   .sl-panel > header:hover .sl-grab {
     background: var(--sl-act);
@@ -159,15 +235,64 @@
   .sl-panel-body {
     min-height: 0;
     overflow: auto;
-    padding: 4px var(--edge) var(--edge);
+    padding: var(--seam) var(--edge) var(--sl-space-4);
+    scroll-padding-block: var(--sl-space-4);
     overscroll-behavior: contain;
   }
-  @container (max-width:640px) {
+  .sl-panel:is([data-kind="sheet"], [data-kind="drawer"]) > .sl-panel-body {
+    flex: 1 1 auto;
+    border-top: 1px solid var(--sl-hair);
+    background: var(--sl-sheet);
+  }
+  .sl-panel[data-kind="sheet"] > .sl-panel-body {
+    padding-block: var(--edge);
+  }
+  .sl-panel[data-kind="dialog"] > .sl-panel-body {
+    padding-block: var(--sl-space-1) var(--edge);
+  }
+  .sl-panel[data-kind="drawer"] .sl-trace-row {
+    grid-template-columns: minmax(0, 1fr) minmax(42px, 48%) 48px;
+  }
+  @container (max-height: 380px) {
+    .sl-panel {
+      --edge: var(--sl-space-3);
+    }
+    .sl-panel > header,
+    .sl-panel-footer {
+      padding-block: var(--sl-space-2);
+    }
+    .sl-panel[data-kind="drawer"] > header {
+      padding-block: 16px var(--sl-space-1);
+    }
+    .sl-panel[data-kind="drawer"] .sl-grab {
+      top: 6px;
+    }
+  }
+  @container (max-width: 640px) {
+    .sl-panel > header:has(.sl-panel-actions) {
+      flex-wrap: wrap;
+    }
+    .sl-panel-actions {
+      order: 1;
+      flex-basis: 100%;
+      max-width: none;
+      justify-content: flex-start;
+    }
+    .sl-panel[data-kind="drawer"] .sl-trace-row {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0 var(--sl-space-2);
+      padding: var(--sl-space-1) 0;
+    }
+    .sl-panel[data-kind="drawer"] .sl-trace-row > i {
+      grid-area: 2 / 1 / 3 / -1;
+      height: 5px;
+    }
     .sl-panel[data-kind="sheet"] {
       width: min(92%, calc(100% - var(--sl-in-start) - var(--sl-in-end)));
     }
     .sl-stage[data-beside="end"] > .sl-stage-main {
       margin: 0;
+      visibility: hidden;
     }
     .sl-panel[data-kind="dialog"] {
       inset-inline: var(--sl-in-start) var(--sl-in-end);
@@ -183,20 +308,49 @@
       display: none;
     }
   }
+  @container (max-width: 380px) {
+    .sl-panel > header {
+      gap: var(--sl-space-1);
+    }
+    .sl-panel > header h2 {
+      font-size: 17px;
+    }
+  }
+  @container (max-height: 260px) {
+    .sl-panel {
+      overflow: auto;
+      overscroll-behavior: contain;
+    }
+    .sl-panel > .sl-panel-body {
+      flex: none;
+      overflow: visible;
+    }
+  }
   .sl-spine {
     opacity: 0;
     position: absolute;
-    top: 4px;
-    bottom: var(--sl-in-bottom);
-    inset-inline-start: calc(var(--at, 0) * var(--sl-spine-w) + var(--sl-in-start));
+    /* Keep the return tabs next to the centered dialog, even on a wide stage. */
+    --sl-start: max(
+      0px,
+      (
+          100% - var(--sl-in-start) - var(--sl-in-end) - var(--sl-dialog-width, 640px) - var(--count) *
+            var(--sl-spine-w)
+        ) /
+        2
+    );
+    inset-block: var(--sl-in-bottom);
+    margin-block: auto;
+    height: fit-content;
+    max-height: calc(100% - 2 * var(--sl-in-bottom));
+    inset-inline-start: calc(var(--sl-start) + var(--at) * var(--sl-spine-w) + var(--sl-in-start));
     width: calc(var(--sl-spine-w) - 12px);
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: var(--sl-space-3);
-    padding: 18px 0;
-    border-radius: 20px;
-    background: var(--sl-fill);
+    padding: var(--sl-space-4) 0;
+    border-radius: var(--sl-r-card);
+    background: var(--sl-pop);
     color: var(--sl-mute);
     font-weight: 550;
     animation: sl-spine-in var(--sl-mid) var(--sl-smooth);
@@ -207,6 +361,9 @@
       scale var(--sl-mid) var(--sl-bouncy);
   }
   .sl-spine > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
     writing-mode: vertical-rl;
   }
   .sl-spine:active {
@@ -385,8 +542,8 @@
   .sl-tabs [role="tab"] {
     flex: none;
     height: calc(var(--sl-h) + 6px);
-    padding: 0 18px 4px;
-    border-radius: 18px;
+    padding: 0 var(--sl-pad) var(--sl-space-1);
+    border-radius: var(--sl-r-field);
     font-weight: 550;
     color: var(--sl-mute);
     outline-offset: -3px;
@@ -464,8 +621,8 @@
     align-items: center;
     gap: 5px;
     height: var(--sl-h);
-    padding: 0 15px;
-    border-radius: 99px;
+    padding: 0 var(--sl-pad);
+    border-radius: var(--sl-button-radius, var(--sl-r-pill));
     font-weight: 500;
     color: var(--sl-mute);
     text-decoration: none;

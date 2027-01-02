@@ -209,11 +209,11 @@
   },
   "Button Group": {
     "module": "action",
-    "description": "Related buttons, joined.",
+    "description": "Preview a choice before applying it.",
     "category": "Act",
     "keywords": "",
     "primitives": [],
-    "usage": "Place closely related actions together without implying persistent selection."
+    "usage": "Give each button a value and set aria-pressed on the current choice. With onPreview, hover or use the arrow keys to try an option. Click or press Enter to apply it."
   },
   "Dropdown Menu": {
     "module": "action",
@@ -221,7 +221,7 @@
     "category": "Act",
     "keywords": "actions menu dropdown",
     "primitives": ["Joined"],
-    "usage": "Hide secondary actions behind a single named trigger."
+    "usage": "Press and slide to choose an action in one gesture. Destructive actions require a separate click. Add hints to show what will change."
   },
   "Menubar": {
     "module": "action",
@@ -245,7 +245,7 @@
     "category": "Act",
     "keywords": "confirm a dangerous action remove delete warning modal",
     "primitives": ["useMorph"],
-    "usage": "Ask before a destructive action and provide undo when possible."
+    "usage": "Use review to let people change the selection. Disable confirmation when it is empty and reset it on dismissal."
   },
   "Command": {
     "module": "choice",

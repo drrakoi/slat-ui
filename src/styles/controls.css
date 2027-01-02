@@ -139,16 +139,39 @@
     border-radius: 6px;
   }
   .sl-group[role="group"] > .sl-btn:not(.sl-toggle):first-child {
-    border-start-start-radius: 22px;
-    border-end-start-radius: 22px;
+    border-start-start-radius: var(--sl-button-radius, 22px);
+    border-end-start-radius: var(--sl-button-radius, 22px);
   }
   .sl-group[role="group"] > .sl-btn:not(.sl-toggle):last-child {
-    border-start-end-radius: 22px;
-    border-end-end-radius: 22px;
+    border-start-end-radius: var(--sl-button-radius, 22px);
+    border-end-end-radius: var(--sl-button-radius, 22px);
   }
   .sl-group[role="group"] > .sl-btn:not(.sl-toggle):active {
     scale: none;
     background: var(--sl-fill-2);
+  }
+  .sl-group[role="group"][data-preview] {
+    gap: 2px;
+    background: var(--sl-fill);
+    padding: var(--sl-space-1);
+    border-radius: calc(var(--sl-button-radius, var(--sl-h)) + var(--sl-space-1));
+  }
+  .sl-group[role="group"][data-preview] > .sl-btn[aria-pressed] {
+    flex: 1 0 auto;
+    margin: 0;
+    border-radius: var(--sl-button-radius, var(--sl-h));
+    background: transparent;
+    box-shadow: none;
+    color: var(--sl-mute);
+  }
+  .sl-group[role="group"][data-preview] > .sl-btn[aria-pressed="true"] {
+    background: var(--sl-act);
+    color: var(--sl-on-act);
+    font-weight: 650;
+  }
+  .sl-group[role="group"][data-preview] > .sl-btn[aria-pressed="false"]:is(:hover, :focus-visible):enabled {
+    color: var(--sl-act-ink);
+    background: var(--sl-tint);
   }
   .sl-confirm {
     --in: calc(var(--sl-h) - 8px);
@@ -381,6 +404,43 @@
     outline-offset: -2px;
     transition: background-color var(--sl-quick);
   }
+  .sl-menu > .sl-item-btn[role="menuitem"][data-hint] {
+    padding: var(--sl-space-2) var(--sl-space-3);
+    gap: var(--sl-space-3);
+    border-radius: min(14px, var(--sl-r-item));
+  }
+  .sl-menu .sl-item-btn[data-slide] {
+    background: var(--sl-tint);
+    color: var(--sl-act-ink);
+  }
+  .sl-menu .sl-item-btn[data-slide][data-tone="danger"] {
+    background: var(--sl-bad-tint);
+    color: var(--sl-bad);
+  }
+  .sl-action-hint {
+    display: block;
+    color: var(--sl-mute);
+    font-size: var(--sl-small);
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .sl-menu .sl-item-btn[data-hint] > .sl-ico {
+    flex: none;
+    box-sizing: content-box;
+    padding: var(--sl-space-2);
+    border-radius: min(12px, var(--sl-r-item));
+    background: var(--sl-fill);
+    transition:
+      transform var(--sl-mid) var(--sl-bouncy),
+      background-color var(--sl-quick);
+  }
+  .sl-menu .sl-item-btn[data-hint]:is(:hover, :focus-visible):enabled > .sl-ico {
+    color: inherit;
+    transform: rotate(-8deg) scale(1.06);
+    background: var(--sl-sheet);
+  }
   .sl-item-btn > span {
     min-width: 0;
     overflow: hidden;
@@ -451,7 +511,7 @@
     position: relative;
     display: inline-flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: var(--sl-space-1);
     vertical-align: top;
     min-width: 0;
     max-width: 100%;
@@ -480,7 +540,7 @@
     gap: var(--sl-space-2);
     height: var(--sl-h);
     padding: 0 var(--sl-pad);
-    border-radius: var(--sl-r-pill);
+    border-radius: var(--sl-button-radius, var(--sl-r-pill));
     font-weight: 550;
     white-space: nowrap;
     cursor: pointer;
@@ -683,7 +743,7 @@
     flex: none;
     width: calc(var(--sl-h) * 0.65);
     aspect-ratio: 1;
-    border-radius: 36%;
+    border-radius: var(--sl-r-item);
     background: var(--sl-fill);
     font-size: var(--sl-small);
     font-weight: 650;
@@ -792,7 +852,7 @@
     width: 20px;
     height: 20px;
     margin-top: calc((1.45em - 20px) / 2);
-    border-radius: 6.5px;
+    border-radius: var(--sl-r-tick);
     background: var(--sl-sheet);
     box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--sl-mute) 75%, transparent);
     transition:
@@ -1085,8 +1145,7 @@
   .sl-box > input[type="search"]::-webkit-search-cancel-button {
     display: none;
   }
-  .sl-box-side,
-  .sl-box-help {
+  .sl-box-side {
     flex: none;
     display: flex;
     align-items: center;
@@ -1094,14 +1153,23 @@
     color: var(--sl-mute);
     pointer-events: none;
   }
-  .sl-box-side:has(button, a),
-  .sl-box-help > * {
+  .sl-box-side:has(button, a) {
     pointer-events: auto;
   }
-  .sl-box-help:empty {
+  .sl-box-help {
+    color: var(--sl-mute);
+    display: contents;
+  }
+  .sl-box-help > * {
+    flex: none;
+  }
+  .sl-box:not(:hover, :focus-within) .sl-clear,
+  .sl-box:not(:focus-within) .sl-box-help > small {
     display: none;
   }
   .sl-box-help > small {
+    font-size: var(--sl-small);
+    white-space: nowrap;
     font-variant-numeric: tabular-nums;
     font-weight: 550;
   }
@@ -1128,29 +1196,19 @@
     width: 36px;
     height: 36px;
   }
-  .sl-box > :placeholder-shown ~ .sl-box-help > .sl-clear,
-  .sl-box:not(:hover) .sl-clear:not(:focus-visible) {
-    scale: 0.4;
-    opacity: 0;
-    pointer-events: none;
+  .sl-box > :placeholder-shown ~ .sl-box-help > .sl-clear {
+    display: none;
   }
-  .sl-clear:hover {
+  .sl-clear:is(:hover, :focus-visible) {
     background: var(--sl-act);
     color: var(--sl-on-act);
   }
-  .sl-box:has(.sl-clear) {
-    padding-inline-end: calc((var(--sl-h) - 24px) / 2);
+  .sl-box-help:last-child > .sl-clear:last-child {
+    margin-inline-end: calc(max(4px, (var(--sl-h) - 24px) / 2) - var(--sl-pad));
   }
   .sl-clear {
     padding: 0;
     line-height: 0;
-  }
-  @media (hover: none) {
-    .sl-box:focus-within:has(input:not(:placeholder-shown)) .sl-clear {
-      opacity: 1;
-      scale: 1;
-      pointer-events: auto;
-    }
   }
 
   .sl-reveal {
@@ -1385,7 +1443,7 @@
   }
   .sl-track {
     position: relative;
-    height: 44px;
+    height: var(--sl-h);
     direction: ltr;
     cursor: pointer;
     touch-action: pan-y;
@@ -1396,31 +1454,31 @@
     content: "";
     position: absolute;
     left: 0;
-    top: 17px;
+    top: calc(50% - 5px);
     height: 10px;
     width: 100%;
     border-radius: 5px;
     background: var(--sl-fill-2);
   }
   .sl-track > i {
-    background: var(--sl-act);
+    background: var(--sl-indicator);
   }
   .sl-track > svg {
     position: absolute;
-    inset: 0;
+    inset: calc(50% - 22px) 0 auto;
     width: 100%;
-    height: 100%;
+    height: 44px;
     overflow: visible;
     pointer-events: none;
   }
   .sl-track path {
-    fill: var(--sl-act);
+    fill: var(--sl-indicator);
     stroke: var(--sl-ring, var(--sl-sheet));
     stroke-width: 3;
     paint-order: stroke;
   }
   .sl-track text {
-    fill: var(--sl-on-act);
+    fill: light-dark(var(--sl-on-act), var(--sl-ground));
     font: 600 13px var(--sl-font);
     opacity: 0;
   }
@@ -1467,7 +1525,7 @@
     display: block;
     height: 100%;
     border-radius: 3px;
-    background: var(--sl-act);
+    background: var(--sl-indicator);
     transform-origin: 0 50%;
     transition: transform var(--sl-long) var(--sl-smooth);
   }

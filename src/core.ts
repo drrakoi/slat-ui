@@ -27,8 +27,13 @@ export function useControlled<T>(value: T | undefined, initial: T, onChange?: (v
    The loop stops when nothing moves. */
 const N = 8192
 type Step = (from: number, to: number, dt: number, sub: number) => number
-const arrays = () => Array.from({ length: 5 }, () => new Float32Array(N))
-let [X, V, T, K, C] = arrays() as [Float32Array, Float32Array, Float32Array, Float32Array, Float32Array]
+type Pool = [Float32Array, Float32Array, Float32Array, Float32Array, Float32Array]
+let X: Float32Array, V: Float32Array, T: Float32Array, K: Float32Array, C: Float32Array
+
+function reserve() {
+  if (!X) [X, V, T, K, C] = Array.from({ length: 5 }, () => new Float32Array(N)) as Pool
+  return free.pop() ?? slots.length
+}
 
 const jsStep: Step = (from, to, dt, sub) => {
   const h = dt / sub
@@ -75,8 +80,8 @@ export async function loadRustEngine(source: BufferSource | Promise<Response>) {
       field(n: number, hulls: number, w: number, h: number, gap: number, ox: number, oy: number): void
     }
     const next = [e.x, e.v, e.t, e.k, e.c].map((f) => new Float32Array(e.memory.buffer, f(), N))
-    ;[X, V, T, K, C].forEach((a, i) => next[i]!.set(a))
-    ;[X, V, T, K, C] = next as [Float32Array, Float32Array, Float32Array, Float32Array, Float32Array]
+    if (X) [X, V, T, K, C].forEach((a, i) => next[i]!.set(a))
+    ;[X, V, T, K, C] = next as Pool
     step = e.step
     rustField = {
       boxes: new Float32Array(e.memory.buffer, e.boxes(), 256 * 6),
@@ -110,8 +115,12 @@ const settle = (i: number) => {
 const tick = (now: number) => {
   const dt = Math.min((now - last) / 1000 || 1 / 60, 1 / 30)
   last = now
-  step(0, slots.length, dt, 8)
-  for (const i of [...awake]) {
+  const active = [...awake]
+  // Keep the bulk step for dense animations. Skip idle slots in sparse scenes.
+  if (active.length * 4 < slots.length) {
+    for (const i of active) step(i, i + 1, dt, 8)
+  } else step(0, slots.length, dt, 8)
+  for (const i of active) {
     if (V[i] === 0 && X[i] === T[i]) settle(i)
     else slots[i]?.paint(X[i]!, V[i]!)
   }
@@ -136,7 +145,7 @@ export type SpringApi = {
 
 /** A spring outside React. Call `end()` when you are done with it. */
 export function makeSpring(x: number, paint: () => void, k = 420, c = 34, onRest?: () => void) {
-  const i = free.pop() ?? slots.length
+  const i = reserve()
   if (i >= N) {
     let at = x
     return {
@@ -203,7 +212,7 @@ export function useSpring(
     r.current = onRest
   })
   useIsoLayoutEffect(() => {
-    const i = free.pop() ?? slots.length
+    const i = reserve()
     if (i >= N) {
       p.current(start.current.x, 0)
       return

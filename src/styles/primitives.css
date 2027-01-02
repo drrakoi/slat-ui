@@ -87,7 +87,7 @@
     min-height: var(--sl-h);
     padding-inline: var(--sl-pad);
     transition: background-color var(--sl-quick);
-    border-radius: var(--sl-r-pill);
+    border-radius: var(--sl-button-radius, var(--sl-r-pill));
   }
   @media (hover: hover) {
     .sl-collection label:hover:has(:enabled):not([data-fuse="true"]) {

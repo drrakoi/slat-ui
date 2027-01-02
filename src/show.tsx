@@ -8,18 +8,23 @@ type Tone = "plain" | "act" | "good" | "note" | "warn"
 export const Alert = ({
   title,
   tone = "plain",
+  action,
   children,
 }: {
   title: string
   tone?: "plain" | "note" | "warn"
+  action?: ReactNode
   children?: ReactNode
 }) => (
   <div className="sl-alert" data-tone={tone} role={tone === "warn" ? "alert" : "note"}>
-    <span className="sl-signal">{tone === "warn" ? <WarnIcon size={21} /> : <InfoIcon size={21} />}</span>
+    <span className="sl-signal" aria-hidden>
+      {tone === "warn" ? <WarnIcon size={21} /> : <InfoIcon size={21} />}
+    </span>
     <div>
       <strong>{title}</strong>
       {children}
     </div>
+    {action && <div className="sl-alert-action">{action}</div>}
   </div>
 )
 export const AspectRatio = ({ ratio = 16 / 9, ...p }: ComponentProps<"div"> & { ratio?: number }) => (

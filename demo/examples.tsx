@@ -30,26 +30,66 @@ export function Accordion({ multiple = false } = {}) {
 }
 
 export function Alert({ title = "Press 2 is offline" } = {}) {
+  const [moved, setMoved] = useState(false)
   return (
-    <S.Alert title={title} tone="warn">
-      Ready for review
+    <S.Alert
+      title={moved ? "Job moved to press 1" : title}
+      tone={moved ? "plain" : "warn"}
+      action={<S.Button onClick={() => setMoved(!moved)}>{moved ? "Undo" : "Move job"}</S.Button>}
+    >
+      {moved ? "Printing can resume." : "Move the job to press 1 to continue."}
     </S.Alert>
   )
 }
 
-export function AlertDialog({ question = "Remove this proof?" } = {}) {
-  const [removed, setRemoved] = useState(false)
+export function AlertDialog({ question = "Delete selected proofs?" } = {}) {
+  const proofs = ["Cover", "Insert", "Index"]
+  const [selected, select] = useState(proofs)
+  const [removed, remove] = useState(0)
+  const count = selected.length
   return (
-    <>
-      <S.AlertDialog
-        label="Remove proof"
-        question={question}
-        confirm="Remove"
-        onConfirm={() => setRemoved(true)}
-        onUndo={() => setRemoved(false)}
-      />
-      <p role="status">{removed ? "Removed" : "1 proof"}</p>
-    </>
+    <S.AlertDialog
+      icon={<S.TrashIcon />}
+      label="Delete 3 proofs"
+      question={question}
+      description="Uncheck a proof to keep it in review. You can undo the deletion."
+      review={proofs.map((name, i) => {
+        const checked = selected.includes(name)
+        return (
+          <S.Checkbox
+            key={name}
+            checked={checked}
+            hint={checked ? "Delete" : "Keep"}
+            onChange={() => select(checked ? selected.filter((p) => p !== name) : [...selected, name])}
+          >
+            <svg aria-hidden="true" viewBox="0 0 48 60" width="40" height="50" fill="currentColor">
+              <rect width="48" height="60" rx="3" opacity=".12" />
+              <path d="M6 7h17v3H6zm0 6h10v2H6z" />
+              {[0, 1, 2, 3].map((n) => (
+                <path
+                  key={n}
+                  d={["M5 52 24 24 43 52", "M6 53V22h36", "M5 38q19 -32 38 0q-19 32 -38 0"][i]}
+                  transform={`translate(24 38) scale(${1 - 0.21 * n}) translate(-24 -38)`}
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  fill="none"
+                />
+              ))}
+            </svg>
+            {name}
+          </S.Checkbox>
+        )
+      })}
+      confirm={`Delete ${count}`}
+      confirmDisabled={!count}
+      done={`${removed} ${removed === 1 ? "proof" : "proofs"} deleted`}
+      onDismiss={() => select(proofs)}
+      onConfirm={() => remove(count)}
+      onUndo={() => {
+        remove(0)
+        select(proofs)
+      }}
+    />
   )
 }
 
@@ -86,11 +126,44 @@ export function Button({ text = "Save", disabled = false, quiet = false } = {}) 
 }
 
 export function ButtonGroup({ label = "Align" } = {}) {
+  const [alignment, setAlignment] = useState("Left")
+  const [preview, setPreview] = useState<string | null>(null)
+  const active = preview ?? alignment
+  const offset = active === "Left" ? 0 : active === "Center" ? 0.5 : 1
   return (
-    <S.ButtonGroup label={label}>
-      <S.Button>Left</S.Button>
-      <S.Button>Right</S.Button>
-    </S.ButtonGroup>
+    <div style={{ display: "grid", justifyItems: "center", gap: "var(--sl-space-3)", maxWidth: "100%" }}>
+      <svg aria-hidden="true" width="100%" height="64" viewBox="0 0 200 64" fill="currentColor">
+        <path d="M1 1v62M100 1v62M199 1v62" stroke="var(--sl-hair)" strokeDasharray="2 3" />
+        {[72, 152, 124, 92].map((width, i) => (
+          <rect
+            key={width}
+            x="7"
+            y={i ? i * 10 + 18 : 7}
+            width={width}
+            height={i ? 5 : 12}
+            rx="2"
+            fill={i ? "var(--sl-mute)" : "var(--sl-act)"}
+            opacity={i ? 0.65 : 1}
+            style={{
+              transform: `translateX(${(186 - width) * offset}px)`,
+              transition: "transform var(--sl-mid) var(--sl-bouncy)",
+            }}
+          />
+        ))}
+      </svg>
+      <S.ButtonGroup label={label} onPreview={setPreview}>
+        {["Left", "Center", "Right"].map((value) => (
+          <S.Button
+            key={value}
+            value={value}
+            aria-pressed={alignment === value}
+            onClick={() => setAlignment(value)}
+          >
+            {value}
+          </S.Button>
+        ))}
+      </S.ButtonGroup>
+    </div>
   )
 }
 
@@ -252,12 +325,29 @@ export function DatePicker({ label = "Due" } = {}) {
 
 export function Dialog({ title = "Review proof" } = {}) {
   const [open, setOpen] = useState(false)
+  const [approved, setApproved] = useState(false)
   return (
-    <div style={{ height: 320 }}>
+    <div style={{ height: 360 }}>
       <S.Stage title="Orders">
-        <S.Button onClick={() => setOpen(true)}>Review</S.Button>
-        <S.Dialog title={title} open={open} onOpenChange={setOpen}>
-          <S.Button onClick={() => setOpen(false)}>Done</S.Button>
+        <S.Button onClick={() => setOpen(true)}>Open dialog</S.Button>
+        {approved && <p role="status">Proof approved</p>}
+        <S.Dialog
+          title={title}
+          open={open}
+          onOpenChange={setOpen}
+          footer={
+            <S.Button
+              tone="act"
+              onClick={() => {
+                setApproved(!approved)
+                setOpen(false)
+              }}
+            >
+              {approved ? "Reopen proof" : "Approve proof"}
+            </S.Button>
+          }
+        >
+          <p>Studio poster · 100 copies on cotton rag</p>
         </S.Dialog>
       </S.Stage>
     </div>
@@ -272,14 +362,25 @@ export function Direction({ rtl = true } = {}) {
   )
 }
 
-export function Drawer({ title = "Review proof" } = {}) {
+export function Drawer({ title = "Pickup time" } = {}) {
   const [open, setOpen] = useState(false)
+  const [time, setTime] = useState("14:30")
   return (
-    <div style={{ height: 320 }}>
+    <div style={{ height: 360 }}>
       <S.Stage title="Orders">
-        <S.Button onClick={() => setOpen(true)}>Review</S.Button>
-        <S.Drawer title={title} open={open} onOpenChange={setOpen}>
-          <S.Button onClick={() => setOpen(false)}>Done</S.Button>
+        <S.Button onClick={() => setOpen(true)}>Open drawer</S.Button>
+        <p>Pickup · {time}</p>
+        <S.Drawer
+          title={title}
+          open={open}
+          onOpenChange={setOpen}
+          footer={
+            <S.Button tone="act" onClick={() => setOpen(false)}>
+              Done
+            </S.Button>
+          }
+        >
+          <S.TimeInput label="Pickup time" value={time} onValueChange={setTime} />
         </S.Drawer>
       </S.Stage>
     </div>
@@ -287,17 +388,59 @@ export function Drawer({ title = "Review proof" } = {}) {
 }
 
 export function DropdownMenu({ label = "Actions" } = {}) {
-  const [action, setAction] = useState("Ready")
-  const items = ["Edit", "Archive"].map((label) => ({
-    label,
-    value: label,
-    onSelect: () => setAction(label),
-  }))
+  const [copies, setCopies] = useState(1)
+  const [archived, archive] = useState(false)
+  const [previous, remember] = useState<[number, boolean] | null>(null)
+  const change = (next: number, moved: boolean) => {
+    remember([copies, archived])
+    setCopies(next)
+    archive(moved)
+  }
   return (
-    <>
-      <S.DropdownMenu label={label} items={items} />
-      <p role="status">{action}</p>
-    </>
+    <div style={{ display: "grid", gap: "var(--sl-space-2)", justifyItems: "center" }}>
+      <S.DropdownMenu
+        slide
+        label={label}
+        items={[
+          {
+            label: "Copy",
+            icon: <S.CopyIcon />,
+            hint: `${copies} → ${copies + 1} proofs`,
+            onSelect: () => change(copies + 1, archived),
+          },
+          {
+            label: "Move",
+            icon: <S.SendIcon />,
+            hint: archived ? "Archive → Review" : "Review → Archive",
+            disabled: !copies,
+            onSelect: () => change(copies, !archived),
+          },
+          {
+            label: "Remove",
+            tone: "danger",
+            icon: <S.TrashIcon />,
+            hint: `${copies} → ${Math.max(0, copies - 1)} remaining`,
+            disabled: !copies,
+            onSelect: () => change(copies - 1, archived),
+          },
+        ]}
+      />
+      <small role="status">
+        {copies} {copies === 1 ? "proof" : "proofs"} in {archived ? "archive" : "review"}
+      </small>
+      {previous && (
+        <S.Button
+          tone="quiet"
+          onClick={() => {
+            setCopies(previous[0])
+            archive(previous[1])
+            remember(null)
+          }}
+        >
+          Undo
+        </S.Button>
+      )}
+    </div>
   )
 }
 
@@ -559,14 +702,30 @@ export function Separator({ text = "Below" } = {}) {
   )
 }
 
-export function Sheet({ title = "Review proof" } = {}) {
+export function Sheet({ title = "Paper stock" } = {}) {
   const [open, setOpen] = useState(false)
+  const [paper, setPaper] = useState("Cotton")
   return (
-    <div style={{ height: 320 }}>
+    <div style={{ height: 360 }}>
       <S.Stage title="Orders">
-        <S.Button onClick={() => setOpen(true)}>Review</S.Button>
-        <S.Sheet title={title} open={open} onOpenChange={setOpen}>
-          <S.Button onClick={() => setOpen(false)}>Done</S.Button>
+        <S.Button onClick={() => setOpen(true)}>Open sheet</S.Button>
+        <p>Stock · {paper}</p>
+        <S.Sheet
+          title={title}
+          open={open}
+          onOpenChange={setOpen}
+          footer={
+            <S.Button tone="act" onClick={() => setOpen(false)}>
+              Done
+            </S.Button>
+          }
+        >
+          <S.RadioGroup
+            label="Paper stock"
+            value={paper}
+            onValueChange={setPaper}
+            options={["Cotton", "Card", "Kraft"].map((value) => ({ value, label: value }))}
+          />
         </S.Sheet>
       </S.Stage>
     </div>

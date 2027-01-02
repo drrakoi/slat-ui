@@ -215,7 +215,7 @@
   }
   .sl-board li[data-held="keys"] {
     box-shadow:
-      0 0 0 2px var(--sl-act),
+      0 0 0 2px var(--sl-focus),
       var(--sl-shadow-2);
   }
   .sl-board-add {

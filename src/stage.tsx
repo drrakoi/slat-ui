@@ -16,7 +16,7 @@ import {
 } from "react"
 import { createPortal } from "react-dom"
 import { clamp, cx, useControlled, useIsoLayoutEffect, useSpring } from "./core"
-import { BackIcon, CloseIcon, SidebarIcon } from "./icons"
+import { BackIcon, CloseIcon, DownIcon, SidebarIcon } from "./icons"
 import { Fuse } from "./motion"
 
 type Kind = "dialog" | "sheet" | "drawer"
@@ -68,7 +68,13 @@ export function Stage({
               key={d.id}
               className="sl-spine"
               data-at={i}
-              style={{ "--at": i, zIndex: `calc(var(--sl-z-modal) + ${i * 2 + 1})` } as React.CSSProperties}
+              style={
+                {
+                  "--at": i,
+                  "--count": dialogs.length,
+                  zIndex: `calc(var(--sl-z-modal) + ${i * 2 + 1})`,
+                } as React.CSSProperties
+              }
               onClick={() => {
                 for (const e of [...dialogs].reverse().slice(0, dialogs.length - i)) e.close()
               }}
@@ -89,9 +95,25 @@ export type PanelProps = {
   onOpenChange: (open: boolean) => void
   title: string
   children: ReactNode
+  /** Compact controls alongside the title. */
   actions?: ReactNode
+  description?: string
+  /** Actions that remain visible while the body scrolls. */
+  footer?: ReactNode
+  /** Where to restore focus when the original trigger may disappear. */
+  returnFocusRef?: React.RefObject<HTMLElement | null>
 }
-function Panel({ kind, open, onOpenChange, title, children, actions }: PanelProps & { kind: Kind }) {
+function Panel({
+  kind,
+  open,
+  onOpenChange,
+  title,
+  children,
+  actions,
+  description,
+  footer,
+  returnFocusRef,
+}: PanelProps & { kind: Kind }) {
   const ctx = use(Ctx)
   if (!ctx) throw new Error(`Slat: put <${kind[0]!.toUpperCase() + kind.slice(1)}> inside a <Stage>.`)
   const { slot, stack, put, drop } = ctx
@@ -114,7 +136,7 @@ function Panel({ kind, open, onOpenChange, title, children, actions }: PanelProp
   const covered = open && dialogs.length > 0 && dialogs.at(-1)!.id !== id
   return createPortal(
     <Body
-      {...{ id, kind, open, title, actions, covered, depth }}
+      {...{ id, kind, open, title, actions, description, footer, returnFocusRef, covered, depth }}
       close={() => change.current(false)}
       gone={() => setShown(false)}
     >
@@ -129,28 +151,28 @@ function Body({
   open,
   title,
   actions,
+  description,
+  footer,
+  returnFocusRef,
   covered,
   depth,
   close,
   gone,
   children,
-}: {
+}: Omit<PanelProps, "onOpenChange"> & {
   id: string
   kind: Kind
-  open: boolean
-  title: string
-  actions?: ReactNode
   covered: boolean
   depth: number
   close: () => void
   gone: () => void
-  children: ReactNode
 }) {
   const ref = useRef<HTMLElement>(null),
     back = useRef<Element | null>(null),
     at = useRef(Math.max(depth, 0)),
     veil = useRef<HTMLDivElement>(null)
   if (depth >= 0) at.current = depth
+  const [expanded, setExpanded] = useState(false)
   const wasOpen = useRef<boolean | null>(null)
   const drag = useRef<{ from: number; t: number; last: number; v: number; on: boolean } | null>(null)
   // 0 is open, 1 is away. The veil follows the same spring during a drag.
@@ -193,7 +215,7 @@ function Body({
       s.to(1)
       drag.current = null
       const panel = ref.current
-      const target = back.current
+      const target = returnFocusRef?.current ?? back.current
       // Wait for Stage to clear inert, including when motion is disabled.
       queueMicrotask(() => {
         if (wasOpen.current || !(target instanceof HTMLElement) || !target.isConnected) return
@@ -238,6 +260,8 @@ function Body({
         ref={ref}
         role="dialog"
         aria-labelledby={id}
+        aria-describedby={description ? id + "-description" : undefined}
+        data-expanded={expanded || undefined}
         tabIndex={-1}
         inert={covered || !open}
         className="sl-panel"
@@ -254,7 +278,11 @@ function Body({
       >
         <header
           onPointerDown={(e) => {
-            if (e.button !== 0 || !e.isPrimary || (e.target as HTMLElement).closest("button, a, input"))
+            if (
+              e.button !== 0 ||
+              !e.isPrimary ||
+              (e.target as HTMLElement).closest("button, a, input, select, textarea, .sl-panel-actions")
+            )
               return
             e.currentTarget.setPointerCapture(e.pointerId)
             drag.current = { from: pos(e), t: e.timeStamp, last: pos(e), v: 0, on: false }
@@ -288,13 +316,30 @@ function Body({
           >
             <BackIcon />
           </button>
-          <h2 id={id}>{title}</h2>
-          {actions}
+          <div className="sl-panel-heading">
+            <h2 id={id}>{title}</h2>
+            {description && <p id={id + "-description"}>{description}</p>}
+          </div>
+          {actions && <div className="sl-panel-actions">{actions}</div>}
+          {kind === "drawer" && (
+            <button
+              type="button"
+              className="sl-btn sl-icon sl-expand"
+              aria-label={expanded ? "Collapse drawer" : "Expand drawer"}
+              aria-controls={id + "-body"}
+              onClick={() => setExpanded(!expanded)}
+            >
+              <DownIcon size={16} />
+            </button>
+          )}
           <button type="button" className="sl-btn sl-icon sl-close" aria-label="Close" onClick={close}>
             <CloseIcon size={16} />
           </button>
         </header>
-        <div className="sl-panel-body">{children}</div>
+        <div className="sl-panel-body" id={id + "-body"}>
+          {children}
+        </div>
+        {footer && <footer className="sl-panel-footer">{footer}</footer>}
       </section>
     </>
   )

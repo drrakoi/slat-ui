@@ -116,7 +116,7 @@
   }
   .sl-estimate-track > i + i {
     inset-inline-end: auto;
-    background: var(--sl-act);
+    background: var(--sl-indicator);
   }
   .sl-estimate-track > [role="slider"] {
     position: absolute;
@@ -126,7 +126,7 @@
     margin-inline-start: -9px;
     translate: 0 -50%;
     border-radius: 50%;
-    background: var(--sl-act);
+    background: var(--sl-indicator);
     box-shadow: 0 0 0 2.5px var(--sl-ring, var(--sl-sheet));
   }
   .sl-estimate-track > :is([data-part="low"], [data-part="high"]) {
@@ -195,12 +195,12 @@
   }
   .sl-tradeoff-pull {
     fill: none;
-    stroke: var(--sl-act);
+    stroke: var(--sl-indicator);
     stroke-width: 2.4;
     stroke-linecap: round;
   }
   .sl-tradeoff circle {
-    fill: var(--sl-act);
+    fill: var(--sl-indicator);
     stroke: var(--sl-sheet);
     stroke-width: 2;
   }
@@ -225,10 +225,10 @@
     grid-column: 1/-1;
     height: 6px;
     border-radius: 3px;
-    background: linear-gradient(90deg, var(--sl-act) var(--v), var(--sl-fill-2) var(--v));
+    background: linear-gradient(90deg, var(--sl-indicator) var(--v), var(--sl-fill-2) var(--v));
   }
   .sl-tradeoff label:dir(rtl)::after {
-    background: linear-gradient(-90deg, var(--sl-act) var(--v), var(--sl-fill-2) var(--v));
+    background: linear-gradient(-90deg, var(--sl-indicator) var(--v), var(--sl-fill-2) var(--v));
   }
   .sl-tradeoff input {
     position: absolute;
@@ -291,7 +291,7 @@
     box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--sl-mute) 82%, transparent);
   }
   .sl-gist label[data-past="true"] > i {
-    background: var(--sl-act);
+    background: var(--sl-indicator);
     box-shadow: none;
   }
   .sl-gist label + label::before {
@@ -305,7 +305,7 @@
     background: var(--sl-fill-2);
   }
   .sl-gist label[data-past="true"] + label[data-past="true"]::before {
-    background: var(--sl-act);
+    background: var(--sl-indicator);
   }
   .sl-gist label > :is(span, small) {
     grid-column: 2;
@@ -377,7 +377,7 @@
   }
   .sl-rewind-bar > div::after {
     width: calc(var(--at) * 100%);
-    background: var(--sl-act);
+    background: var(--sl-indicator);
   }
   .sl-rewind-bar i {
     position: absolute;
@@ -391,7 +391,7 @@
     box-shadow: 0 0 0 2px var(--sl-sheet);
   }
   .sl-rewind-bar i[data-past="true"] {
-    background: var(--sl-act);
+    background: var(--sl-indicator);
   }
   .sl-rewind-bar b {
     position: absolute;
@@ -401,7 +401,7 @@
     width: 16px;
     height: 16px;
     border-radius: 50%;
-    background: var(--sl-act);
+    background: var(--sl-indicator);
     box-shadow: 0 0 0 2.5px var(--sl-sheet);
     transition: inset-inline-start 140ms var(--sl-smooth);
   }

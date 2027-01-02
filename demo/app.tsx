@@ -5,9 +5,12 @@ import { type ComponentName } from "./catalog"
 import { snippet } from "./code"
 import { customers, orders as seed, week, type Order } from "./data"
 import {
+  AlertDialog,
   Allocation,
   Arrange,
   Board,
+  ButtonGroup,
+  DropdownMenu,
   Estimate,
   Foresight,
   Gist,
@@ -146,6 +149,7 @@ function OrderForm({
         <S.FormField group name="paper" label="Paper" value={d.paper}>
           <Select
             label="Paper"
+            fill
             options={opt("Newsprint", "Cotton", "Card", "Tracing")}
             value={d.paper}
             onValueChange={up("paper")}
@@ -258,7 +262,12 @@ function NewOrder({
   const [picking, setPicking] = useState(false)
   return (
     <>
-      <S.Dialog open={open} onOpenChange={onOpenChange} title="New order">
+      <S.Dialog
+        open={open}
+        onOpenChange={onOpenChange}
+        title="New order"
+        description="Set up the print run and delivery."
+      >
         <div className="formwrap">
           <OrderForm
             onAddCustomer={() => setPicking(true)}
@@ -335,6 +344,8 @@ function Orders({ go, density }: { density: string; go: (v: string) => void }) {
   const narrow = useMedia("(max-width: 640px)"),
     coarse = useMedia("(pointer: coarse)")
   const nextOrder = useRef(20000)
+  const loadTrigger = useRef<HTMLButtonElement>(null)
+  const logTrigger = useRef<HTMLButtonElement>(null)
   const command = useRef<HTMLDialogElement>(null)
   S.useHotkey("k", () => {
     if (!panel && !document.querySelector("dialog[open]")) command.current?.showModal()
@@ -489,6 +500,7 @@ function Orders({ go, density }: { density: string; go: (v: string) => void }) {
             <Button
               className="lesser"
               icon={<S.GaugeIcon />}
+              ref={loadTrigger}
               onClick={() => setPanel(panel === "load" ? null : "load")}
             >
               Press load
@@ -496,6 +508,7 @@ function Orders({ go, density }: { density: string; go: (v: string) => void }) {
             <Button
               className="lesser"
               icon={<S.ListIcon />}
+              ref={logTrigger}
               onClick={() => setPanel(panel === "log" ? null : "log")}
             >
               Job log
@@ -645,16 +658,42 @@ function Orders({ go, density }: { density: string; go: (v: string) => void }) {
           })
         }}
       />
-      <S.Sheet open={panel === "load"} onOpenChange={() => setPanel(null)} title="Press load">
+      <S.Sheet
+        open={panel === "load"}
+        returnFocusRef={loadTrigger}
+        onOpenChange={() => setPanel(null)}
+        title="Press load"
+        description="Production this week"
+        footer={
+          <Button onClick={() => setPanel("log")} icon={<S.ListIcon />}>
+            View job log
+          </Button>
+        }
+      >
         <div className="stack wide">
           <S.Chart title="Sheets per day" data={week} format={(n) => `${n} sheets`} />
           <S.Progress label="Press 1, blue plate" value={64} />
           <S.Progress label="Press 2, connecting" />
-          <p className="soft">The table beside this still works. Try selecting rows.</p>
-          <Button onClick={() => go("components")}>See all components</Button>
+          <S.Alert title="Press 2 is reconnecting" tone="note">
+            The last job went to press 1.
+          </S.Alert>
         </div>
       </S.Sheet>
-      <S.Drawer open={panel === "log"} onOpenChange={() => setPanel(null)} title="Job log for P-10004">
+      <S.Drawer
+        open={panel === "log"}
+        returnFocusRef={logTrigger}
+        onOpenChange={() => setPanel(null)}
+        title="Job log"
+        description="P-10004 · 4 steps · 3.16 s"
+        footer={
+          <>
+            <small>Press 1 · 1 retry</small>
+            <Button icon={<S.GaugeIcon />} onClick={() => setPanel("load")}>
+              Press load
+            </Button>
+          </>
+        }
+      >
         <S.Trace label="Job log" steps={trace} />
       </S.Drawer>
     </S.Stage>
@@ -789,18 +828,7 @@ const G: Record<ComponentName, () => ReactNode> = {
   ),
   Sentence: () => <Order />,
   Tape: () => <S.Tape label="Copies" min={1} max={120} defaultValue={40} />,
-  "Alert Dialog": () => (
-    <S.AlertDialog
-      icon={<S.TrashIcon />}
-      label="Delete 3 proofs"
-      question="Delete 3 proofs?"
-      description="These files will leave your review queue. You can undo this action."
-      confirm="Delete"
-      done="3 proofs deleted"
-      onConfirm={() => wait(500)}
-      onUndo={() => {}}
-    />
-  ),
+  "Alert Dialog": () => <AlertDialog />,
   "Aspect Ratio": () => (
     <S.AspectRatio
       ratio={16 / 7}
@@ -864,13 +892,7 @@ const G: Record<ComponentName, () => ReactNode> = {
       <S.IconButton icon={<S.PlusIcon />} label="Add page" reveal />
     </div>
   ),
-  "Button Group": () => (
-    <S.ButtonGroup label="Align">
-      <Button>Left</Button>
-      <Button>Center</Button>
-      <Button>Right</Button>
-    </S.ButtonGroup>
-  ),
+  "Button Group": () => <ButtonGroup />,
   Calendar: () => <S.Calendar defaultValue="2027-01-14" />,
   Card: () => (
     <S.Card title="Cotton rag" style={{ background: "var(--sl-sheet)" }}>
@@ -977,7 +999,7 @@ const G: Record<ComponentName, () => ReactNode> = {
       <Select label="حجم" options={opt("صغير", "متوسط", "كبير")} />
     </S.Direction>
   ),
-  "Dropdown Menu": () => <S.DropdownMenu label="Actions" items={acts} />,
+  "Dropdown Menu": () => <DropdownMenu />,
   Empty: () => (
     <S.Empty title="No proofs yet">
       <p>Upload a PDF to make the first one.</p>
@@ -1712,23 +1734,19 @@ function App({ saved }: { saved: Saved }) {
                   { value: "classic", label: "Classic" },
                 ]}
               />
-              {style === "paper" && (
-                <>
-                  <strong>Corners</strong>
-                  <Select
-                    label="Corners"
-                    value={corners}
-                    onValueChange={(v) => {
-                      setCorners(v)
-                      mine({ corners: v })
-                    }}
-                    options={[
-                      { value: "round", label: "Round" },
-                      { value: "soft", label: "Soft" },
-                    ]}
-                  />
-                </>
-              )}
+              <strong>Corners</strong>
+              <Select
+                label="Corners"
+                value={corners}
+                onValueChange={(v) => {
+                  setCorners(v)
+                  mine({ corners: v })
+                }}
+                options={[
+                  { value: "round", label: "Round" },
+                  { value: "soft", label: "Soft" },
+                ]}
+              />
               <strong>Density</strong>
               <Select
                 label="Density"

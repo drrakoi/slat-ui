@@ -568,7 +568,7 @@
       "name": "button-group",
       "kind": "component",
       "title": "Button Group",
-      "description": "Related buttons, joined.",
+      "description": "Preview a choice before applying it.",
       "requires": [
         "action"
       ],
